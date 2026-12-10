@@ -20,9 +20,9 @@ export function AdminShell({ children, actions, brandHref = '/admin' }: AdminShe
           </Link>
           <div className="admin-shell__actions">
             {actions}
-            <Link to="/" className="admin-shell__back">
+            <a href="/" className="admin-shell__back">
               Back to site
-            </Link>
+            </a>
           </div>
         </div>
       </header>

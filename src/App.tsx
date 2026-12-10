@@ -1,60 +1,80 @@
-import { useEffect } from 'react'
-import { Route, Routes, useLocation } from 'react-router-dom'
-import { BackToTop } from './components/BackToTop'
+import { lazy, Suspense, useEffect } from 'react'
+import { Navigate, Outlet, Route, Routes, useLocation } from 'react-router-dom'
 import { Footer } from './components/Footer'
 import { Navbar } from './components/Navbar'
-import { BookCallPage } from './pages/BookCallPage'
-import { CancelBookingPage } from './pages/CancelBookingPage'
+import { SERVICES } from './data/services'
+import { applyHead } from './lib/head'
 import { ContactPage } from './pages/ContactPage'
-import { AdminDashboardPage } from './pages/AdminDashboardPage'
-import { AdminLoginPage } from './pages/AdminLoginPage'
-import { AgencySolutionsPage } from './pages/AgencySolutionsPage'
-import { AIAutomationPage } from './pages/AIAutomationPage'
-import { CjisBookingPage } from './pages/CjisBookingPage'
-import { ContestPlatformsPage } from './pages/ContestPlatformsPage'
 import { HomePage } from './pages/HomePage'
-import { InventorySystemsPage } from './pages/InventorySystemsPage'
-import { LivestockSoftwarePage } from './pages/LivestockSoftwarePage'
 import { MarbleSemenCaseStudy } from './pages/MarbleSemenCaseStudy'
-import { QATestingPage } from './pages/QATestingPage'
+import { NotFoundPage } from './pages/NotFoundPage'
+import { ServicePage } from './pages/ServicePage'
+
+const BookCallPage = lazy(() =>
+  import('./pages/BookCallPage').then((m) => ({ default: m.BookCallPage })),
+)
+const CancelBookingPage = lazy(() =>
+  import('./pages/CancelBookingPage').then((m) => ({ default: m.CancelBookingPage })),
+)
+// Loaded on demand: the admin pages bring their own stylesheets.
+const AdminLoginPage = lazy(() => import('./admin').then((m) => ({ default: m.AdminLoginPage })))
+const AdminDashboardPage = lazy(() =>
+  import('./admin').then((m) => ({ default: m.AdminDashboardPage })),
+)
+
+function SiteLayout() {
+  return (
+    <div className="site">
+      <Navbar />
+      <main>
+        <Suspense fallback={null}>
+          <Outlet />
+        </Suspense>
+      </main>
+      <Footer />
+    </div>
+  )
+}
+
+function AdminLayout() {
+  return (
+    <main className="site-main site-main--admin">
+      <Suspense fallback={null}>
+        <Outlet />
+      </Suspense>
+    </main>
+  )
+}
 
 function App() {
   const { pathname, hash } = useLocation()
-  const isAdminRoute = pathname.startsWith('/admin')
 
   useEffect(() => {
-    if (hash) {
-      const el = document.querySelector(hash)
-      el?.scrollIntoView({ behavior: 'smooth' })
-    } else {
-      window.scrollTo(0, 0)
-    }
+    if (hash) document.getElementById(hash.slice(1))?.scrollIntoView()
+    else window.scrollTo({ top: 0, behavior: 'instant' })
   }, [pathname, hash])
 
+  useEffect(() => applyHead(pathname), [pathname])
+
   return (
-    <>
-      {!isAdminRoute && <Navbar />}
-      <main className={isAdminRoute ? 'site-main site-main--admin' : 'site-main'}>
-        <Routes>
-          <Route path="/" element={<HomePage />} />
-          <Route path="/contact" element={<ContactPage />} />
-          <Route path="/book" element={<BookCallPage />} />
-          <Route path="/book/cancel" element={<CancelBookingPage />} />
-          <Route path="/livestock-software" element={<LivestockSoftwarePage />} />
-          <Route path="/contest-platforms" element={<ContestPlatformsPage />} />
-          <Route path="/inventory-systems" element={<InventorySystemsPage />} />
-          <Route path="/cjis-booking" element={<CjisBookingPage />} />
-          <Route path="/qa-testing" element={<QATestingPage />} />
-          <Route path="/admin/login" element={<AdminLoginPage />} />
-          <Route path="/admin" element={<AdminDashboardPage />} />
-          <Route path="/agency-solutions" element={<AgencySolutionsPage />} />
-          <Route path="/ai-automation" element={<AIAutomationPage />} />
-          <Route path="/case-study/marblesemen" element={<MarbleSemenCaseStudy />} />
-        </Routes>
-      </main>
-      {!isAdminRoute && <Footer />}
-      {!isAdminRoute && <BackToTop hideOnContact={pathname === '/contact'} />}
-    </>
+    <Routes>
+      <Route element={<SiteLayout />}>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/contact" element={<ContactPage />} />
+        <Route path="/book" element={<BookCallPage />} />
+        <Route path="/book/cancel" element={<CancelBookingPage />} />
+        <Route path="/case-study/marblesemen" element={<MarbleSemenCaseStudy />} />
+        {SERVICES.map((service) => (
+          <Route key={service.path} path={service.path} element={<ServicePage service={service} />} />
+        ))}
+        <Route path="/agency-solutions" element={<Navigate to="/cjis-booking" replace />} />
+        <Route path="*" element={<NotFoundPage />} />
+      </Route>
+      <Route element={<AdminLayout />}>
+        <Route path="/admin/login" element={<AdminLoginPage />} />
+        <Route path="/admin" element={<AdminDashboardPage />} />
+      </Route>
+    </Routes>
   )
 }
 
