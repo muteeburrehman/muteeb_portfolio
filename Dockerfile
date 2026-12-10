@@ -16,6 +16,7 @@ ENV VITE_CONTACT_API_URL=$VITE_CONTACT_API_URL VITE_SITE_URL=$VITE_SITE_URL
 COPY --from=web-deps /app/node_modules ./node_modules
 COPY package.json package-lock.json index.html vite.config.ts tsconfig*.json ./
 COPY src ./src
+COPY scripts ./scripts
 COPY public ./public
 RUN npm run build
 

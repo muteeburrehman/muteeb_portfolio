@@ -4,8 +4,6 @@ import { cancelBooking, fetchBookingManage, type BookingManagePreview } from '..
 import { CheckIcon } from '../components/icons'
 import { EmailInboxNotice } from '../components/EmailInboxNotice'
 import { Button } from '../components/ui/Button'
-import { Reveal } from '../components/ui/Reveal'
-import { SectionLabel } from '../components/ui/SectionLabel'
 
 export function CancelBookingPage() {
   const [params] = useSearchParams()
@@ -58,23 +56,22 @@ export function CancelBookingPage() {
     })
 
   return (
-    <div className="section-off min-h-screen pb-16 pt-8">
-      <div className="container section-block max-w-xl">
-        <Reveal>
-          <SectionLabel>Schedule</SectionLabel>
-          <h1 className="heading-section">Cancel discovery call</h1>
+    <div className="page">
+      <div className="wrap !max-w-2xl">
+        <div>
+          <h1>Cancel discovery call</h1>
           <p className="mt-4 text-muted">
             Cancelling frees that time for other clients. You can book again anytime on the schedule
             page.
           </p>
-        </Reveal>
+        </div>
 
-        <Reveal delay={80} className="panel-surface mt-10 p-6 sm:p-8">
+        <div className="panel-surface mt-10 p-6 sm:p-8">
           {loading && <p className="text-sm text-muted">Loading booking…</p>}
 
           {error && (
             <div
-              className="rounded-lg border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-400"
+              className="rounded-lg border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-700"
               role="alert"
             >
               {error}
@@ -106,7 +103,7 @@ export function CancelBookingPage() {
               </p>
               <Button
                 variant="outline"
-                className="mt-8 w-full border-red-500/40 text-red-400 hover:border-red-500/60 hover:bg-red-500/10"
+                className="mt-8 w-full border-red-500/40 text-red-700 hover:border-red-500/60 hover:bg-red-500/10"
                 disabled={cancelling}
                 onClick={handleCancel}
               >
@@ -137,7 +134,7 @@ export function CancelBookingPage() {
               ← Back to booking
             </Link>
           </p>
-        </Reveal>
+        </div>
       </div>
     </div>
   )

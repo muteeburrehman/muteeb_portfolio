@@ -146,7 +146,7 @@ export function ContactForm() {
         </div>
         <h3 className="contact-form-success-title">Message sent successfully</h3>
         <p className="contact-form-success-text">
-          Thanks for reaching out — I&apos;ll get back to you soon. You can also email{' '}
+          Thanks for reaching out — we&apos;ll get back to you soon. You can also email{' '}
           <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.
         </p>
         {confirmedEmail ? (
@@ -190,7 +190,6 @@ export function ContactForm() {
             type="text"
             value={form.name}
             onChange={(e) => updateField('name', e.target.value)}
-            placeholder="John Doe"
             className="form-input"
             disabled={submitting}
             autoComplete="name"
@@ -206,7 +205,6 @@ export function ContactForm() {
             type="email"
             value={form.email}
             onChange={(e) => updateField('email', e.target.value)}
-            placeholder="you@company.com"
             className="form-input"
             disabled={submitting}
             autoComplete="email"
@@ -243,7 +241,6 @@ export function ContactForm() {
           rows={6}
           value={form.message}
           onChange={(e) => updateField('message', e.target.value)}
-          placeholder="Tell me about your project, timeline, and goals…"
           className="form-input form-textarea"
           disabled={submitting}
         />
@@ -268,7 +265,7 @@ export function ContactForm() {
 
       <div className="contact-form-footer">
         <p className="contact-form-note">
-          Personal reply <strong>{REPLY_TIME}</strong> · No spam, ever.
+          We reply {REPLY_TIME}.
         </p>
         <button type="submit" className="btn-primary contact-form-submit" disabled={submitting}>
           {submitting ? (

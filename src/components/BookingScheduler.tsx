@@ -210,7 +210,7 @@ export function BookingScheduler() {
   }
 
   return (
-    <div className="panel-surface relative p-6 sm:p-8">
+    <div className="panel-surface relative p-4 sm:p-8">
       {submitting && (
         <div className="booking-submitting" role="status" aria-live="polite">
           <div className="booking-submitting__card">
@@ -228,7 +228,7 @@ export function BookingScheduler() {
         {(['date', 'time', 'details'] as const).map((s, i) => (
           <span
             key={s}
-            className={`rounded-full border px-3 py-1 font-mono text-[10px] tracking-wide uppercase ${
+            className={`rounded-md border px-3 py-1 text-sm ${
               step === s
                 ? 'border-accent bg-accent/10 text-accent'
                 : stepIndex > i
@@ -268,7 +268,6 @@ export function BookingScheduler() {
             <strong className="text-text-primary">{timezoneLabel}</strong>.
           </p>
           <p className="mb-4 max-w-none text-xs text-muted">
-            One booking per time slot. Booked times are hidden; cancel via email to release a slot.
             Need Saturday or Sunday?{' '}
             <Link to="/contact" className="font-medium text-accent hover:underline">
               Send us a message
@@ -291,7 +290,7 @@ export function BookingScheduler() {
                   title={fullyBooked ? 'No open slots this day' : undefined}
                   className={`min-h-[44px] rounded-lg border px-3 py-2.5 text-sm transition-all ${
                     fullyBooked
-                      ? 'cursor-not-allowed border-border bg-white/[0.02] text-muted opacity-60'
+                      ? 'cursor-not-allowed border-border bg-neutral-100 text-muted opacity-60'
                       : selectedDate === d
                         ? 'border-accent bg-accent/10 font-medium text-accent'
                         : 'border-border bg-bg-off text-text-primary hover:border-accent/40'
@@ -332,7 +331,7 @@ export function BookingScheduler() {
           {loadingSlots ? (
             <p className="text-sm text-muted">Loading slots…</p>
           ) : slots.length === 0 ? (
-            <div className="rounded-lg border border-border bg-white/[0.02] px-4 py-3 text-sm text-muted">
+            <div className="rounded-lg border border-border bg-neutral-100 px-4 py-3 text-sm text-muted">
               <p>No open slots this day. Try another weekday.</p>
               <Link to="/contact" className="mt-2 inline-flex font-medium text-accent hover:underline">
                 Or contact us directly →
@@ -347,7 +346,7 @@ export function BookingScheduler() {
                   className={`min-h-[44px] rounded-lg border px-3 py-2.5 text-sm transition-all ${
                     selectedSlot?.start === slot.start
                       ? 'border-accent bg-accent/10 font-medium text-accent'
-                      : 'border-border bg-white/5 text-white/80 hover:border-accent/50'
+                      : 'border-border bg-bg-off text-text-primary hover:border-accent/50'
                   }`}
                   onClick={() => {
                     setSelectedSlot(slot)
@@ -396,7 +395,7 @@ export function BookingScheduler() {
                 aria-invalid={fieldErrors.name ? true : undefined}
               />
               {fieldErrors.name && (
-                <p className="mt-1.5 text-xs text-red-400">{fieldErrors.name}</p>
+                <p className="mt-1.5 text-xs text-red-700">{fieldErrors.name}</p>
               )}
             </div>
             <div>
@@ -414,7 +413,7 @@ export function BookingScheduler() {
                 aria-invalid={fieldErrors.email ? true : undefined}
               />
               {fieldErrors.email && (
-                <p className="mt-1.5 text-xs text-red-400">{fieldErrors.email}</p>
+                <p className="mt-1.5 text-xs text-red-700">{fieldErrors.email}</p>
               )}
             </div>
           </div>
@@ -431,7 +430,7 @@ export function BookingScheduler() {
               maxLength={200}
             />
             {fieldErrors.company && (
-              <p className="mt-1.5 text-xs text-red-400">{fieldErrors.company}</p>
+              <p className="mt-1.5 text-xs text-red-700">{fieldErrors.company}</p>
             )}
           </div>
           <div>
@@ -463,7 +462,7 @@ export function BookingScheduler() {
               maxLength={2000}
             />
             {fieldErrors.notes ? (
-              <p className="mt-1.5 text-xs text-red-400">{fieldErrors.notes}</p>
+              <p className="mt-1.5 text-xs text-red-700">{fieldErrors.notes}</p>
             ) : null}
             <div className="mt-1 flex justify-end text-xs text-muted">
               <span>{notes.length}/2000</span>
@@ -481,7 +480,7 @@ export function BookingScheduler() {
               disabled={submitting}
               className="btn-primary booking-submit__btn w-full justify-center"
             >
-              {submitting ? 'Confirming your booking…' : 'Confirm discovery call'}
+              {submitting ? 'Confirming your booking…' : 'Confirm booking'}
               {!submitting && <ArrowIcon className="h-4 w-4" />}
             </button>
           </div>
