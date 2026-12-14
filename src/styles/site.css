@@ -39,7 +39,12 @@ body { margin: 0; overflow-x: clip; background: #fff; color: var(--ink); font: 1
 .link:hover { color: var(--brand); }
 
 /* Header */
-.wordmark { font-size: 1.4rem; font-weight: 700; letter-spacing: -0.035em; color: var(--ink); line-height: 1; padding-top: 4px; }
+.wordmark { display: inline-flex; align-items: center; gap: 10px; font-size: 1.4rem; font-weight: 700; letter-spacing: -0.035em; color: var(--ink); line-height: 1; white-space: nowrap; }
+.wordmark > svg { width: 32px; height: 32px; flex: none; margin-top: -3px; }
+.wordmark rect { fill: #0b3d30; }
+.wordmark path { fill: #c9f7df; }
+.ft .wordmark rect { fill: #c9f7df; }
+.ft .wordmark path { fill: #0b3d30; }
 .hd { position: sticky; top: 0; z-index: 50; background: var(--soft); border-bottom: 1px solid #cdeadb; }
 .hd__in { display: flex; align-items: center; gap: 40px; height: 72px; }
 .hd nav { margin-left: auto; }

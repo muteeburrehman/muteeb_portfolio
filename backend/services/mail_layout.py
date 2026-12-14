@@ -1,4 +1,4 @@
-"""Shared MuteebLabs branded email layout — matches site theme (navy + blue/green)."""
+"""Shared Muteeb Labs branded email layout — matches site theme (navy + blue/green)."""
 
 from __future__ import annotations
 
@@ -40,8 +40,8 @@ def site_label() -> str:
 
 def logo_block() -> str:
     return (
-        f'<img src="{logo_cid_src()}" width="148" height="auto" alt="{esc(BRAND)}" '
-        f'style="display:block;max-width:148px;height:auto;border:0;outline:none;" />'
+        f'<img src="{logo_cid_src()}" width="210" height="auto" alt="{esc(BRAND)}" '
+        f'style="display:block;max-width:210px;height:auto;border:0;outline:none;" />'
     )
 
 

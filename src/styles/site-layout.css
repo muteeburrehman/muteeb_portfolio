@@ -63,8 +63,8 @@
 }
 
 .site-logo--nav {
-  height: 52px;
-  max-width: 190px;
+  height: 34px;
+  max-width: 220px;
 }
 
 .site-logo--footer {
@@ -74,8 +74,8 @@
 
 @media (max-width: 768px) {
   .site-logo--nav {
-    height: 44px;
-    max-width: 160px;
+    height: 30px;
+    max-width: 190px;
   }
 }
 

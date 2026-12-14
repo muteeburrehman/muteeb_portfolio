@@ -1,6 +1,6 @@
 export const EMAIL = 'info@muteeblabs.com'
 export const BOOK_CALL_PATH = '/book'
-export const SITE_BRAND = 'MuteebLabs'
+export const SITE_BRAND = 'Muteeb Labs'
 export const LEGAL_ENTITY = 'Muteeb Labs LLC'
 export const LEGAL_ADDRESS_LINES = [
   '1209 Mountain Road Pl NE, Ste N',
