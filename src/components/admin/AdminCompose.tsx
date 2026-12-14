@@ -66,7 +66,7 @@ export function AdminCompose({ draft, onSent }: AdminComposeProps) {
       <div className="admin-compose__intro">
         <h2 className="admin-compose__title">Send message</h2>
         <p className="admin-compose__subtitle">
-          Emails use your MuteebLabs theme (logo, colors, signature). Contacts linked below are
+          Emails use your Muteeb Labs theme (logo, colors, signature). Contacts linked below are
           marked as replied after send.
         </p>
       </div>
@@ -142,7 +142,7 @@ export function composeDraftFromContact(contact: AdminContact): ComposeDraft {
   return {
     to_email: contact.email,
     recipient_name: contact.name,
-    subject: `Re: Your message to MuteebLabs`,
+    subject: `Re: Your message to Muteeb Labs`,
     message: `Hi ${first},\n\nThank you for reaching out.\n\n\n\nBest regards,`,
     contact_id: contact.id,
   }

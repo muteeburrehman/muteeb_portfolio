@@ -20,7 +20,7 @@ async function write(path, file) {
 // Empty shell for the admin area, which is not pre-rendered.
 await writeFile(
   'dist/app.html',
-  template.replace(HEAD, '<title>Admin | MuteebLabs</title><meta name="robots" content="noindex" />'),
+  template.replace(HEAD, '<title>Admin | Muteeb Labs</title><meta name="robots" content="noindex" />'),
 )
 
 for (const path of PRERENDER_PATHS) {

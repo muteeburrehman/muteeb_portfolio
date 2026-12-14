@@ -9,7 +9,7 @@ export function ContactCTA() {
         <div className="cta__copy">
           <h2>Talk to the engineer, not a sales team</h2>
           <p>
-            Muteeb Ur Rehman is the founder and lead engineer of MuteebLabs. Bring your problem to
+            Muteeb Ur Rehman is the founder and lead engineer of Muteeb Labs. Bring your problem to
             a free 30-minute call and get a straight answer on whether custom software is worth it.
           </p>
           <div className="actions">

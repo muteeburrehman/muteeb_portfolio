@@ -62,7 +62,7 @@ def render_contact_acknowledgment_html(data: ContactSubmission) -> str:
         preview_text=f"Automated confirmation — personal reply {reply_window}.",
         header_eyebrow=BRAND.upper(),
         header_title="We received your message",
-        header_subtitle=f"Hi {esc(first_name)} — thanks for reaching out to MuteebLabs.",
+        header_subtitle=f"Hi {esc(first_name)} — thanks for reaching out to Muteeb Labs.",
         body_html=body,
         footer_html=(
             f'<strong style="color:{TEXT_MUTED};">{esc(BRAND)}</strong> contact form · '

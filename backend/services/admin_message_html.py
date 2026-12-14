@@ -30,7 +30,7 @@ def render_admin_message_html(*, recipient_name: str, message: str, subject: str
         preview_text=message[:120],
         header_eyebrow=BRAND.upper(),
         header_title=subject,
-        header_subtitle="A message from the MuteebLabs team.",
+        header_subtitle="A message from the Muteeb Labs team.",
         body_html=body,
         footer_html=(
             f"Reply to "

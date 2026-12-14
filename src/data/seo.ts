@@ -8,26 +8,26 @@ type Meta = { title: string; description: string; noindex?: boolean }
 
 const PAGES: Record<string, Meta> = {
   '/': {
-    title: 'Custom Software Development in Albuquerque | MuteebLabs',
+    title: 'Custom Software Development in Albuquerque | Muteeb Labs',
     description:
-      'Outgrown your spreadsheets? MuteebLabs builds custom web platforms, inventory systems and automation around how your business works. Book a free call.',
+      'Outgrown your spreadsheets? Muteeb Labs builds custom web platforms, inventory systems and automation around how your business works. Book a free call.',
   },
   '/contact': {
-    title: 'Contact MuteebLabs | Custom Software Development',
+    title: 'Contact Muteeb Labs | Custom Software Development',
     description:
-      'Tell us about your software project. MuteebLabs usually replies within one day, or you can book a free 30-minute call.',
+      'Tell us about your software project. Muteeb Labs usually replies within one day, or you can book a free 30-minute call.',
   },
   '/book': {
-    title: 'Book a Free Software Consultation | MuteebLabs',
+    title: 'Book a Free Software Consultation | Muteeb Labs',
     description:
-      'Pick a time for a free 30-minute video call with MuteebLabs about your custom software, inventory or automation project.',
+      'Pick a time for a free 30-minute video call with Muteeb Labs about your custom software, inventory or automation project.',
   },
   '/case-study/marblesemen': {
-    title: 'Case Study: Wagyu Genetics Online Store | MuteebLabs',
+    title: 'Case Study: Wagyu Genetics Online Store | Muteeb Labs',
     description:
-      'How MuteebLabs replaced spreadsheets with an online store and genetics catalog for Marble Semen, a US Fullblood Wagyu business.',
+      'How Muteeb Labs replaced spreadsheets with an online store and genetics catalog for Marble Semen, a US Fullblood Wagyu business.',
   },
-  '/book/cancel': { title: 'Cancel a call | MuteebLabs', description: 'Cancel a booked call.', noindex: true },
+  '/book/cancel': { title: 'Cancel a call | Muteeb Labs', description: 'Cancel a booked call.', noindex: true },
 }
 
 for (const service of SERVICES) {
@@ -35,7 +35,7 @@ for (const service of SERVICES) {
 }
 
 const NOT_FOUND: Meta = {
-  title: 'Page not found | MuteebLabs',
+  title: 'Page not found | Muteeb Labs',
   description: "This page doesn't exist or has moved.",
   noindex: true,
 }

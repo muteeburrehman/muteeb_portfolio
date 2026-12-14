@@ -20,7 +20,7 @@ export function renderHead(path: string) {
     <meta name="robots" content="${noindex ? 'noindex' : 'index, follow'}" />
     <link rel="canonical" href="${url}" />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="MuteebLabs" />
+    <meta property="og:site_name" content="Muteeb Labs" />
     <meta property="og:title" content="${t}" />
     <meta property="og:description" content="${d}" />
     <meta property="og:url" content="${url}" />

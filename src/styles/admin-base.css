@@ -1,6 +1,6 @@
 /* Admin dashboard theme. Loaded only with the admin pages (see src/admin.ts). */
 :root {
-  /* MuteebLabs — professional company palette: steel blue + teal on deep slate */
+  /* Muteeb Labs — professional company palette: steel blue + teal on deep slate */
   --color-bg: #070b12;
   --color-bg-navy: #0c121c;
   --color-surface: #101826;
