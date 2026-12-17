@@ -2,7 +2,8 @@ import { Link } from 'react-router-dom'
 import {
   DM_BOT_NAME,
   EMAIL,
-  INSTAGRAM_HANDLE,
+  INSTAGRAM_COMPANY,
+  INSTAGRAM_FOUNDER,
   LEGAL_ADDRESS_LINES,
   LEGAL_ENTITY,
   LEGAL_UPDATED,
@@ -19,8 +20,9 @@ export function PrivacyPage() {
 
         <div className="legal">
           <p>
-            {LEGAL_ENTITY} ("Muteeb Labs", "we", "us") operates muteeblabs.com and the Instagram account{' '}
-            {INSTAGRAM_HANDLE}, including an automated messaging tool called "{DM_BOT_NAME}". This policy explains
+            {LEGAL_ENTITY} ("Muteeb Labs", "we", "us") operates muteeblabs.com and "{DM_BOT_NAME}", an
+            automated messaging tool we use on our Instagram accounts: {INSTAGRAM_COMPANY}, our company account, and{' '}
+            {INSTAGRAM_FOUNDER}, the personal account of our founder. This policy explains
             what information we collect, how we use it and the choices you have.
           </p>
 
@@ -49,13 +51,13 @@ export function PrivacyPage() {
 
           <h3>2. Instagram automation</h3>
           <p>
-            When you comment a keyword on a post or reel of {INSTAGRAM_HANDLE}, or tap a button in our Instagram
+            When you comment a keyword on a post or reel of one of these accounts, or tap a button in our Instagram
             direct messages, Instagram (Meta) sends us:
           </p>
           <ul>
             <li>your Instagram username and Instagram-scoped user ID</li>
             <li>the text of your comment and which post it was on</li>
-            <li>whether you follow {INSTAGRAM_HANDLE} (used only to decide which message to send)</li>
+            <li>whether you follow that account (used only to decide which message to send)</li>
             <li>the buttons you tap in our direct messages</li>
           </ul>
           <p>
@@ -66,7 +68,7 @@ export function PrivacyPage() {
           <h2>How we use it</h2>
           <ul>
             <li>To reply to your comment and send you the link or resource you requested by direct message.</li>
-            <li>To check whether you follow our account when an offer is for followers.</li>
+            <li>To check whether you follow the account when an offer is for followers.</li>
             <li>
               To keep a simple record of which resource was sent to whom, so we do not send duplicates and can
               measure which content is useful.
@@ -92,7 +94,7 @@ export function PrivacyPage() {
           <p>
             You can ask us to access or delete your information at any time; see our{' '}
             <Link to="/data-deletion">Data Deletion page</Link> or email {mail}. You can stop receiving automated
-            messages by not commenting keywords, or by blocking or restricting our account on Instagram.
+            messages by not commenting keywords, or by blocking or restricting the account on Instagram.
           </p>
 
           <h2>Children</h2>

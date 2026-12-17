@@ -30,12 +30,12 @@ const PAGES: Record<string, Meta> = {
   '/privacy': {
     title: 'Privacy Policy | Muteeb Labs',
     description:
-      'How Muteeb Labs LLC collects, uses and protects information from muteeblabs.com and the @shipitwithmuteeb Instagram automation (Ship It DM Bot).',
+      'How Muteeb Labs LLC collects, uses and protects information from muteeblabs.com and the Ship It DM Bot on our Instagram accounts @muteeblabs and @shipitwithmuteeb.',
   },
   '/data-deletion': {
     title: 'Data Deletion Instructions | Muteeb Labs',
     description:
-      'How to ask Muteeb Labs LLC to delete your information, including data from @shipitwithmuteeb on Instagram and the Ship It DM Bot.',
+      'How to ask Muteeb Labs LLC to delete your information, including data from the Ship It DM Bot on @muteeblabs and @shipitwithmuteeb.',
   },
   '/book/cancel': { title: 'Cancel a call | Muteeb Labs', description: 'Cancel a booked call.', noindex: true },
 }

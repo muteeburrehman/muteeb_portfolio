@@ -1,4 +1,4 @@
-import { DM_BOT_NAME, EMAIL, INSTAGRAM_HANDLE, LEGAL_ENTITY, LEGAL_UPDATED } from '../data/portfolio'
+import { DM_BOT_NAME, EMAIL, INSTAGRAM_ACCOUNTS, LEGAL_ENTITY, LEGAL_UPDATED } from '../data/portfolio'
 
 const mail = <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
 
@@ -12,7 +12,7 @@ export function DataDeletionPage() {
         <div className="legal">
           <p>
             You can ask {LEGAL_ENTITY} to delete any information we hold about you, including information received
-            through our Instagram account {INSTAGRAM_HANDLE} and our app "{DM_BOT_NAME}".
+            through our Instagram accounts {INSTAGRAM_ACCOUNTS} and our app "{DM_BOT_NAME}".
           </p>
 
           <h2>How to request deletion</h2>
@@ -34,7 +34,7 @@ export function DataDeletionPage() {
           <p>
             {DM_BOT_NAME} does not log you in or connect to your Instagram account. It only replies to comments on
             our own posts, so there is no app permission to remove on your side. To stop all messages, you can
-            block or restrict {INSTAGRAM_HANDLE} on Instagram.
+            block or restrict the account (or both) on Instagram.
           </p>
 
           <h2>Questions</h2>
