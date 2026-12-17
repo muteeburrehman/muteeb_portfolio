@@ -6,6 +6,14 @@ export const LEGAL_ADDRESS_LINES = [
   '1209 Mountain Road Pl NE, Ste N',
   'Albuquerque, NM 87110, USA',
 ] as const
+
+/** Legal pages (/privacy, /data-deletion) and the Instagram DM automation they cover. */
+export const LEGAL_UPDATED = 'December 17, 2026'
+/** Instagram accounts the DM bot runs on. Add any new account here before switching the bot on for it. */
+export const INSTAGRAM_COMPANY = '@muteeblabs'
+export const INSTAGRAM_FOUNDER = '@shipitwithmuteeb'
+export const INSTAGRAM_ACCOUNTS = `${INSTAGRAM_COMPANY} and ${INSTAGRAM_FOUNDER}`
+export const DM_BOT_NAME = 'Ship It DM Bot'
 export const SITE_LOGO = '/logo.png'
 export const NAME = 'Muteeb Ur Rehman'
 export const LINKEDIN_URL = 'https://www.linkedin.com/company/muteeblabs'

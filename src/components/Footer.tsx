@@ -34,6 +34,8 @@ export function Footer() {
               <li><Link to={BOOK_CALL_PATH}>Book a call</Link></li>
               <li><Link to="/contact">Send a message</Link></li>
               <li><a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+              <li><Link to="/privacy">Privacy Policy</Link></li>
+              <li><Link to="/data-deletion">Data Deletion</Link></li>
             </ul>
           </div>
         </div>

@@ -1,0 +1,114 @@
+import { Link } from 'react-router-dom'
+import {
+  DM_BOT_NAME,
+  EMAIL,
+  INSTAGRAM_COMPANY,
+  INSTAGRAM_FOUNDER,
+  LEGAL_ADDRESS_LINES,
+  LEGAL_ENTITY,
+  LEGAL_UPDATED,
+} from '../data/portfolio'
+
+const mail = <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+
+export function PrivacyPage() {
+  return (
+    <section className="page">
+      <div className="wrap">
+        <h1>Privacy Policy</h1>
+        <p className="legal__date">Last updated: {LEGAL_UPDATED}</p>
+
+        <div className="legal">
+          <p>
+            {LEGAL_ENTITY} ("Muteeb Labs", "we", "us") operates muteeblabs.com and "{DM_BOT_NAME}", an
+            automated messaging tool we use on our Instagram accounts: {INSTAGRAM_COMPANY}, our company account, and{' '}
+            {INSTAGRAM_FOUNDER}, the personal account of our founder. This policy explains
+            what information we collect, how we use it and the choices you have.
+          </p>
+
+          <h2>Who we are</h2>
+          <p>
+            {LEGAL_ENTITY}, {LEGAL_ADDRESS_LINES.join(', ')}. Contact: {mail}
+          </p>
+
+          <h2>Information we collect</h2>
+          <h3>1. Website</h3>
+          <p>We only collect what you choose to send us through the forms on muteeblabs.com:</p>
+          <ul>
+            <li>
+              <strong>Contact form:</strong> your name, email address, the topic you pick and your message.
+            </li>
+            <li>
+              <strong>Booking form:</strong> your name, email address and the call time you choose, plus your
+              company, phone number and notes if you add them.
+            </li>
+          </ul>
+          <p>
+            Our website does not use analytics, advertising cookies or tracking pixels. Like most websites, our web
+            server keeps standard technical logs (such as IP address, browser type and the page requested) for
+            security and troubleshooting.
+          </p>
+
+          <h3>2. Instagram automation</h3>
+          <p>
+            When you comment a keyword on a post or reel of one of these accounts, or tap a button in our Instagram
+            direct messages, Instagram (Meta) sends us:
+          </p>
+          <ul>
+            <li>your Instagram username and Instagram-scoped user ID</li>
+            <li>the text of your comment and which post it was on</li>
+            <li>whether you follow that account (used only to decide which message to send)</li>
+            <li>the buttons you tap in our direct messages</li>
+          </ul>
+          <p>
+            We do not receive your password, private messages with other people, or any information from your
+            account beyond the above.
+          </p>
+
+          <h2>How we use it</h2>
+          <ul>
+            <li>To reply to your comment and send you the link or resource you requested by direct message.</li>
+            <li>To check whether you follow the account when an offer is for followers.</li>
+            <li>
+              To keep a simple record of which resource was sent to whom, so we do not send duplicates and can
+              measure which content is useful.
+            </li>
+            <li>To answer messages and calls booked on our website, and to email you about them.</li>
+          </ul>
+          <p>We do not sell your information, and we do not use it for advertising profiles.</p>
+
+          <h2>Sharing</h2>
+          <p>
+            We share information only with service providers that help us run these services (our hosting
+            provider, Google, which delivers our email, and Meta Platforms, which delivers Instagram messages), or
+            when required by law.
+          </p>
+
+          <h2>Retention</h2>
+          <p>
+            Instagram automation records are kept for up to 12 months and then deleted. Website messages and
+            bookings are kept as long as needed to respond and for normal business records.
+          </p>
+
+          <h2>Your choices and rights</h2>
+          <p>
+            You can ask us to access or delete your information at any time; see our{' '}
+            <Link to="/data-deletion">Data Deletion page</Link> or email {mail}. You can stop receiving automated
+            messages by not commenting keywords, or by blocking or restricting the account on Instagram.
+          </p>
+
+          <h2>Children</h2>
+          <p>
+            Our services are not directed to children under 13, and we do not knowingly collect their information.
+          </p>
+
+          <h2>Changes</h2>
+          <p>We may update this policy. The "Last updated" date shows the latest version.</p>
+
+          <h2>Contact</h2>
+          <p>{mail}</p>
+        </div>
+      </div>
+    </section>
+  )
+}
