@@ -27,6 +27,16 @@ const PAGES: Record<string, Meta> = {
     description:
       'How Muteeb Labs replaced spreadsheets with an online store and genetics catalog for Marble Semen, a US Fullblood Wagyu business.',
   },
+  '/privacy': {
+    title: 'Privacy Policy | Muteeb Labs',
+    description:
+      'How Muteeb Labs LLC collects, uses and protects information from muteeblabs.com and the @shipitwithmuteeb Instagram automation (Ship It DM Bot).',
+  },
+  '/data-deletion': {
+    title: 'Data Deletion Instructions | Muteeb Labs',
+    description:
+      'How to ask Muteeb Labs LLC to delete your information, including data from @shipitwithmuteeb on Instagram and the Ship It DM Bot.',
+  },
   '/book/cancel': { title: 'Cancel a call | Muteeb Labs', description: 'Cancel a booked call.', noindex: true },
 }
 
