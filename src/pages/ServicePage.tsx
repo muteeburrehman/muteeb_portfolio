@@ -4,7 +4,7 @@ import { Scene } from '../components/Scene'
 import { ServiceCard } from '../components/ServiceCard'
 import { VideoPricing } from '../components/VideoPricing'
 import { BOOK_CALL_PATH, CTA_LABEL } from '../data/portfolio'
-import { SERVICES, type Service } from '../data/services'
+import { SERVICES, SOFTWARE_PRICING, type Service } from '../data/services'
 
 export function ServicePage({ service }: { service: Service }) {
   const index = SERVICES.indexOf(service)
@@ -66,7 +66,24 @@ export function ServicePage({ service }: { service: Service }) {
         </section>
       ) : null}
 
-      {service.videoPricing ? <VideoPricing /> : null}
+      {service.videoPricing ? <VideoPricing /> : (
+        <section id="pricing" className="sec sec--soft">
+          <div className="wrap split">
+            <div>
+              <h2>How pricing works</h2>
+              <p className="note">We price by project, because no two businesses need the same thing.</p>
+            </div>
+            <ul className="rows">
+              {SOFTWARE_PRICING.map(([title, text]) => (
+                <li key={title}>
+                  <h3>{title}</h3>
+                  <p>{text}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
 
       <section className="sec sec--deep">
         <div className="wrap">

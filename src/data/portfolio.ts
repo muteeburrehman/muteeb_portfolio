@@ -8,7 +8,7 @@ export const LEGAL_ADDRESS_LINES = [
 ] as const
 
 /** Legal pages (/privacy, /data-deletion) and the Instagram DM automation they cover. */
-export const LEGAL_UPDATED = 'December 17, 2026'
+export const LEGAL_UPDATED = 'December 22, 2026'
 /** Instagram accounts the DM bot runs on. Add any new account here before switching the bot on for it. */
 export const INSTAGRAM_COMPANY = '@muteeblabs'
 export const INSTAGRAM_FOUNDER = '@shipitwithmuteeb'
@@ -50,6 +50,15 @@ export const CONTACT_TOPICS = [
   'AI Promo Videos & Ads',
   'Consultation',
   'Other',
+] as const
+
+/** Optional question on the contact form. The first choice is the default and is not sent. */
+export const CONTACT_BUDGETS = [
+  'Not sure yet',
+  'Under $1,000',
+  '$1,000 to $5,000',
+  '$5,000 to $15,000',
+  'More than $15,000',
 ] as const
 
 export type WorkId = 'pitprize' | 'marblesemen'

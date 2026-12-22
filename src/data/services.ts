@@ -19,6 +19,14 @@ export type Service = {
   videoPricing?: boolean
 }
 
+/** "How pricing works" on every service page except the video one, which shows prices. */
+export const SOFTWARE_PRICING = [
+  ['Free consultation', 'Show us the problem on a 30-minute video call. There is no obligation.'],
+  ['Written quote', 'You see the full price and what it includes before any work starts.'],
+  ['Start small', 'We can do the most important part first and add the rest when you are ready.'],
+  ['What changes the price', 'The size of the job, taking payments, connecting to other software, different types of users and moving old data.'],
+] as const
+
 export const SERVICES: readonly Service[] = [
   {
     path: '/contest-platforms',

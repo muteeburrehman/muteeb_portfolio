@@ -7,7 +7,7 @@ export const FAQ = [
   ],
   [
     'How much does custom software cost?',
-    'It depends on what you need built. After the consultation we scope the work and give you an estimate, so you know the price before you commit.',
+    'It depends on what you need built. After the consultation you get a written quote, so you know the price before you commit. If the full project is too much for now, we can start with the most important part.',
   ],
   [
     'How much does a promo video cost?',

@@ -36,7 +36,8 @@ export function PrivacyPage() {
           <p>We only collect what you choose to send us through the forms on muteeblabs.com:</p>
           <ul>
             <li>
-              <strong>Contact form:</strong> your name, email address, the topic you pick and your message.
+              <strong>Contact form:</strong> your name, email address, the topic you pick, your message
+              and a budget range if you choose one.
             </li>
             <li>
               <strong>Booking form:</strong> your name, email address and the call time you choose, plus your
