@@ -123,7 +123,7 @@ async def book_discovery_call(payload: BookingCreate) -> BookingCreateResponse:
         timezone=str(rules.timezone),
         meeting_link=record.meeting_link,
         cancel_url=booking_cancel_url(record.cancel_token),
-        detail="Discovery call booked successfully.",
+        detail="Consultation booked successfully.",
     )
 
 

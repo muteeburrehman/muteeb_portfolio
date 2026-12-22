@@ -1,4 +1,4 @@
-"""Email notifications when a discovery call is booked or cancelled."""
+"""Email notifications when a consultation is booked or cancelled."""
 
 from __future__ import annotations
 
@@ -46,7 +46,7 @@ def send_booking_emails(booking: BookingRecord, tz_name: str) -> None:
     if not team_recipients:
         logger.warning("No admin recipients (EMAIL_TO / EMAIL_ADMIN_COPY) — skipping team booking email")
 
-    team_subject = f"[{BRAND}] New discovery call — {booking.name} ({when})"
+    team_subject = f"[{BRAND}] New consultation — {booking.name} ({when})"
     team_body = (
         f"New booking on the website.\n\n"
         f"Name: {booking.name}\n"
@@ -68,10 +68,10 @@ def send_booking_emails(booking: BookingRecord, tz_name: str) -> None:
         team_body += f"\nCancel link: {booking_cancel_url(booking.cancel_token)}\n"
 
     first = booking.name.split()[0] if booking.name else "there"
-    client_subject = f"Your discovery call with {BRAND} is confirmed"
+    client_subject = f"Your consultation with {BRAND} is confirmed"
     client_body = (
         f"Hi {first},\n\n"
-        f"Your discovery call is confirmed.\n\n"
+        f"Your consultation is confirmed.\n\n"
         f"When: {when}\n"
         f"Join link: {booking.meeting_link}\n\n"
         f"We'll use this time to understand your project and outline next steps.\n\n"
@@ -167,10 +167,10 @@ def send_booking_cancelled_email(booking: BookingRecord, tz_name: str) -> None:
             try:
                 send_raw_email(
                     to_addrs=[booking.email],
-                    subject=f"Discovery call cancelled — {BRAND}",
+                    subject=f"Consultation cancelled — {BRAND}",
                     plain_body=(
                         f"Hi {first},\n\n"
-                        f"Your discovery call on {when} has been cancelled.\n"
+                        f"Your consultation on {when} has been cancelled.\n"
                         f"You can book another time on our website when ready.\n\n"
                         f"— {os.getenv('MAIL_SIGN_NAME', 'Muteeb Ur Rehman')}\n"
                         f"{BRAND}\n"

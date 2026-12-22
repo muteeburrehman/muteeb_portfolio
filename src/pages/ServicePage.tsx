@@ -2,8 +2,9 @@ import { Link } from 'react-router-dom'
 import { ContactCTA } from '../components/ContactCTA'
 import { Scene } from '../components/Scene'
 import { ServiceCard } from '../components/ServiceCard'
-import { BOOK_CALL_PATH } from '../data/portfolio'
-import { SERVICES, type Service } from '../data/services'
+import { VideoPricing } from '../components/VideoPricing'
+import { BOOK_CALL_PATH, CTA_LABEL } from '../data/portfolio'
+import { SERVICES, SOFTWARE_PRICING, type Service } from '../data/services'
 
 export function ServicePage({ service }: { service: Service }) {
   const index = SERVICES.indexOf(service)
@@ -17,8 +18,12 @@ export function ServicePage({ service }: { service: Service }) {
             <h1>{service.headline}</h1>
             <p className="lead">{service.intro}</p>
             <div className="actions">
-              <Link to={BOOK_CALL_PATH} className="btn btn--main">Book a free call</Link>
-              <Link to="/contact" className="link">Send a message</Link>
+              <Link to={BOOK_CALL_PATH} className="btn btn--main">{CTA_LABEL}</Link>
+              {service.videoPricing ? (
+                <a href="#pricing" className="link">See styles and prices</a>
+              ) : (
+                <Link to="/contact" className="link">Send project details</Link>
+              )}
             </div>
           </div>
           <div>
@@ -44,6 +49,41 @@ export function ServicePage({ service }: { service: Service }) {
           </ul>
         </div>
       </section>
+
+      {service.steps ? (
+        <section className="sec sec--follow">
+          <div className="wrap split">
+            <h2>How it works</h2>
+            <ol className="rows">
+              {service.steps.map(([title, text]) => (
+                <li key={title}>
+                  <h3>{title}</h3>
+                  <p>{text}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+      ) : null}
+
+      {service.videoPricing ? <VideoPricing /> : (
+        <section id="pricing" className="sec sec--soft">
+          <div className="wrap split">
+            <div>
+              <h2>How pricing works</h2>
+              <p className="note">We price by project, because no two businesses need the same thing.</p>
+            </div>
+            <ul className="rows">
+              {SOFTWARE_PRICING.map(([title, text]) => (
+                <li key={title}>
+                  <h3>{title}</h3>
+                  <p>{text}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
 
       <section className="sec sec--deep">
         <div className="wrap">

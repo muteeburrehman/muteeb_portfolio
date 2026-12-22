@@ -4,10 +4,10 @@ import { Footer } from './components/Footer'
 import { Navbar } from './components/Navbar'
 import { SERVICES } from './data/services'
 import { applyHead } from './lib/head'
+import { CaseStudyPage } from './pages/CaseStudyPage'
 import { ContactPage } from './pages/ContactPage'
 import { DataDeletionPage } from './pages/DataDeletionPage'
 import { HomePage } from './pages/HomePage'
-import { MarbleSemenCaseStudy } from './pages/MarbleSemenCaseStudy'
 import { NotFoundPage } from './pages/NotFoundPage'
 import { PrivacyPage } from './pages/PrivacyPage'
 import { ServicePage } from './pages/ServicePage'
@@ -65,7 +65,8 @@ function App() {
         <Route path="/contact" element={<ContactPage />} />
         <Route path="/book" element={<BookCallPage />} />
         <Route path="/book/cancel" element={<CancelBookingPage />} />
-        <Route path="/case-study/marblesemen" element={<MarbleSemenCaseStudy />} />
+        <Route path="/case-study/pitprize" element={<CaseStudyPage id="pitprize" />} />
+        <Route path="/case-study/marblesemen" element={<CaseStudyPage id="marblesemen" />} />
         <Route path="/privacy" element={<PrivacyPage />} />
         <Route path="/data-deletion" element={<DataDeletionPage />} />
         {SERVICES.map((service) => (

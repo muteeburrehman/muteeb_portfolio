@@ -1,15 +1,20 @@
 import { useState, type FormEvent } from 'react'
-import { CONTACT_TOPICS, EMAIL, REPLY_TIME } from '../data/portfolio'
+import { Link } from 'react-router-dom'
+import { BOOK_CALL_PATH, CONTACT_BUDGETS, CONTACT_TOPICS, CTA_LABEL, EMAIL, REPLY_TIME } from '../data/portfolio'
 import { ArrowIcon, CheckIcon } from './icons'
 import { EmailInboxNotice } from './EmailInboxNotice'
 
 const CONTACT_ENDPOINT =
   (import.meta.env.VITE_CONTACT_API_URL as string | undefined)?.trim() || '/api/contact'
 
+/** The API accepts 5000 characters. This leaves room for the budget line. */
+const MESSAGE_MAX = 4900
+
 type FormState = {
   name: string
   email: string
   topic: string
+  budget: string
   message: string
 }
 
@@ -19,6 +24,7 @@ const initial: FormState = {
   name: '',
   email: '',
   topic: CONTACT_TOPICS[0],
+  budget: CONTACT_BUDGETS[0],
   message: '',
 }
 
@@ -97,6 +103,9 @@ export function ContactForm() {
     setStatus('submitting')
     setError(null)
 
+    const message = form.message.trim()
+    const hasBudget = form.budget !== CONTACT_BUDGETS[0]
+
     try {
       const res = await fetch(CONTACT_ENDPOINT, {
         method: 'POST',
@@ -105,7 +114,7 @@ export function ContactForm() {
           name: form.name.trim(),
           email: form.email.trim(),
           topic: form.topic,
-          message: form.message.trim(),
+          message: hasBudget ? `Budget: ${form.budget}\n\n${message}` : message,
         }),
       })
 
@@ -154,6 +163,7 @@ export function ContactForm() {
         ) : (
           <EmailInboxNotice className="contact-form-success-notice" />
         )}
+        <Link to={BOOK_CALL_PATH} className="btn-primary">{CTA_LABEL}</Link>
         <button
           type="button"
           className="btn-secondary"
@@ -176,8 +186,8 @@ export function ContactForm() {
   return (
     <form onSubmit={handleSubmit} className="contact-form panel-surface" noValidate>
       <div className="contact-form-header">
-        <h2 className="contact-form-title">Send a message</h2>
-        <p className="contact-form-subtitle">Tell us about your project, timeline, and goals.</p>
+        <h2 className="contact-form-title">Project details</h2>
+        <p className="contact-form-subtitle">Tell us what you need, your timeline and your goals.</p>
       </div>
 
       <div className="contact-form-row">
@@ -233,12 +243,32 @@ export function ContactForm() {
       </div>
 
       <div className="form-field">
+        <label htmlFor="budget" className="form-label">
+          Budget (optional)
+        </label>
+        <select
+          id="budget"
+          value={form.budget}
+          onChange={(e) => setForm({ ...form, budget: e.target.value })}
+          className="form-input form-select"
+          disabled={submitting}
+        >
+          {CONTACT_BUDGETS.map((b) => (
+            <option key={b} value={b}>
+              {b}
+            </option>
+          ))}
+        </select>
+      </div>
+
+      <div className="form-field">
         <label htmlFor="message" className="form-label">
           Message
         </label>
         <textarea
           id="message"
           rows={6}
+          maxLength={MESSAGE_MAX}
           value={form.message}
           onChange={(e) => updateField('message', e.target.value)}
           className="form-input form-textarea"
@@ -257,7 +287,7 @@ export function ContactForm() {
                 : ''}
             </span>
           )}
-          <span className="form-hint">{form.message.length}/5000</span>
+          <span className="form-hint">{form.message.length}/{MESSAGE_MAX}</span>
         </div>
       </div>
 

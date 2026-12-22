@@ -97,7 +97,7 @@ export function BookingScheduler() {
       .then(setConfig)
       .catch(() =>
         setError(
-          'Scheduling API is not reachable. Start the backend (uvicorn on port 8000) or use the contact form.',
+          'Scheduling API is not reachable. Start the backend (uvicorn on port 8000) or send a message.',
         ),
       )
       .finally(() => setConfigLoading(false))
@@ -250,7 +250,7 @@ export function BookingScheduler() {
           {error.includes('not reachable') && (
             <span className="mt-2 block">
               <Link to="/contact" className="font-medium underline">
-                Go to contact form →
+                Send project details instead →
               </Link>
             </span>
           )}
@@ -264,7 +264,7 @@ export function BookingScheduler() {
       {!configLoading && config && step === 'date' && (
         <div>
           <p className="mb-2 max-w-none text-sm text-muted">
-            Pick a weekday ({config.slot_duration_minutes}-minute discovery call). All times in{' '}
+            Pick a weekday ({config.slot_duration_minutes}-minute consultation). All times in{' '}
             <strong className="text-text-primary">{timezoneLabel}</strong>.
           </p>
           <p className="mb-4 max-w-none text-xs text-muted">
@@ -334,7 +334,7 @@ export function BookingScheduler() {
             <div className="rounded-lg border border-border bg-neutral-100 px-4 py-3 text-sm text-muted">
               <p>No open slots this day. Try another weekday.</p>
               <Link to="/contact" className="mt-2 inline-flex font-medium text-accent hover:underline">
-                Or contact us directly →
+                Or send us a message →
               </Link>
             </div>
           ) : (
