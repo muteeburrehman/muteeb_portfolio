@@ -258,10 +258,10 @@ export function AdminDashboardPage() {
   function handleCancelBooking(booking: AdminBooking) {
     if (booking.status === 'cancelled') return
     setConfirm({
-      title: 'Cancel discovery call?',
+      title: 'Cancel consultation?',
       message: (
         <>
-          Cancel this <strong>{SITE_BRAND}</strong> discovery call?{' '}
+          Cancel this <strong>{SITE_BRAND}</strong> consultation?{' '}
           <span className="admin-modal__client">{booking.name}</span> will receive a cancellation email
           and the time slot will reopen for others.
         </>

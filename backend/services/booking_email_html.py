@@ -78,7 +78,7 @@ def render_team_booking_html(
 
     body = (
         f'<p style="margin:0;padding:22px 0 12px;color:{TEXT_MUTED};font-size:15px;line-height:1.6;">'
-        f"A new discovery call was booked on <strong style=\"color:{TEXT};\">{esc(site_label())}</strong>.</p>"
+        f"A new consultation was booked on <strong style=\"color:{TEXT};\">{esc(site_label())}</strong>.</p>"
         f"{accent_divider()}"
         f'<table role="presentation" width="100%" cellspacing="0" cellpadding="0">{rows}</table>'
         f"{notes_block}"
@@ -94,10 +94,10 @@ def render_team_booking_html(
     )
 
     return render_email(
-        page_title=f"New discovery call — {BRAND}",
+        page_title=f"New consultation — {BRAND}",
         preview_text=f"New booking from {booking.name} — {when}",
         header_eyebrow=BRAND.upper(),
-        header_title="New discovery call",
+        header_title="New consultation",
         header_subtitle="Reply to the client from your inbox — their email is on the booking.",
         body_html=body,
         footer_html=(
@@ -121,7 +121,7 @@ def render_client_booking_html(*, booking: BookingRecord, when: str, first_name:
 
     body = (
         f'<p style="margin:0;padding:22px 0 8px;color:{TEXT_MUTED};font-size:15px;line-height:1.65;">'
-        f"Hi <strong style=\"color:{TEXT};\">{esc(first_name)}</strong> — your discovery call is confirmed.</p>"
+        f"Hi <strong style=\"color:{TEXT};\">{esc(first_name)}</strong> — your consultation is confirmed.</p>"
         f"{accent_divider()}"
         f'<table role="presentation" width="100%" cellspacing="0" cellpadding="0">'
         f"{meta_row('When', when)}"
@@ -141,8 +141,8 @@ def render_client_booking_html(*, booking: BookingRecord, when: str, first_name:
     )
 
     return render_email(
-        page_title=f"Discovery call confirmed — {BRAND}",
-        preview_text=f"Your call is confirmed for {when}",
+        page_title=f"Consultation confirmed — {BRAND}",
+        preview_text=f"Your consultation is confirmed for {when}",
         header_eyebrow=BRAND.upper(),
         header_title="You're booked",
         header_subtitle="Check this email for your meeting link, time, and cancel option.",
@@ -174,7 +174,7 @@ def render_team_cancel_html(
     )
     body = (
         f'<p style="margin:0;padding:22px 0 12px;color:{TEXT_MUTED};font-size:15px;line-height:1.6;">'
-        f"A discovery call was cancelled. The time slot is <strong style=\"color:{TEXT};\">open again</strong> "
+        f"A consultation was cancelled. The time slot is <strong style=\"color:{TEXT};\">open again</strong> "
         f"for other clients.</p>"
         f"{accent_divider()}"
         f'<table role="presentation" width="100%" cellspacing="0" cellpadding="0">{rows}</table>'
@@ -193,7 +193,7 @@ def render_team_cancel_html(
 def render_client_cancel_html(*, when: str, first_name: str) -> str:
     body = (
         f'<p style="margin:0;padding:22px 0 8px;color:{TEXT_MUTED};font-size:15px;line-height:1.65;">'
-        f"Hi <strong style=\"color:{TEXT};\">{esc(first_name)}</strong> — your discovery call on "
+        f"Hi <strong style=\"color:{TEXT};\">{esc(first_name)}</strong> — your consultation on "
         f"<strong style=\"color:{TEXT};\">{esc(when)}</strong> has been cancelled.</p>"
         f"{accent_divider()}"
         f'<p style="margin:0 0 18px;color:{TEXT_MUTED};font-size:14px;line-height:1.65;">'
@@ -203,7 +203,7 @@ def render_client_cancel_html(*, when: str, first_name: str) -> str:
     )
     return render_email(
         page_title=f"Call cancelled — {BRAND}",
-        preview_text=f"Your discovery call on {when} was cancelled",
+        preview_text=f"Your consultation on {when} was cancelled",
         header_eyebrow=BRAND.upper(),
         header_title="Booking cancelled",
         header_subtitle="No further action needed unless you want to rebook.",

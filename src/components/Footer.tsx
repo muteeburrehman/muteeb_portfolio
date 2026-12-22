@@ -1,7 +1,30 @@
 import { Link } from 'react-router-dom'
-import { BOOK_CALL_PATH, EMAIL, LEGAL_ADDRESS_LINES, LEGAL_ENTITY, LINKEDIN_URL } from '../data/portfolio'
+import {
+  BOOK_CALL_PATH,
+  COMPANY_SOCIALS,
+  CTA_LABEL,
+  EMAIL,
+  FOUNDER_SOCIALS,
+  LEGAL_ADDRESS_LINES,
+  LEGAL_ENTITY,
+} from '../data/portfolio'
 import { SERVICES } from '../data/services'
 import { Wordmark } from './Wordmark'
+
+function SocialList({ title, links }: { title: string; links: typeof COMPANY_SOCIALS | typeof FOUNDER_SOCIALS }) {
+  return (
+    <>
+      <h2>{title}</h2>
+      <ul>
+        {links.map(([name, url]) => (
+          <li key={url}>
+            <a href={url} target="_blank" rel="noopener noreferrer">{name}</a>
+          </li>
+        ))}
+      </ul>
+    </>
+  )
+}
 
 export function Footer() {
   return (
@@ -28,18 +51,23 @@ export function Footer() {
             </ul>
           </div>
           <div>
-            <h2>Contact</h2>
+            <h2>Start a project</h2>
             <ul>
+              <li><Link to={BOOK_CALL_PATH}>{CTA_LABEL}</Link></li>
+              <li><Link to="/contact">Send project details</Link></li>
               <li><a href={`mailto:${EMAIL}`}>{EMAIL}</a></li>
-              <li><Link to={BOOK_CALL_PATH}>Book a call</Link></li>
-              <li><Link to="/contact">Send a message</Link></li>
-              <li><a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-              <li><Link to="/privacy">Privacy Policy</Link></li>
-              <li><Link to="/data-deletion">Data Deletion</Link></li>
             </ul>
           </div>
+          <div className="ft__social">
+            <SocialList title="Follow Muteeb Labs" links={COMPANY_SOCIALS} />
+            <SocialList title="Ship It with Muteeb" links={FOUNDER_SOCIALS} />
+          </div>
         </div>
-        <p className="ft__end" suppressHydrationWarning>© {new Date().getFullYear()} {LEGAL_ENTITY}</p>
+        <div className="ft__end">
+          <p suppressHydrationWarning>© {new Date().getFullYear()} {LEGAL_ENTITY}</p>
+          <Link to="/privacy">Privacy Policy</Link>
+          <Link to="/data-deletion">Data Deletion</Link>
+        </div>
       </div>
     </footer>
   )

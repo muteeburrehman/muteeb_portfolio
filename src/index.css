@@ -6,8 +6,14 @@
 @font-face { font-family: 'Epilogue'; src: url('/fonts/epilogue-bold.woff2') format('woff2'); font-weight: 700; font-display: swap; }
 @font-face { font-family: 'Epilogue'; src: url('/fonts/epilogue-extrabold.woff2') format('woff2'); font-weight: 800; font-display: swap; }
 
+/* Arial sized to match Epilogue, so text does not jump when the web font arrives. */
+@font-face { font-family: 'Epilogue Fallback'; src: local('Arial'), local('Roboto'); font-weight: 400; size-adjust: 111.7%; ascent-override: 70.7%; descent-override: 21.5%; line-gap-override: 0%; }
+@font-face { font-family: 'Epilogue Fallback'; src: local('Arial'), local('Roboto'); font-weight: 500; size-adjust: 113.4%; ascent-override: 69.7%; descent-override: 21.2%; line-gap-override: 0%; }
+@font-face { font-family: 'Epilogue Fallback'; src: local('Arial Bold'), local('Roboto Bold'); font-weight: 600; size-adjust: 106.2%; ascent-override: 74.4%; descent-override: 22.6%; line-gap-override: 0%; }
+@font-face { font-family: 'Epilogue Fallback'; src: local('Arial Bold'), local('Roboto Bold'); font-weight: 700; size-adjust: 107.8%; ascent-override: 73.3%; descent-override: 22.3%; line-gap-override: 0%; }
+
 @theme {
-  --font-sans: 'Epilogue', system-ui, sans-serif;
+  --font-sans: 'Epilogue', 'Epilogue Fallback', system-ui, sans-serif;
   --color-accent: #0d6b4a;
   --color-accent-hover: #0a5039;
   --color-border: #d3ddd8;

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { BOOK_CALL_PATH } from '../data/portfolio'
+import { BOOK_CALL_PATH, CTA_LABEL } from '../data/portfolio'
 import { SERVICES } from '../data/services'
 import { ChevronDownIcon } from './icons'
 import { SmartLink } from './SmartLink'
@@ -65,10 +65,7 @@ export function Navbar() {
               <SmartLink to="/#about" onClick={close}>About</SmartLink>
             </li>
             <li>
-              <Link to="/contact" onClick={close}>Contact</Link>
-            </li>
-            <li>
-              <Link to={BOOK_CALL_PATH} className="btn btn--main" onClick={close}>Book a call</Link>
+              <Link to={BOOK_CALL_PATH} className="btn btn--main" onClick={close}>{CTA_LABEL}</Link>
             </li>
           </ul>
         </nav>

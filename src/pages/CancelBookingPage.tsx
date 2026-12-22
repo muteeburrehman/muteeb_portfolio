@@ -59,7 +59,7 @@ export function CancelBookingPage() {
     <div className="page">
       <div className="wrap !max-w-2xl">
         <div>
-          <h1>Cancel discovery call</h1>
+          <h1>Cancel your consultation</h1>
           <p className="mt-4 text-muted">
             Cancelling frees that time for other clients. You can book again anytime on the schedule
             page.
@@ -89,7 +89,7 @@ export function CancelBookingPage() {
               </p>
               <EmailInboxNotice className="mt-5 text-left" />
               <Button to="/book" className="mt-6">
-                Book a new call
+                Book a new consultation
               </Button>
             </div>
           )}
@@ -116,7 +116,7 @@ export function CancelBookingPage() {
             <div>
               <p className="text-sm text-muted">This booking was already cancelled.</p>
               <Button to="/book" className="mt-6">
-                Book a new call
+                Book a new consultation
               </Button>
             </div>
           )}

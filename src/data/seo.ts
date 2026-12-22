@@ -1,5 +1,13 @@
 import { FAQ } from './faq'
-import { EMAIL, LEGAL_ENTITY, LINKEDIN_URL, NAME, SITE_BRAND } from './portfolio'
+import {
+  COMPANY_SOCIALS,
+  EMAIL,
+  FOUNDER_LINKEDIN_URL,
+  FOUNDER_SOCIALS,
+  LEGAL_ENTITY,
+  NAME,
+  SITE_BRAND,
+} from './portfolio'
 import { SERVICES } from './services'
 
 export const SITE_URL = 'https://muteeblabs.com'
@@ -10,17 +18,22 @@ const PAGES: Record<string, Meta> = {
   '/': {
     title: 'Custom Software Development in Albuquerque | Muteeb Labs',
     description:
-      'Outgrown your spreadsheets? Muteeb Labs builds custom web platforms, inventory systems and automation around how your business works. Book a free call.',
+      'Outgrown your spreadsheets? Muteeb Labs builds custom web platforms, inventory systems and automation around how your business works. Book a free consultation.',
   },
   '/contact': {
-    title: 'Contact Muteeb Labs | Custom Software Development',
+    title: 'Tell Us About Your Software Project | Muteeb Labs',
     description:
-      'Tell us about your software project. Muteeb Labs usually replies within one day, or you can book a free 30-minute call.',
+      'Describe the software you need and Muteeb Labs will reply, usually within one day. Or book a free 30-minute consultation.',
   },
   '/book': {
     title: 'Book a Free Software Consultation | Muteeb Labs',
     description:
       'Pick a time for a free 30-minute video call with Muteeb Labs about your custom software, inventory or automation project.',
+  },
+  '/case-study/pitprize': {
+    title: 'Case Study: Racing Contest Platform | Muteeb Labs',
+    description:
+      'How Muteeb Labs built PitPrize, a racing contest platform with live leaderboards, automatic scoring, Stripe payments and cash prizes.',
   },
   '/case-study/marblesemen': {
     title: 'Case Study: Wagyu Genetics Online Store | Muteeb Labs',
@@ -37,7 +50,7 @@ const PAGES: Record<string, Meta> = {
     description:
       'How to ask Muteeb Labs LLC to delete your information, including data from the Ship It DM Bot on @muteeblabs and @shipitwithmuteeb.',
   },
-  '/book/cancel': { title: 'Cancel a call | Muteeb Labs', description: 'Cancel a booked call.', noindex: true },
+  '/book/cancel': { title: 'Cancel a consultation | Muteeb Labs', description: 'Cancel a booked consultation.', noindex: true },
 }
 
 for (const service of SERVICES) {
@@ -74,8 +87,13 @@ export function jsonLdFor(path: string): object[] {
       postalCode: '87110',
       addressCountry: 'US',
     },
-    founder: { '@type': 'Person', name: NAME, jobTitle: 'Founder and lead engineer' },
-    sameAs: [LINKEDIN_URL],
+    founder: {
+      '@type': 'Person',
+      name: NAME,
+      jobTitle: 'Founder and lead engineer',
+      sameAs: [FOUNDER_LINKEDIN_URL, ...FOUNDER_SOCIALS.map(([, url]) => url)],
+    },
+    sameAs: COMPANY_SOCIALS.map(([, url]) => url),
   }
   const items: object[] = [business]
 

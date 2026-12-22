@@ -13,6 +13,10 @@ export type Service = {
   imageAlt: string
   /** True when the picture is an example screen rather than client work. */
   example?: boolean
+  /** Optional extra sections. A service without them keeps the standard page. */
+  steps?: readonly (readonly [string, string])[]
+  /** Shows the styles, prices and packages from src/data/videoPricing.ts. */
+  videoPricing?: boolean
 }
 
 export const SERVICES: readonly Service[] = [
@@ -118,9 +122,44 @@ export const SERVICES: readonly Service[] = [
       ['Connected systems', 'Workflows between email, CRM and databases, using n8n or custom code.'],
     ],
   },
+  {
+    path: '/ai-promo-videos',
+    image: 'promo',
+    imageAlt: 'Three example promo reels on phones, for work shoes, a coffee shop and a candle maker',
+    example: true,
+    seoTitle: 'AI Promo Videos & Video Ads for Small Business',
+    name: 'AI Promo Videos & Ads',
+    summary:
+      'Scroll-stopping promo reels and video ads for your business, made with AI, delivered every week.',
+    headline: 'Promo videos and ads, without a camera or an editor',
+    intro:
+      'You know your business needs video, but finding the time to film, edit and post every week is hard. We make the reels and ads for you with AI and deliver them ready to post.',
+    features: [
+      [
+        'Short promo reels',
+        'For Instagram, TikTok and YouTube Shorts, with animated scenes, captions, music and sound.',
+      ],
+      [
+        'Product video ads',
+        'Made from your product photos: product reveals, TikTok-style ads and a casual, filmed-on-a-phone look.',
+      ],
+      ['Everything around the video', 'A cover, a thumbnail and a written caption with every video.'],
+      [
+        'Automatic videos (optional)',
+        'Add a new product or offer, and a ready-to-post video gets made from it.',
+      ],
+    ],
+    audience: 'shops, restaurants, local services, online stores and product brands',
+    steps: [
+      ['Share your offer', 'Tell us what you want to promote and send a few examples you like.'],
+      ['We make the videos', 'We write the script and produce the videos.'],
+      ['Approve and post', 'You approve them, and we deliver files that are ready to post.'],
+    ],
+    videoPricing: true,
+  },
 ]
 
 /** Shown on the home page. The other services are covered there by client work. */
 export const HOME_SERVICES = SERVICES.filter((service) =>
-  ['/inventory-systems', '/cjis-booking', '/ai-automation', '/qa-testing'].includes(service.path),
+  ['/inventory-systems', '/cjis-booking', '/ai-automation', '/qa-testing', '/ai-promo-videos'].includes(service.path),
 )

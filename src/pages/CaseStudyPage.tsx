@@ -1,39 +1,40 @@
 import { ContactCTA } from '../components/ContactCTA'
 import { Scene } from '../components/Scene'
-import { MARBLESEMEN_CASE_STUDY as cs, WORK } from '../data/portfolio'
+import { CASE_STUDIES, WORK, type WorkId } from '../data/portfolio'
 
-const SECTIONS = [
-  ['The problem', cs.challenge],
-  ['Our approach', cs.approach],
-  ['What we built', cs.delivered],
-  ['The result', cs.results],
-] as const
+export function CaseStudyPage({ id }: { id: WorkId }) {
+  const study = CASE_STUDIES[id]
+  const sections = [
+    ['The problem', study.challenge],
+    ['Our approach', study.approach],
+    ['What we built', study.delivered],
+    ['The result', study.results],
+  ] as const
 
-export function MarbleSemenCaseStudy() {
   return (
     <article>
       <header className="page">
         <div className="wrap">
-          <h1>An online store for a Wagyu genetics business</h1>
-          <p className="lead">{cs.overview}</p>
+          <h1>{study.headline}</h1>
+          <p className="lead">{study.overview}</p>
           <div className="actions">
-            <a href={cs.liveUrl} target="_blank" rel="noopener noreferrer" className="btn btn--main">
-              Visit marblesemen.com
+            <a href={study.liveUrl} target="_blank" rel="noopener noreferrer" className="btn btn--main">
+              Visit {study.liveUrl.replace('https://', '')}
             </a>
           </div>
         </div>
       </header>
       <div className="wrap">
         <Scene
-          image={WORK.marblesemen.image}
-          alt={WORK.marblesemen.imageAlt}
+          image={WORK[id].image}
+          alt={WORK[id].imageAlt}
           priority
           sizes="(max-width: 1240px) 92vw, 1160px"
         />
       </div>
       <div className="sec">
         <div className="wrap stack-lg">
-          {SECTIONS.map(([title, items]) => (
+          {sections.map(([title, items]) => (
             <section key={title} className="split">
               <h2>{title}</h2>
               <ul className="bullets">
@@ -43,7 +44,7 @@ export function MarbleSemenCaseStudy() {
           ))}
           <section className="split">
             <h2>Built with</h2>
-            <p>{cs.stack.join(', ')}</p>
+            <p>{study.stack.join(', ')}</p>
           </section>
         </div>
       </div>

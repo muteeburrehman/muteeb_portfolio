@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react'
-import { CONTACT_TOPICS, EMAIL, REPLY_TIME } from '../data/portfolio'
+import { Link } from 'react-router-dom'
+import { BOOK_CALL_PATH, CONTACT_TOPICS, CTA_LABEL, EMAIL, REPLY_TIME } from '../data/portfolio'
 import { ArrowIcon, CheckIcon } from './icons'
 import { EmailInboxNotice } from './EmailInboxNotice'
 
@@ -154,6 +155,7 @@ export function ContactForm() {
         ) : (
           <EmailInboxNotice className="contact-form-success-notice" />
         )}
+        <Link to={BOOK_CALL_PATH} className="btn-primary">{CTA_LABEL}</Link>
         <button
           type="button"
           className="btn-secondary"
@@ -176,8 +178,8 @@ export function ContactForm() {
   return (
     <form onSubmit={handleSubmit} className="contact-form panel-surface" noValidate>
       <div className="contact-form-header">
-        <h2 className="contact-form-title">Send a message</h2>
-        <p className="contact-form-subtitle">Tell us about your project, timeline, and goals.</p>
+        <h2 className="contact-form-title">Project details</h2>
+        <p className="contact-form-subtitle">Tell us what you need, your timeline and your goals.</p>
       </div>
 
       <div className="contact-form-row">
