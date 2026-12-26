@@ -399,7 +399,8 @@
           "value": {},
           "matchingColumns": [
             "Email"
-          ]
+          ],
+          "schema": []
         },
         "options": {}
       },
