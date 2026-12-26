@@ -82,7 +82,7 @@ export function jsonLdFor(path: string): object[] {
     url: SITE_URL,
     email: EMAIL,
     logo: `${SITE_URL}/apple-touch-icon.png`,
-    image: `${SITE_URL}/images/og-image.jpg`,
+    image: `${SITE_URL}/images/og-image.jpg?v=2`,
     description: PAGES['/'].description,
     address: {
       '@type': 'PostalAddress',

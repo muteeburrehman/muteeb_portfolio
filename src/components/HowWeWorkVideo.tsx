@@ -7,6 +7,8 @@ import { Reveal } from './ui/Reveal'
 export function HowWeWorkVideo() {
   const ref = useRef<HTMLVideoElement>(null)
   const [mode, setMode] = useState<'preview' | 'sound' | 'done'>('preview')
+  const [moving, setMoving] = useState(false)
+  const [stopped, setStopped] = useState(false)
   const withSound = mode === 'sound'
 
   const start = () => {
@@ -27,9 +29,14 @@ export function HowWeWorkVideo() {
     ref.current?.load() // load() brings the poster back
   }
 
+  const toggle = () => {
+    if (!stopped) ref.current?.pause()
+    setStopped(!stopped)
+  }
+
   useEffect(() => {
     const el = ref.current
-    if (!el || mode !== 'preview') return
+    if (!el || mode !== 'preview' || stopped) return
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -45,7 +52,7 @@ export function HowWeWorkVideo() {
     )
     observer.observe(el)
     return () => observer.disconnect()
-  }, [mode])
+  }, [mode, stopped])
 
   return (
     <Reveal className="motion-reduce:transition-none">
@@ -62,7 +69,7 @@ export function HowWeWorkVideo() {
             <video
               ref={ref}
               src="/work/how-we-work.mp4"
-              poster="/work/how-we-work-poster.webp"
+              poster="/work/how-we-work-cover.webp"
               width={1920}
               height={1080}
               aria-label="Muteeb Labs: how we work (video, 57 seconds, captions included)"
@@ -71,6 +78,8 @@ export function HowWeWorkVideo() {
               muted={!withSound}
               playsInline
               preload="none"
+              onPlay={() => setMoving(true)}
+              onPause={() => setMoving(false)}
               onEnded={end}
             />
             {withSound ? null : (
@@ -81,6 +90,13 @@ export function HowWeWorkVideo() {
                 Play with sound
               </button>
             )}
+            {mode === 'preview' && (moving || stopped) ? (
+              <button type="button" className="how__pause" onClick={toggle} aria-label={stopped ? 'Play silent preview' : 'Pause silent preview'}>
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                  <path d={stopped ? 'M7 4.5v15l12.5-7.5z' : 'M7 5h3.5v14H7zM13.5 5H17v14h-3.5z'} />
+                </svg>
+              </button>
+            ) : null}
           </div>
         </div>
       </section>

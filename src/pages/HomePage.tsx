@@ -35,7 +35,7 @@ export function HomePage() {
             <p className="hero__note">30 minutes by video. Rather write? <Link to="/contact" className="link">Send project details</Link>. We reply {REPLY_TIME}.</p>
           </div>
           <div className="hero__photo">
-            <FounderPhoto priority sizes="(max-width: 820px) 92vw, 540px" />
+            <FounderPhoto priority sizes="(max-width: 480px) 92vw, 440px" />
             <p className="hero__name"><b>{NAME}</b><span>Founder and lead engineer</span></p>
           </div>
         </div>
