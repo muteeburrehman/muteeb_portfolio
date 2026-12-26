@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { BOOK_CALL_PATH, CTA_LABEL, FOUNDER_LINKEDIN_URL } from '../data/portfolio'
-import { FounderPhoto } from './FounderPhoto'
+import { FounderCard } from './FounderCard'
 
 export function ContactCTA() {
   return (
@@ -9,8 +9,7 @@ export function ContactCTA() {
         <div className="cta__copy">
           <h2>Talk to the engineer, not a sales team</h2>
           <p>
-            Muteeb Ur Rehman is the founder and lead engineer of Muteeb Labs. Bring your problem to
-            a free 30-minute consultation and get a straight answer on whether custom software is worth it.
+            Bring your problem to a free 30-minute consultation with Muteeb and get a straight answer on whether custom software is worth it.
           </p>
           <div className="actions">
             <Link to={BOOK_CALL_PATH} className="btn btn--main">{CTA_LABEL}</Link>
@@ -19,7 +18,15 @@ export function ContactCTA() {
             </a>
           </div>
         </div>
-        <FounderPhoto sizes="(max-width: 720px) 320px, 420px" />
+        <div className="cta__card">
+          <FounderCard />
+          <h3>On the call</h3>
+          <ol>
+            <li>Show us how the work gets done today.</li>
+            <li>Ask anything about cost, time and how we work.</li>
+            <li>Hear whether custom software is worth it for you.</li>
+          </ol>
+        </div>
       </div>
     </section>
   )
