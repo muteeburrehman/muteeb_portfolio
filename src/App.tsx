@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect } from 'react'
 import { Navigate, Outlet, Route, Routes, useLocation } from 'react-router-dom'
+import { AdPageFooter, AdPageHeader } from './components/AdPageChrome'
 import { Footer } from './components/Footer'
 import { Navbar } from './components/Navbar'
 import { SERVICES } from './data/services'
@@ -11,6 +12,7 @@ import { HomePage } from './pages/HomePage'
 import { NotFoundPage } from './pages/NotFoundPage'
 import { PrivacyPage } from './pages/PrivacyPage'
 import { ServicePage } from './pages/ServicePage'
+import { TaxIntakePage } from './pages/TaxIntakePage'
 
 const BookCallPage = lazy(() =>
   import('./pages/BookCallPage').then((m) => ({ default: m.BookCallPage })),
@@ -24,16 +26,20 @@ const AdminDashboardPage = lazy(() =>
   import('./admin').then((m) => ({ default: m.AdminDashboardPage })),
 )
 
+/** Ad landing pages get a short header and footer. */
+const AD_PAGES = ['/tax-intake']
+
 function SiteLayout() {
+  const isAdPage = AD_PAGES.includes(useLocation().pathname.replace(/\/$/, ''))
   return (
     <div className="site">
-      <Navbar />
+      {isAdPage ? <AdPageHeader /> : <Navbar />}
       <main>
         <Suspense fallback={null}>
           <Outlet />
         </Suspense>
       </main>
-      <Footer />
+      {isAdPage ? <AdPageFooter /> : <Footer />}
     </div>
   )
 }
@@ -65,6 +71,7 @@ function App() {
         <Route path="/contact" element={<ContactPage />} />
         <Route path="/book" element={<BookCallPage />} />
         <Route path="/book/cancel" element={<CancelBookingPage />} />
+        <Route path="/tax-intake" element={<TaxIntakePage />} />
         <Route path="/case-study/pitprize" element={<CaseStudyPage id="pitprize" />} />
         <Route path="/case-study/marblesemen" element={<CaseStudyPage id="marblesemen" />} />
         <Route path="/privacy" element={<PrivacyPage />} />

@@ -41,7 +41,8 @@ export function PrivacyPage() {
             </li>
             <li>
               <strong>Booking form:</strong> your name, email address and the call time you choose, plus your
-              company, phone number and notes if you add them.
+              company, phone number and notes if you add them. If you came from one of our ads, we also record the
+              campaign name in the link.
             </li>
           </ul>
           <p>
@@ -66,6 +67,23 @@ export function PrivacyPage() {
             account beyond the above.
           </p>
 
+          <h3 id="tax-demo">3. Tax document demo</h3>
+          <p>
+            Our tax document demo is for fictional sample forms only. Please do not upload real tax documents. When
+            you try it, we collect:
+          </p>
+          <ul>
+            <li>the email address you enter</li>
+            <li>the photo you upload</li>
+            <li>what AI reads from the photo: the form type, tax year, name and issuer</li>
+          </ul>
+          <p>
+            OpenAI reads the photo for us. We keep accepted photos in our Google Drive and the results in a Google
+            Sheet. We email you a receipt and up to two follow-ups about the tool, and you can unsubscribe from the
+            follow-ups with one click. This covers our demo only: a firm that installs the tool runs it in its own
+            accounts and is responsible for its own clients' information.
+          </p>
+
           <h2>How we use it</h2>
           <ul>
             <li>To reply to your comment and send you the link or resource you requested by direct message.</li>
@@ -81,14 +99,16 @@ export function PrivacyPage() {
           <h2>Sharing</h2>
           <p>
             We share information only with service providers that help us run these services (our hosting
-            provider, Google, which delivers our email, and Meta Platforms, which delivers Instagram messages), or
+            provider, Google, which delivers our email and stores demo uploads, OpenAI, which reads photos uploaded to
+            the tax document demo, and Meta Platforms, which delivers Instagram messages), or
             when required by law.
           </p>
 
           <h2>Retention</h2>
           <p>
             Instagram automation records are kept for up to 12 months and then deleted. Website messages and
-            bookings are kept as long as needed to respond and for normal business records.
+            bookings are kept as long as needed to respond and for normal business records. Tax demo uploads are
+            kept until we clear the demo or you ask us to delete them.
           </p>
 
           <h2>Your choices and rights</h2>

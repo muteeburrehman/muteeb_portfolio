@@ -32,7 +32,14 @@ type Step = 'date' | 'time' | 'details' | 'done'
 
 const inputClass = 'form-input'
 
-export function BookingScheduler() {
+/** Adds the ad's campaign labels, when the link had any, e.g. "tax_intake/meta/w2-ad". */
+function withCampaign(source: string) {
+  const params = new URLSearchParams(window.location.search)
+  return [source, params.get('utm_source'), params.get('utm_campaign')].filter(Boolean).join('/').slice(0, 100)
+}
+
+/** `topic` is added to the top of the notes, so the booking email shows what the call is about. */
+export function BookingScheduler({ topic, source = 'book_page' }: { topic?: string; source?: string }) {
   const [config, setConfig] = useState<BookingConfig | null>(null)
   const [configLoading, setConfigLoading] = useState(true)
   const [step, setStep] = useState<Step>('date')
@@ -97,7 +104,7 @@ export function BookingScheduler() {
       .then(setConfig)
       .catch(() =>
         setError(
-          'Scheduling API is not reachable. Start the backend (uvicorn on port 8000) or send a message.',
+          "Online booking isn't available right now. Please send us a message instead.",
         ),
       )
       .finally(() => setConfigLoading(false))
@@ -159,8 +166,8 @@ export function BookingScheduler() {
         start: selectedSlot.start,
         company: company.trim() || undefined,
         phone: phoneE164,
-        notes: notes.trim() || undefined,
-        source: 'book_page',
+        notes: [topic && `Topic: ${topic}`, notes.trim()].filter(Boolean).join('\n').slice(0, 2000) || undefined,
+        source: withCampaign(source),
       })
       setResult({
         meeting_link: booked.meeting_link,
@@ -247,7 +254,7 @@ export function BookingScheduler() {
           role="alert"
         >
           {error}
-          {error.includes('not reachable') && (
+          {error.includes('Online booking') && (
             <span className="mt-2 block">
               <Link to="/contact" className="font-medium underline">
                 Send project details instead →
@@ -280,7 +287,7 @@ export function BookingScheduler() {
               .map((d) => {
               const dayInfo = openSlotsByDay[d]
               const openCount = dayInfo?.available_count ?? 0
-              const fullyBooked = dayInfo?.bookable !== false && openCount === 0
+              const fullyBooked = dayInfo !== undefined && dayInfo.bookable !== false && openCount === 0
 
               return (
                 <button

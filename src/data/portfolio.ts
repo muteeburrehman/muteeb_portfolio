@@ -8,7 +8,7 @@ export const LEGAL_ADDRESS_LINES = [
 ] as const
 
 /** Legal pages (/privacy, /data-deletion) and the Instagram DM automation they cover. */
-export const LEGAL_UPDATED = 'December 22, 2026'
+export const LEGAL_UPDATED = 'December 26, 2026'
 /** Instagram accounts the DM bot runs on. Add any new account here before switching the bot on for it. */
 export const INSTAGRAM_COMPANY = '@muteeblabs'
 export const INSTAGRAM_FOUNDER = '@shipitwithmuteeb'
