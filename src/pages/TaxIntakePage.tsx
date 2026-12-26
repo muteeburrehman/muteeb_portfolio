@@ -11,6 +11,7 @@ import {
   TAX_DOWNLOADS,
   TAX_FAQ,
   TAX_GUIDE_URL,
+  TAX_OPTIONS,
   TAX_OWNED,
   TAX_SETUP,
   TAX_STEPS,
@@ -54,8 +55,11 @@ export function TaxIntakePage() {
                 </a>
                 <a href="#setup" className="btn btn--line">Get the free setup files</a>
               </div>
-              <p className="fine">No account needed. The demo asks for your email, then sends a receipt and up to two
-                follow-ups. Use the sample forms, not real documents.</p>
+              <p className="ti__demo">
+                <b>This is a demo of what AI can do.</b> Use the sample forms, not real documents. Want your own version?{' '}
+                <a href="#book" className="link">We can build it for your firm</a>
+              </p>
+              <p className="fine">No account needed. The demo asks for your email, then sends a receipt and up to two follow-ups.</p>
             </div>
           </div>
           <TaxIntakeVideo />
@@ -63,6 +67,38 @@ export function TaxIntakePage() {
       </section>
 
       <section className="sec">
+        <div className="wrap">
+          <Reveal className="sec__head">
+            <h2>Try the demo, then make it yours</h2>
+            <p>The demo is only the starting point. We can build the full version around how your firm works.</p>
+          </Reveal>
+          <ul className="trio ti__options">
+            {TAX_OPTIONS.map(({ tag, title, points, cta, href }, index) => {
+              const custom = tag === 'Custom'
+              return (
+                <Reveal as="li" key={tag} delay={index * 90} className={custom ? 'ti__option is-custom' : 'ti__option'}>
+                  <span className="ti__tag">{tag}</span>
+                  <h3>{title}</h3>
+                  <ul>
+                    {points.map((point) => (
+                      <li key={point}><CheckIcon className="h-5 w-5" />{point}</li>
+                    ))}
+                  </ul>
+                  <a
+                    href={href}
+                    className={custom ? 'btn btn--white' : 'btn btn--line'}
+                    {...(href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                  >
+                    {cta}
+                  </a>
+                </Reveal>
+              )
+            })}
+          </ul>
+        </div>
+      </section>
+
+      <section className="sec ti__how">
         <div className="wrap">
           <Reveal className="sec__head">
             <h2>How it works</h2>
@@ -129,7 +165,8 @@ export function TaxIntakePage() {
           <Reveal className="sec__head">
             <h2>Set it up yourself, free</h2>
             <p>
-              The files and steps to run it in your own accounts. Prefer not to? We can set it up for you.
+              This is the starter version: the files and steps to run the basic workflow in your own accounts. Need it to
+              fit how your firm works? We can build that for you.
             </p>
           </Reveal>
           <ul className="trio">
@@ -164,7 +201,11 @@ export function TaxIntakePage() {
       <section className="sec sec--soft">
         <Reveal className="wrap ti__done">
           <div>
-            <h2>Busy with tax season? We'll set it up for you.</h2>
+            <h2>Want it built around your firm?</h2>
+            <p className="ti__note">
+              The demo shows what AI can do with tax documents. We can set it up for you and customize it to the way your
+              firm works.
+            </p>
             <ul className="ti__list">
               {TAX_DONE_FOR_YOU.map((item) => (
                 <li key={item}><CheckIcon className="h-5 w-5" />{item}</li>
