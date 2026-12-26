@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { ContactCTA } from '../components/ContactCTA'
 import { FounderPhoto } from '../components/FounderPhoto'
+import { HowWeWorkVideo } from '../components/HowWeWorkVideo'
 import { ServiceCard } from '../components/ServiceCard'
 import { Testimonials } from '../components/Testimonials'
 import { VideoWork } from '../components/VideoWork'
@@ -46,6 +47,8 @@ export function HomePage() {
           <ul>{CLIENTS.map((client) => <li key={client}>{client}</li>)}</ul>
         </div>
       </section>
+
+      <HowWeWorkVideo />
 
       <section id="work" className="sec">
         <div className="wrap">
