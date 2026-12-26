@@ -27,7 +27,7 @@ export function DataDeletionPage() {
           <h2>What gets deleted</h2>
           <p>
             Your Instagram username and ID, the comments and button interactions we recorded, and any information
-            you submitted through our website forms.
+            you submitted through our website forms or our tax document demo, including uploaded photos.
           </p>
 
           <h2>Removing app access</h2>

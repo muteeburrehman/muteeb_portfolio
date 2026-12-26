@@ -1,0 +1,96 @@
+/* Animated walkthrough on /tax-intake. Every animation runs from its start state, so the still version is the finished scene. */
+.tis { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr); gap: 32px clamp(28px, 4vw, 60px); align-items: center; }
+.tis__steps { display: grid; gap: 6px; }
+.tis__steps button { position: relative; display: flex; align-items: center; gap: 16px; width: 100%; padding: 20px 0 18px; border-bottom: 2px solid #cdeadb; color: var(--muted); font-size: 1.2rem; font-weight: 600; line-height: 1.35; text-align: left; cursor: pointer; transition: color .2s; }
+.tis__steps button > span { flex: none; display: grid; place-items: center; width: 38px; height: 38px; padding-top: 2px; border-radius: 50%; background: #fff; color: var(--brand); font-size: 1rem; transition: background .2s, color .2s; }
+.tis__steps button:hover, .tis__steps [aria-pressed='true'] { color: var(--ink); }
+.tis__steps [aria-pressed='true'] > span { background: var(--brand); color: #fff; }
+.tis__steps [aria-pressed='true']::after { content: ''; position: absolute; left: 0; right: 0; bottom: -2px; height: 2px; background: var(--brand); transform-origin: left; }
+
+.tis__stage { display: grid; place-items: center; overflow: clip; height: 640px; padding: 32px; border-radius: 24px; background: radial-gradient(circle at 75% 15%, rgb(143 227 191 / .3), transparent 55%), radial-gradient(circle at 10% 95%, rgb(13 107 74 / .75), transparent 55%), var(--deep); }
+.tis__card { width: 100%; max-width: 560px; padding: 32px; border-radius: 20px; background: #fff; color: var(--ink); box-shadow: 0 30px 80px rgb(0 0 0 / .4); font-size: 1rem; line-height: 1.4; }
+.tis__title { font-size: 1.65rem; font-weight: 600; line-height: 1.2; letter-spacing: -.02em; }
+.tis__label { margin-top: 20px; font-size: .95rem; font-weight: 600; }
+.tis__field { display: flex; align-items: center; gap: 12px; margin-top: 8px; padding: 13px 16px 11px; border: 1px solid var(--line); border-radius: 10px; }
+.tis__field svg { flex: none; color: var(--brand); }
+.tis__typed { overflow: hidden; white-space: nowrap; }
+
+.tis__drop { position: relative; display: grid; place-items: center; margin-top: 8px; padding: 22px 16px 30px; border: 2px dashed #b5d9c7; border-radius: 14px; background: var(--soft); }
+.tis__form { position: relative; overflow: hidden; width: 100%; max-width: 370px; padding: 14px; border: 1px solid var(--line); border-radius: 6px; background: #fff; box-shadow: 0 10px 28px rgb(11 46 36 / .16); transform: rotate(-2deg); }
+.tis__form p { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding-bottom: 8px; font-size: .8rem; }
+.tis__form b { font-size: 1.1rem; white-space: nowrap; }
+.tis__form div { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+.tis__form div span { padding: 6px 8px 4px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); font-size: .8rem; font-weight: 600; }
+.tis__form i { display: block; color: var(--muted); font-size: .68rem; font-style: normal; font-weight: 400; }
+.tis__scan { position: absolute; inset: 0; border-bottom: 3px solid #22b57d; background: linear-gradient(transparent 55%, rgb(143 227 191 / .55)); opacity: 0; }
+.tis__found { position: absolute; bottom: -15px; display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px 5px 11px; border-radius: 99px; background: var(--brand); color: #fff; font-size: .9rem; font-weight: 600; }
+.tis__send { margin-top: 32px; padding: 14px 16px 12px; border-radius: 10px; background: var(--deep); color: #fff; font-weight: 600; text-align: center; }
+
+.tis__result { text-align: center; }
+.tis__tick { display: grid; place-items: center; width: 76px; height: 76px; margin: 0 auto 18px; border-radius: 50%; background: var(--brand); color: #fff; box-shadow: 0 0 0 10px var(--soft); }
+.tis__sub { margin-top: 8px; color: var(--muted); }
+.tis__count { display: flex; justify-content: space-between; margin-top: 26px; }
+.tis__count span { color: var(--muted); }
+.tis__bar { display: block; height: 8px; margin-top: 8px; border-radius: 8px; background: #e3ebe7; overflow: hidden; }
+.tis__bar span { display: block; width: 33.4%; height: 100%; border-radius: 8px; background: var(--brand); }
+.tis__result ul { margin-top: 12px; }
+.tis__result li { display: flex; align-items: center; gap: 12px; padding: 14px 0 12px; border-bottom: 1px solid var(--line); font-weight: 500; text-align: left; }
+.tis__result li:last-child { border: 0; padding-bottom: 0; }
+.tis__dot { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border: 2px dashed #b9c9c1; border-radius: 50%; }
+.tis__dot.is-done { border: 0; background: var(--brand); color: #fff; }
+.tis__pill { display: inline-block; padding: 5px 11px 3px; border-radius: 99px; background: #eef2f0; color: var(--muted); font-size: .85rem; font-weight: 600; line-height: 1.4; white-space: nowrap; }
+.tis__pill.is-done { background: #d3f5e3; color: var(--brand-dark); }
+.tis__result .tis__pill { margin-left: auto; }
+
+.tis__table { margin-top: 18px; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.tis__table p { display: grid; grid-template-columns: minmax(0, 1.3fr) repeat(3, minmax(0, 1fr)); align-items: center; gap: 8px; padding: 12px 14px 10px; border-top: 1px solid var(--line); }
+.tis__table p:first-child { border: 0; background: #f4f8f6; color: var(--muted); font-size: .85rem; font-weight: 600; }
+.tis__table b { font-weight: 600; }
+.tis__table .is-new { background: var(--soft); }
+.tis__log { display: grid; gap: 10px; margin-top: 10px; }
+.tis__log li { display: flex; align-items: center; gap: 14px; padding: 12px 14px 10px; border: 1px solid var(--line); border-radius: 12px; font-size: .92rem; color: var(--muted); }
+.tis__log svg { flex: none; width: 24px; height: 24px; color: var(--brand); }
+.tis__log b { display: block; color: var(--ink); font-weight: 600; }
+
+@media (max-width: 980px) { .tis { grid-template-columns: minmax(0, 1fr); } .tis__steps button { padding: 13px 0 11px; font-size: 1.08rem; } }
+@media (max-width: 560px) {
+  .tis__stage { height: 612px; padding: 16px 12px; border-radius: 18px; }
+  .tis__card { padding: 22px 18px; font-size: .94rem; }
+  .tis__title { font-size: 1.4rem; }
+  /* Two document columns fit a phone comfortably; the third is left out. */
+  .tis__table p { grid-template-columns: minmax(0, 1.25fr) repeat(2, minmax(0, 1fr)); }
+  .tis__table p > :last-child { display: none; }
+  .tis__table .tis__pill { padding-inline: 9px; font-size: .8rem; }
+  .tis__form p > span { font-size: .72rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tis.is-running [aria-pressed='true']::after { animation: tis-fill 6s linear both; }
+  .tis__card.is-playing { animation: tis-in .5s ease-out both; }
+  .is-playing .tis__typed { animation: tis-type 1s steps(24) .4s both; }
+  .is-playing .tis__form { animation: tis-drop .6s ease-out 1.3s both; }
+  .is-playing .tis__scan { animation: tis-scan 1.5s ease-in-out 1.9s both; }
+  .is-playing .tis__found { animation: tis-pop .4s ease-out 3.4s both; }
+  .is-playing .tis__send { animation: tis-press .5s ease-in-out 4.4s; }
+  .is-playing .tis__tick { animation: tis-pop .5s ease-out .3s both; }
+  .is-playing .tis__bar span { animation: tis-fill .9s ease-out .9s both; transform-origin: left; }
+  .is-playing :is(.tis__result, .tis__log) li { animation: tis-in .5s ease-out 1.2s both; }
+  .is-playing .tis__result li:nth-child(2) { animation-delay: 1.45s; }
+  .is-playing .tis__result li:nth-child(3) { animation-delay: 1.7s; }
+  .is-playing .is-new { animation: tis-row 1.2s ease-out .7s both; }
+  .is-playing .is-new > :nth-child(2) .tis__pill { animation: tis-pop .5s ease-out .9s both; }
+  .is-playing .tis__log li { animation-delay: 1.8s; }
+  .is-playing .tis__log li + li { animation-delay: 2.3s; }
+}
+@keyframes tis-in { from { opacity: 0; transform: translateY(18px); } }
+@keyframes tis-fill { from { transform: scaleX(0); } }
+@keyframes tis-type { from { max-width: 0; } to { max-width: 24ch; } }
+@keyframes tis-drop { from { opacity: 0; transform: translateY(-24px) rotate(4deg); } }
+@keyframes tis-scan { 0% { opacity: 1; transform: translateY(-100%); } 85% { opacity: 1; transform: translateY(0); } 100% { opacity: 0; } }
+@keyframes tis-pop { from { opacity: 0; transform: scale(.6); } }
+@keyframes tis-press { 50% { transform: scale(.97); background: var(--brand); } }
+@keyframes tis-row { from { background: #fff; } 50% { background: #a9efcd; } }
+@media (max-width: 380px) {
+  .tis__table p { grid-template-columns: minmax(0, .85fr) repeat(2, minmax(0, 1fr)); padding-inline: 12px; }
+  .tis__table .tis__pill { padding-inline: 8px; font-size: .75rem; }
+}
