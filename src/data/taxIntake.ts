@@ -16,11 +16,18 @@ export const TAX_TRUST = [
   'Wrong name or year? Rejected automatically',
 ] as const
 
+/** The three ways to use it. The last one is highlighted. */
+export const TAX_OPTIONS = [
+  { tag: 'Demo', title: 'See the idea', points: ['Runs in our accounts for a made-up tax firm', 'Sample forms only, no real documents', 'Shows how AI reads and files a form'], cta: 'Try the live demo', href: TAX_DEMO_URL },
+  { tag: 'Free', title: 'Run the basic version', points: ['The basic workflow, tracker and setup guide', 'You install it in your own accounts', 'No custom features or reminders'], cta: 'Get the free setup files', href: '#setup' },
+  { tag: 'Custom', title: 'Have it built for your firm', points: ['Your branding, client list and checklist', 'Extras such as private client links, reminders or PDF uploads', 'We build it, test it and set it up with you'], cta: 'Book a free setup call', href: '#book' },
+] as const
+
 export const TAX_STEPS = [
   ['Snap a photo', 'The client opens your upload link and takes a picture of the form.'],
   ['AI reads it', "It recognizes the form, the tax year and the client's name."],
   ['Filed for you', "Saved and named in that client's Google Drive folder."],
-  ['Tracker updates', "Your sheet ticks it off and the client sees what's still missing."],
+  ['Tracker updates', "Your sheet ticks it off, the client sees what's still missing, and your office gets an email when everything is in."],
 ] as const
 
 export const TAX_SCREENS = [
@@ -50,7 +57,7 @@ export const TAX_SETUP = [
   ['Add the tracker', 'Import the tracker template into Google Sheets. Keep the tab name “Clients” and add your clients with their full legal names.'],
   ['Import the workflow', 'In n8n, import the workflow file, then paste your sheet’s link into “Find client” and “Update tracker”.'],
   ['Connect your accounts', 'Choose your own Google Sheets, Google Drive, Gmail and OpenAI accounts on the steps that use them.'],
-  ['Add your firm’s details', 'Set your firm name and tax year in “Build page”, the tax year in “Match document to checklist”, and your alert email in “Build emails”.'],
+  ['Add your firm’s details', 'Set your firm name and tax year in “Build page”, the tax year in “Match document to checklist”, and your tracker link in “Build emails”. There, replace the example office email with yours, or no office alerts are sent.'],
   ['Publish and test', 'Publish the workflow, open your upload page and send a sample form before you share the link with clients.'],
 ] as const
 
@@ -61,7 +68,8 @@ export const TAX_DONE_FOR_YOU = [
   'Running in your own Google Drive, Sheets and Gmail',
   'Your own client list and document checklist per client',
   'The upload link added to your website and client emails',
-  'Tested end to end with you before the rush starts',
+  'Extras if you need them, such as private client links, reminders, PDF uploads or a client portal',
+  'Tested end to end with you before you go live',
 ] as const
 
 export const TAX_FAQ = [
@@ -70,5 +78,5 @@ export const TAX_FAQ = [
   ['What forms does it handle?', "W-2s, 1099s (NEC, INT, B), 1098 mortgage statements and the first page of last year's tax return. It reads photos (JPG, PNG or WEBP), not PDFs."],
   ['Do my clients need an app or an account?', 'No. They open one link on their phone, enter their email and take a photo.'],
   ['What does it cost to run?', 'The workflow is free. You pay for your own n8n plan and AI usage. Reading a form usually costs less than a cent.'],
-  ['Can you customize it for my firm?', "Yes. We can add your branding and document checklist, or build extras such as reminders and a client portal. Those extras aren't part of the free version."],
+  ['What does a custom setup cost?', "It depends on what you need. Book a free call, tell us how your firm works, and we'll give you a price before any work starts."],
 ] as const

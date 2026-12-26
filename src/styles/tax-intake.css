@@ -7,6 +7,23 @@
 .ti__trust svg, .ti__list svg { flex: none; color: var(--brand); }
 .ti__cta .actions { gap: 12px; margin-top: 26px; }
 
+.ti__demo { max-width: 38rem; margin-top: 20px; padding: 13px 16px 11px; border-left: 4px solid var(--brand); border-radius: 0 8px 8px 0; background: #fff; box-shadow: 0 2px 12px rgb(11 46 36 / .08); }
+.ti__demo b { font-weight: 700; }
+
+.ti__how { padding-top: 0; }
+.ti__option { display: flex; flex-direction: column; align-items: flex-start; padding: 28px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+.ti__tag { padding: 6px 14px 4px; border-radius: 99px; background: var(--soft); color: var(--brand); font-weight: 700; line-height: 1.4; }
+.site .ti__option h3 { margin-top: 18px; font-size: 1.4rem; }
+.ti__option ul { display: grid; gap: 12px; margin-block: 18px 26px; }
+.ti__option li { display: flex; align-items: flex-start; gap: 10px; }
+.ti__option svg { flex: none; margin-top: 2px; color: var(--brand); }
+.ti__option .btn { margin-top: auto; }
+.ti__option.is-custom { border-color: var(--deep); background: var(--deep); color: #fff; box-shadow: 0 16px 40px rgb(11 46 36 / .22); }
+.site .ti__option.is-custom h3 { color: #fff; }
+.is-custom .ti__tag { background: var(--glow); color: var(--deep); }
+.ti__option.is-custom svg { color: var(--glow); }
+@media (max-width: 900px) { .ti__options { grid-template-columns: minmax(0, 1fr); gap: 20px; } }
+
 .ti__video { position: relative; width: 100%; max-width: 340px; margin-inline: auto; }
 .ti__video::before { content: ''; position: absolute; z-index: 0; inset: -16%; background: radial-gradient(closest-side, var(--glow), transparent); opacity: .25; }
 .ti__video video { position: relative; display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; border: 1px solid var(--line); border-radius: 28px; background: var(--deep); box-shadow: 0 24px 60px rgb(11 46 36 / .2); }
