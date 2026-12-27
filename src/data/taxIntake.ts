@@ -16,13 +16,6 @@ export const TAX_TRUST = [
   'Wrong name or year? Rejected automatically',
 ] as const
 
-/** The three ways to use it. The last one is highlighted. */
-export const TAX_OPTIONS = [
-  { tag: 'Demo', title: 'See the idea', points: ['Runs in our accounts for a made-up tax firm', 'Sample forms only, no real documents', 'Shows how AI reads and files a form'], cta: 'Try the live demo', href: TAX_DEMO_URL },
-  { tag: 'Free', title: 'Run the basic version', points: ['The basic workflow, tracker and setup guide', 'You install it in your own accounts', 'No custom features or reminders'], cta: 'Get the free setup files', href: '#setup' },
-  { tag: 'Custom', title: 'Have it built for your firm', points: ['Your branding, client list and checklist', 'Extras such as private client links, reminders or PDF uploads', 'We build it, test it and set it up with you'], cta: 'Book a free setup call', href: '#book' },
-] as const
-
 export const TAX_STEPS = [
   ['Snap a photo', 'The client opens your upload link and takes a picture of the form.'],
   ['AI reads it', "It recognizes the form, the tax year and the client's name."],
@@ -61,7 +54,12 @@ export const TAX_SETUP = [
   ['Publish and test', 'Publish the workflow, open your upload page and send a sample form before you share the link with clients.'],
 ] as const
 
-export const TAX_OWNED = ['Your Google account', 'Your client list', 'Your branding'] as const
+/** What happens on the booked call. */
+export const TAX_CALL = [
+  'You show us how you collect documents today',
+  'We show you which parts AI can take over',
+  'You get a price before any work starts',
+] as const
 
 export const TAX_DONE_FOR_YOU = [
   "Your firm's name, logo and colors on the upload page and emails",
