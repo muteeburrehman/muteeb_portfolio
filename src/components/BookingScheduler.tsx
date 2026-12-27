@@ -38,8 +38,23 @@ function withCampaign(source: string) {
   return [source, params.get('utm_source'), params.get('utm_campaign')].filter(Boolean).join('/').slice(0, 100)
 }
 
-/** `topic` is added to the top of the notes, so the booking email shows what the call is about. */
-export function BookingScheduler({ topic, source = 'book_page' }: { topic?: string; source?: string }) {
+/** Details the visitor already gave, so the calendar only asks for a time. */
+export type BookingLead = { name: string; email: string; company?: string; phone?: string; notes: string }
+
+type BookingSchedulerProps = {
+  /** Added to the top of the notes, so the booking email shows what the call is about. */
+  topic?: string
+  source?: string
+  lead?: BookingLead
+  onBooked?: () => void
+}
+
+export function BookingScheduler({
+  topic,
+  source = 'book_page',
+  lead,
+  onBooked,
+}: BookingSchedulerProps) {
   const [config, setConfig] = useState<BookingConfig | null>(null)
   const [configLoading, setConfigLoading] = useState(true)
   const [step, setStep] = useState<Step>('date')
@@ -147,26 +162,31 @@ export function BookingScheduler({ topic, source = 'book_page' }: { topic?: stri
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
     if (!selectedSlot) return
-    setSubmitAttempted(true)
-    const validationErrors = validateBookingDetails(detailsState)
-    setFieldErrors(validationErrors)
-    if (Object.keys(validationErrors).length > 0) {
-      setError('Please fix the highlighted fields.')
-      return
+    if (!lead) {
+      setSubmitAttempted(true)
+      const validationErrors = validateBookingDetails(detailsState)
+      setFieldErrors(validationErrors)
+      if (Object.keys(validationErrors).length > 0) {
+        setError('Please fix the highlighted fields.')
+        return
+      }
     }
 
-    const phoneE164 = formatPhoneE164(phoneCountry, phoneNational)
+    const details = lead ?? {
+      name: name.trim(),
+      email: email.trim(),
+      company: company.trim() || undefined,
+      phone: formatPhoneE164(phoneCountry, phoneNational),
+      notes: [topic && `Topic: ${topic}`, notes.trim()].filter(Boolean).join('\n'),
+    }
 
     setSubmitting(true)
     setError(null)
     try {
       const booked = await createBooking({
-        name: name.trim(),
-        email: email.trim(),
+        ...details,
         start: selectedSlot.start,
-        company: company.trim() || undefined,
-        phone: phoneE164,
-        notes: [topic && `Topic: ${topic}`, notes.trim()].filter(Boolean).join('\n').slice(0, 2000) || undefined,
+        notes: details.notes.slice(0, 2000) || undefined,
         source: withCampaign(source),
       })
       setResult({
@@ -175,6 +195,7 @@ export function BookingScheduler({ topic, source = 'book_page' }: { topic?: stri
         cancel_url: booked.cancel_url,
       })
       setStep('done')
+      onBooked?.()
     } catch (err) {
       const msg = err instanceof Error ? err.message : 'Booking failed'
       setError(
@@ -188,11 +209,12 @@ export function BookingScheduler({ topic, source = 'book_page' }: { topic?: stri
   }
 
   const stepIndex = ['date', 'time', 'details'].indexOf(step)
+  const recipient = lead ? lead.email : email.trim()
 
   if (step === 'done' && result && config) {
     const when = formatBookingDateTime(result.start, config.timezone)
     return (
-      <div className="panel-surface flex flex-col items-center p-10 text-center sm:p-12">
+      <div className={`flex flex-col items-center text-center ${lead ? 'py-6' : 'panel-surface p-10 sm:p-12'}`}>
         <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-emerald-500/10 text-emerald-600 ring-1 ring-emerald-500/30">
           <CheckIcon />
         </div>
@@ -200,10 +222,10 @@ export function BookingScheduler({ topic, source = 'book_page' }: { topic?: stri
         <p className="mt-2 text-accent font-medium">{when}</p>
         <p className="mt-4 max-w-md text-sm leading-relaxed text-muted">
           We&apos;re sending your confirmation to{' '}
-          <strong className="text-text-primary">{email}</strong>. It includes your meeting link and
+          <strong className="text-text-primary">{recipient}</strong>. It includes your meeting link and
           a cancel option.
         </p>
-        <EmailInboxNotice email={email.trim()} className="mt-5 w-full max-w-md" />
+        <EmailInboxNotice email={recipient} className="mt-5 w-full max-w-md" />
         {result.cancel_url ? (
           <p className="mt-4 max-w-md text-xs text-muted">
             Need to cancel later? Use the link in your confirmation email to free the slot.
@@ -217,7 +239,7 @@ export function BookingScheduler({ topic, source = 'book_page' }: { topic?: stri
   }
 
   return (
-    <div className="panel-surface relative p-4 sm:p-8">
+    <div className={lead ? 'relative' : 'panel-surface relative p-4 sm:p-8'}>
       {submitting && (
         <div className="booking-submitting" role="status" aria-live="polite">
           <div className="booking-submitting__card">
@@ -231,6 +253,7 @@ export function BookingScheduler({ topic, source = 'book_page' }: { topic?: stri
           </div>
         </div>
       )}
+      {lead ? null : (
       <div className="mb-6 flex flex-wrap gap-2" aria-label="Booking progress">
         {(['date', 'time', 'details'] as const).map((s, i) => (
           <span
@@ -247,6 +270,7 @@ export function BookingScheduler({ topic, source = 'book_page' }: { topic?: stri
           </span>
         ))}
       </div>
+      )}
 
       {error && (
         <div
@@ -254,7 +278,7 @@ export function BookingScheduler({ topic, source = 'book_page' }: { topic?: stri
           role="alert"
         >
           {error}
-          {error.includes('Online booking') && (
+          {!lead && error.includes('Online booking') && (
             <span className="mt-2 block">
               <Link to="/contact" className="font-medium underline">
                 Send project details instead →
@@ -274,13 +298,15 @@ export function BookingScheduler({ topic, source = 'book_page' }: { topic?: stri
             Pick a weekday ({config.slot_duration_minutes}-minute consultation). All times in{' '}
             <strong className="text-text-primary">{timezoneLabel}</strong>.
           </p>
-          <p className="mb-4 max-w-none text-xs text-muted">
-            Need Saturday or Sunday?{' '}
-            <Link to="/contact" className="font-medium text-accent hover:underline">
-              Send us a message
-            </Link>{' '}
-            and we&apos;ll arrange a time.
-          </p>
+          {lead ? null : (
+            <p className="mb-4 max-w-none text-xs text-muted">
+              Need Saturday or Sunday?{' '}
+              <Link to="/contact" className="font-medium text-accent hover:underline">
+                Send us a message
+              </Link>{' '}
+              and we&apos;ll arrange a time.
+            </p>
+          )}
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-4">
             {dayOptions
               .filter((d) => !isWeekendInTimeZone(d, config.timezone))
@@ -340,9 +366,11 @@ export function BookingScheduler({ topic, source = 'book_page' }: { topic?: stri
           ) : slots.length === 0 ? (
             <div className="rounded-lg border border-border bg-neutral-100 px-4 py-3 text-sm text-muted">
               <p>No open slots this day. Try another weekday.</p>
-              <Link to="/contact" className="mt-2 inline-flex font-medium text-accent hover:underline">
-                Or send us a message →
-              </Link>
+              {lead ? null : (
+                <Link to="/contact" className="mt-2 inline-flex font-medium text-accent hover:underline">
+                  Or send us a message →
+                </Link>
+              )}
             </div>
           ) : (
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-4">
@@ -387,6 +415,12 @@ export function BookingScheduler({ topic, source = 'book_page' }: { topic?: stri
               : `${formatDisplayDate(selectedDate)} at ${selectedSlot.label}`}
           </p>
 
+          {lead ? (
+            <p className="text-sm text-muted">
+              {lead.name}, {lead.email}
+            </p>
+          ) : (
+          <>
           <div className="grid gap-5 sm:grid-cols-2">
             <div>
               <label htmlFor="booking-name" className="block text-sm font-medium text-text-primary">
@@ -475,9 +509,10 @@ export function BookingScheduler({ topic, source = 'book_page' }: { topic?: stri
               <span>{notes.length}/2000</span>
             </div>
           </div>
+          </>
+          )}
 
           <div className="booking-submit">
-            <EmailInboxNotice variant="compact" className="booking-submit__notice" />
             <p className="booking-submit__hint max-w-none text-sm text-muted">
               Confirm to reserve this slot. We&apos;ll email your meeting link and a cancel link
               right away.

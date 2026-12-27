@@ -5,7 +5,10 @@ from __future__ import annotations
 from schemas.contact import ContactSubmission
 from services.contact_urls import public_contact_form_url
 from services.mail_layout import (
+    BG_SOFT,
     BRAND,
+    CARD_BORDER,
+    PRIMARY,
     TEXT,
     TEXT_DIM,
     TEXT_MUTED,
@@ -45,11 +48,11 @@ def render_contact_notification_html(data: ContactSubmission) -> str:
         f'<table role="presentation" width="100%" cellspacing="0" cellpadding="0">{rows}</table>'
         f'<p style="margin:24px 0 10px;color:{TEXT_DIM};font-size:10px;font-weight:700;'
         f'letter-spacing:0.14em;text-transform:uppercase;">Message</p>'
-        f'<div style="padding:14px 16px;background:#0a1220;border:1px solid rgba(51,65,85,0.65);'
-        f'border-left:4px solid #0ea5e9;border-radius:0 14px 14px 0;'
+        f'<div style="padding:14px 16px;background:{BG_SOFT};border:1px solid {CARD_BORDER};'
+        f'border-left:4px solid {PRIMARY};border-radius:0 14px 14px 0;'
         f'color:{TEXT};font-size:15px;line-height:1.6;">{message_block}</div>'
         f'<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="margin-top:22px;">'
-        f"<tr><td style=\"padding:16px;background:#0a1220;border:1px solid rgba(51,65,85,0.65);"
+        f"<tr><td style=\"padding:16px;background:{BG_SOFT};border:1px solid {CARD_BORDER};"
         f'border-radius:14px;">'
         f'<p style="margin:0 0 12px;color:{TEXT_DIM};font-size:10px;font-weight:700;'
         f'letter-spacing:0.1em;text-transform:uppercase;">Source</p>'
@@ -61,7 +64,6 @@ def render_contact_notification_html(data: ContactSubmission) -> str:
     return render_email(
         page_title=f"New inquiry — {BRAND}",
         preview_text=f"New message from {esc(data.name)} — {snippet}",
-        header_eyebrow=BRAND.upper(),
         header_title="New portfolio inquiry",
         header_subtitle="A lead just came in from your website.",
         body_html=body,

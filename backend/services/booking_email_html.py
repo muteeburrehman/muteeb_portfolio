@@ -5,8 +5,11 @@ from __future__ import annotations
 from services.booking_store import BookingRecord
 from services.booking_urls import booking_cancel_url
 from services.mail_layout import (
+    BG_SOFT,
     BRAND,
+    CARD_BORDER,
     CONTACT_EMAIL,
+    PRIMARY,
     SITE_URL,
     TEXT,
     TEXT_DIM,
@@ -62,8 +65,8 @@ def render_team_booking_html(
         notes_block = (
             f'<p style="margin:20px 0 8px;color:{TEXT_DIM};font-size:10px;font-weight:700;'
             f'letter-spacing:0.14em;text-transform:uppercase;">Discussion notes</p>'
-            f'<div style="padding:14px 16px;background:#0a1220;border:1px solid rgba(51,65,85,0.65);'
-            f'border-left:4px solid #0ea5e9;border-radius:0 14px 14px 0;'
+            f'<div style="padding:14px 16px;background:{BG_SOFT};border:1px solid {CARD_BORDER};'
+            f'border-left:4px solid {PRIMARY};border-radius:0 14px 14px 0;'
             f'color:{TEXT};font-size:15px;line-height:1.6;">{notes}</div>'
         )
 
@@ -83,7 +86,7 @@ def render_team_booking_html(
         f'<table role="presentation" width="100%" cellspacing="0" cellpadding="0">{rows}</table>'
         f"{notes_block}"
         f'<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="margin-top:22px;">'
-        f"<tr><td style=\"padding:16px;background:#0a1220;border:1px solid rgba(51,65,85,0.65);"
+        f"<tr><td style=\"padding:16px;background:{BG_SOFT};border:1px solid {CARD_BORDER};"
         f'border-radius:14px;">'
         f'<p style="margin:0 0 12px;color:{TEXT_DIM};font-size:10px;font-weight:700;'
         f'letter-spacing:0.1em;text-transform:uppercase;">Meeting link</p>'
@@ -96,7 +99,6 @@ def render_team_booking_html(
     return render_email(
         page_title=f"New consultation — {BRAND}",
         preview_text=f"New booking from {booking.name} — {when}",
-        header_eyebrow=BRAND.upper(),
         header_title="New consultation",
         header_subtitle="Reply to the client from your inbox — their email is on the booking.",
         body_html=body,
@@ -134,7 +136,6 @@ def render_team_cancel_html(
     return render_email(
         page_title=f"Booking cancelled — {BRAND}",
         preview_text=f"{booking.name} cancelled — slot freed",
-        header_eyebrow=BRAND.upper(),
         header_title="Booking cancelled",
         header_subtitle="The slot is available on the schedule again.",
         body_html=body,
@@ -156,7 +157,6 @@ def render_client_cancel_html(*, when: str, first_name: str) -> str:
     return render_email(
         page_title=f"Call cancelled — {BRAND}",
         preview_text=f"Your consultation on {when} was cancelled",
-        header_eyebrow=BRAND.upper(),
         header_title="Booking cancelled",
         header_subtitle="No further action needed unless you want to rebook.",
         body_html=body,

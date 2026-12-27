@@ -28,7 +28,6 @@ def render_admin_message_html(*, recipient_name: str, message: str, subject: str
     return render_email(
         page_title=f"{subject} — {BRAND}",
         preview_text=message[:120],
-        header_eyebrow=BRAND.upper(),
         header_title=subject,
         header_subtitle="A message from the Muteeb Labs team.",
         body_html=body,

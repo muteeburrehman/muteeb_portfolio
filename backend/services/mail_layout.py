@@ -1,4 +1,8 @@
-"""Shared Muteeb Labs branded email layout — matches site theme (navy + blue/green)."""
+"""Shared Muteeb Labs branded email layout, readable in light and dark mode.
+
+Colours are light by default. Gmail recolours light emails for dark mode by itself; Apple
+Mail uses DARK_CSS below. The logo carries its own dark background, so it is safe on both.
+"""
 
 from __future__ import annotations
 
@@ -7,17 +11,30 @@ import os
 
 from services.mail_assets import logo_cid_src
 
-# Site palette (src/index.css)
-BG_OUTER = "#040810"
-BG_NAVY = "#0a1220"
-CARD = "#0c1526"
-CARD_BORDER = "rgba(51, 65, 85, 0.65)"
-TEXT = "#f1f5f9"
-TEXT_MUTED = "#94a3b8"
-TEXT_DIM = "#64748b"
-PRIMARY = "#0ea5e9"
-ACCENT = "#22c55e"
-ACCENT_BAR = f"linear-gradient(135deg,{PRIMARY} 0%,{ACCENT} 100%)"
+# Site palette (src/styles/site.css)
+BG_OUTER = "#f1f6f3"
+BG_SOFT = "#eaf5ef"
+CARD = "#ffffff"
+CARD_BORDER = "#d3ddd8"
+TEXT = "#10231c"
+TEXT_MUTED = "#4c5f56"
+TEXT_DIM = "#56695f"
+PRIMARY = "#0d6b4a"
+
+# Matches the inline colours above, so templates need no extra class names.
+DARK_CSS = f"""
+@media (prefers-color-scheme: dark) {{
+  [style*="background:{BG_OUTER}"] {{ background: #0b1512 !important; }}
+  [style*="background:{CARD}"] {{ background: #13211c !important; }}
+  [style*="background:{BG_SOFT}"] {{ background: #1b2d26 !important; }}
+  [style*="solid {CARD_BORDER}"] {{ border-color: #33473f !important; }}
+  [style*="border-left:4px"] {{ border-left-color: #8fe3bf !important; }}
+  [style*="color:{TEXT}"] {{ color: #eef7f2 !important; }}
+  [style*="color:{TEXT_MUTED}"] {{ color: #bccdc5 !important; }}
+  [style*="color:{TEXT_DIM}"] {{ color: #a3b6ad !important; }}
+  a[style*="color:{PRIMARY}"] {{ color: #8fe3bf !important; }}
+}}
+"""
 
 BRAND = os.getenv("MAIL_BRAND_NAME", "Muteeb Labs")
 SIGN_NAME = os.getenv("MAIL_SIGN_NAME", "Muteeb Ur Rehman")
@@ -40,7 +57,7 @@ def site_label() -> str:
 
 def logo_block() -> str:
     return (
-        f'<img src="{logo_cid_src()}" width="210" height="auto" alt="{esc(BRAND)}" '
+        f'<img src="{logo_cid_src()}" width="210" height="53" alt="{esc(BRAND)}" '
         f'style="display:block;max-width:210px;height:auto;border:0;outline:none;" />'
     )
 
@@ -66,8 +83,7 @@ def meta_row(label: str, value: str | None) -> str:
 def accent_divider() -> str:
     return (
         '<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="margin:0 0 20px;">'
-        f"<tr><td style=\"height:3px;background:{PRIMARY};background:{ACCENT_BAR};"
-        f'border-radius:2px;font-size:0;">&#8203;</td></tr></table>'
+        f'<tr><td style="height:1px;border-top:1px solid {CARD_BORDER};font-size:0;">&#8203;</td></tr></table>'
     )
 
 
@@ -75,8 +91,8 @@ def cta_button(href: str, label: str) -> str:
     return (
         f'<a href="{esc_attr(href)}" target="_blank" rel="noopener noreferrer" '
         f'style="display:inline-block;padding:12px 22px;font-size:14px;font-weight:600;'
-        f"color:#ffffff;text-decoration:none;border-radius:14px;"
-        f'background:{PRIMARY};background:{ACCENT_BAR};">{esc(label)}</a>'
+        f"color:#ffffff;text-decoration:none;border-radius:8px;"
+        f'background:{PRIMARY};">{esc(label)}</a>'
     )
 
 
@@ -105,7 +121,7 @@ def signature_block() -> str:
 def info_box(title: str, body_html: str) -> str:
     return (
         '<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="margin:18px 0 0;">'
-        f"<tr><td style=\"padding:14px 16px;background:{BG_NAVY};border:1px solid {CARD_BORDER};"
+        f"<tr><td style=\"padding:14px 16px;background:{BG_SOFT};border:1px solid {CARD_BORDER};"
         f'border-radius:14px;">'
         f'<p style="margin:0 0 8px;color:{TEXT_DIM};font-size:10px;font-weight:700;'
         f'letter-spacing:0.12em;text-transform:uppercase;">{esc(title)}</p>'
@@ -118,23 +134,21 @@ def render_email(
     *,
     page_title: str,
     preview_text: str,
-    header_eyebrow: str | None,
     header_title: str,
     header_subtitle: str,
     body_html: str,
     footer_html: str,
 ) -> str:
-    eyebrow = (
-        f'<p style="margin:12px 0 0;color:rgba(255,255,255,0.88);font-size:10px;font-weight:700;'
-        f'letter-spacing:0.28em;text-transform:uppercase;">{esc(header_eyebrow or BRAND.upper())}</p>'
-    )
     return f"""<!DOCTYPE html>
 <html lang="en" xmlns="http://www.w3.org/1999/xhtml">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
+<meta name="color-scheme" content="light dark"/>
+<meta name="supported-color-schemes" content="light dark"/>
 <title>{esc(page_title)}</title>
+<style>:root {{ color-scheme: light dark; supported-color-schemes: light dark; }}{DARK_CSS}</style>
 </head>
 <body style="margin:0;padding:0;background:{BG_OUTER};
  font-family:'Inter','Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;-webkit-font-smoothing:antialiased;">
@@ -149,30 +163,12 @@ def render_email(
         <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:580px;">
 
           <tr>
-            <td style="border-radius:18px 18px 0 0;overflow:hidden;border:1px solid {CARD_BORDER};border-bottom:none;">
-              <table role="presentation" width="100%" cellspacing="0" cellpadding="0">
-                <tr>
-                  <td style="background:{BG_NAVY};padding:22px 28px 8px;text-align:center;">
-                    {logo_block()}
-                  </td>
-                </tr>
-                <tr>
-                  <td style="background:{PRIMARY};background:{ACCENT_BAR};padding:8px 28px 28px;">
-                    {eyebrow}
-                    <p style="margin:0;color:#ffffff;font-size:26px;font-weight:700;line-height:1.15;
-                      font-family:'Oswald','Inter','Segoe UI',sans-serif;letter-spacing:0.02em;">
-                      {esc(header_title)}</p>
-                    <p style="margin:14px 0 0;color:rgba(255,255,255,0.94);font-size:14px;line-height:1.55;">
-                      {header_subtitle}</p>
-                  </td>
-                </tr>
-              </table>
-            </td>
-          </tr>
-
-          <tr>
-            <td style="background:{CARD};padding:0 26px 28px;border:1px solid {CARD_BORDER};
-              border-top:none;border-radius:0 0 18px 18px;">
+            <td style="background:{CARD};padding:28px 26px;border:1px solid {CARD_BORDER};border-radius:12px;">
+              {logo_block()}
+              <p style="margin:24px 0 0;color:{TEXT};font-size:24px;font-weight:700;line-height:1.25;">
+                {esc(header_title)}</p>
+              <p style="margin:6px 0 0;color:{TEXT_MUTED};font-size:15px;line-height:1.55;">
+                {header_subtitle}</p>
               {body_html}
             </td>
           </tr>
