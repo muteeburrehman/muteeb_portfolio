@@ -2,7 +2,7 @@
 import { prerender } from 'react-dom/static'
 import { StaticRouter } from 'react-router-dom'
 import App from './App'
-import { jsonLdFor, metaFor, PRERENDER_PATHS, SITE_URL } from './data/seo'
+import { imageFor, jsonLdFor, metaFor, PRERENDER_PATHS, SITE_URL } from './data/seo'
 
 export { PRERENDER_PATHS, SITE_URL, metaFor }
 
@@ -24,7 +24,7 @@ export function renderHead(path: string) {
     <meta property="og:title" content="${t}" />
     <meta property="og:description" content="${d}" />
     <meta property="og:url" content="${url}" />
-    <meta property="og:image" content="${SITE_URL}/images/og-image.jpg?v=2" />
+    <meta property="og:image" content="${imageFor(path)}" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />

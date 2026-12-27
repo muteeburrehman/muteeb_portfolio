@@ -12,7 +12,10 @@ import { SERVICES } from './services'
 
 export const SITE_URL = 'https://muteeblabs.com'
 
-type Meta = { title: string; description: string; noindex?: boolean }
+const DEFAULT_IMAGE = '/images/og-image.jpg?v=2'
+
+/** `image` is the 1200x630 link preview. Chat apps crop the sides, so keep the message in the middle. */
+type Meta = { title: string; description: string; noindex?: boolean; image?: string }
 
 const PAGES: Record<string, Meta> = {
   '/': {
@@ -34,6 +37,7 @@ const PAGES: Record<string, Meta> = {
     title: 'Free AI Tax Document Intake for CPA Firms | Muteeb Labs',
     description:
       'Clients snap a photo of a W-2 or 1099. AI reads it, files it in their Drive folder and updates your tracker. Try the live demo. Free setup files included.',
+    image: '/images/tax-intake/og-image.jpg',
   },
   '/case-study/pitprize': {
     title: 'Case Study: Racing Contest Platform | Muteeb Labs',
@@ -73,6 +77,8 @@ export const PRERENDER_PATHS = Object.keys(PAGES)
 
 export const metaFor = (path: string): Meta => PAGES[path] ?? NOT_FOUND
 
+export const imageFor = (path: string) => SITE_URL + (metaFor(path).image ?? DEFAULT_IMAGE)
+
 export function jsonLdFor(path: string): object[] {
   const business = {
     '@type': 'ProfessionalService',
@@ -82,7 +88,7 @@ export function jsonLdFor(path: string): object[] {
     url: SITE_URL,
     email: EMAIL,
     logo: `${SITE_URL}/apple-touch-icon.png`,
-    image: `${SITE_URL}/images/og-image.jpg?v=2`,
+    image: SITE_URL + DEFAULT_IMAGE,
     description: PAGES['/'].description,
     address: {
       '@type': 'PostalAddress',
