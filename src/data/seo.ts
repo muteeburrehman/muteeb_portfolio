@@ -34,10 +34,10 @@ const PAGES: Record<string, Meta> = {
       'Pick a time for a free 30-minute video call with Muteeb Labs about your custom software, inventory or automation project.',
   },
   '/tax-intake': {
-    title: 'Free AI Tax Document Intake for CPA Firms | Muteeb Labs',
+    title: 'AI Tax Document Intake for CPA Firms | Muteeb Labs',
     description:
-      'Clients snap a photo of a W-2 or 1099. AI reads it, files it in their Drive folder and updates your tracker. Try the live demo. Free setup files included.',
-    image: '/images/tax-intake/og-image.jpg',
+      'Clients snap a photo of a W-2 or 1099. AI reads it, files it in their Drive folder and updates your tracker. Try the live demo. Setup files free until January 31.',
+    image: '/images/tax-intake/og-image.jpg?v=2',
   },
   '/case-study/pitprize': {
     title: 'Case Study: Racing Contest Platform | Muteeb Labs',
