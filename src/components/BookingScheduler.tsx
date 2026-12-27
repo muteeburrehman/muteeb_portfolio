@@ -12,6 +12,7 @@ import {
   isWeekendInTimeZone,
   nextDaysInTimeZone,
   type BookingConfig,
+  type BookingResult,
   type BookingSlot,
   type DaySlotCount,
 } from '../lib/bookingApi'
@@ -23,10 +24,9 @@ import {
   type BookingField,
 } from '../lib/bookingValidation'
 import { DEFAULT_PHONE_COUNTRY } from '../lib/countryDialCodes'
-import { EmailInboxNotice } from './EmailInboxNotice'
-import { ArrowIcon, CheckIcon } from './icons'
+import { BookingConfirmed } from './BookingConfirmed'
+import { ArrowIcon } from './icons'
 import { PhoneField } from './PhoneField'
-import { Button } from './ui/Button'
 
 type Step = 'date' | 'time' | 'details' | 'done'
 
@@ -64,11 +64,7 @@ export function BookingScheduler({
   const [loadingSlots, setLoadingSlots] = useState(false)
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState<string | null>(null)
-  const [result, setResult] = useState<{
-    meeting_link: string
-    start: string
-    cancel_url?: string
-  } | null>(null)
+  const [result, setResult] = useState<BookingResult | null>(null)
   const [openSlotsByDay, setOpenSlotsByDay] = useState<Record<string, DaySlotCount>>({})
 
   const [name, setName] = useState('')
@@ -189,11 +185,7 @@ export function BookingScheduler({
         notes: details.notes.slice(0, 2000) || undefined,
         source: withCampaign(source),
       })
-      setResult({
-        meeting_link: booked.meeting_link,
-        start: booked.start,
-        cancel_url: booked.cancel_url,
-      })
+      setResult(booked)
       setStep('done')
       onBooked?.()
     } catch (err) {
@@ -211,31 +203,8 @@ export function BookingScheduler({
   const stepIndex = ['date', 'time', 'details'].indexOf(step)
   const recipient = lead ? lead.email : email.trim()
 
-  if (step === 'done' && result && config) {
-    const when = formatBookingDateTime(result.start, config.timezone)
-    return (
-      <div className={`flex flex-col items-center text-center ${lead ? 'py-6' : 'panel-surface p-10 sm:p-12'}`}>
-        <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-emerald-500/10 text-emerald-600 ring-1 ring-emerald-500/30">
-          <CheckIcon />
-        </div>
-        <h3 className="text-xl font-semibold text-text-primary">You&apos;re booked</h3>
-        <p className="mt-2 text-accent font-medium">{when}</p>
-        <p className="mt-4 max-w-md text-sm leading-relaxed text-muted">
-          We&apos;re sending your confirmation to{' '}
-          <strong className="text-text-primary">{recipient}</strong>. It includes your meeting link and
-          a cancel option.
-        </p>
-        <EmailInboxNotice email={recipient} className="mt-5 w-full max-w-md" />
-        {result.cancel_url ? (
-          <p className="mt-4 max-w-md text-xs text-muted">
-            Need to cancel later? Use the link in your confirmation email to free the slot.
-          </p>
-        ) : null}
-        <Button variant="outline" className="mt-8" onClick={() => window.location.reload()}>
-          Book another slot
-        </Button>
-      </div>
-    )
+  if (step === 'done' && result) {
+    return <BookingConfirmed booking={result} email={recipient} framed={!lead} />
   }
 
   return (
@@ -244,12 +213,8 @@ export function BookingScheduler({
         <div className="booking-submitting" role="status" aria-live="polite">
           <div className="booking-submitting__card">
             <div className="booking-submitting__spinner" aria-hidden="true" />
-            <p className="booking-submitting__title">Thank you for your patience</p>
-            <p className="booking-submitting__text">
-              Your slot is reserved. Confirmation emails are on the way — this usually takes a few
-              seconds. Please don&apos;t close this page until you see the success screen.
-            </p>
-            <EmailInboxNotice variant="compact" className="mt-4 text-left" />
+            <p className="booking-submitting__title">Booking your call</p>
+            <p className="booking-submitting__text">This takes a few seconds. Please keep this page open.</p>
           </div>
         </div>
       )}
@@ -514,8 +479,7 @@ export function BookingScheduler({
 
           <div className="booking-submit">
             <p className="booking-submit__hint max-w-none text-sm text-muted">
-              Confirm to reserve this slot. We&apos;ll email your meeting link and a cancel link
-              right away.
+              You&apos;ll see how to join and how to cancel on the next screen, and get them by email.
             </p>
             <button
               type="submit"

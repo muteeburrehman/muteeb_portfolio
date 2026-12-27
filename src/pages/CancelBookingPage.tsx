@@ -1,6 +1,12 @@
 import { useEffect, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import { cancelBooking, fetchBookingManage, type BookingManagePreview } from '../lib/bookingApi'
+import {
+  cancelBooking,
+  fetchBookingConfig,
+  fetchBookingManage,
+  formatBookingDateTime,
+  type BookingManagePreview,
+} from '../lib/bookingApi'
 import { CheckIcon } from '../components/icons'
 import { EmailInboxNotice } from '../components/EmailInboxNotice'
 import { Button } from '../components/ui/Button'
@@ -10,6 +16,7 @@ export function CancelBookingPage() {
   const token = params.get('token')?.trim() ?? ''
 
   const [preview, setPreview] = useState<BookingManagePreview | null>(null)
+  const [timezone, setTimezone] = useState('America/Denver')
   const [loading, setLoading] = useState(true)
   const [cancelling, setCancelling] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -23,8 +30,10 @@ export function CancelBookingPage() {
     }
     setLoading(true)
     setError(null)
-    fetchBookingManage(token)
-      .then(setPreview)
+    // Show the same time zone as the booking screen and the emails.
+    const zone = fetchBookingConfig().then((config) => setTimezone(config.timezone)).catch(() => {})
+    Promise.all([fetchBookingManage(token), zone])
+      .then(([booking]) => setPreview(booking))
       .catch((err) =>
         setError(err instanceof Error ? err.message : 'Could not load this booking.'),
       )
@@ -45,15 +54,7 @@ export function CancelBookingPage() {
     }
   }
 
-  const when =
-    preview?.starts_at &&
-    new Date(preview.starts_at).toLocaleString(undefined, {
-      weekday: 'long',
-      month: 'long',
-      day: 'numeric',
-      hour: 'numeric',
-      minute: '2-digit',
-    })
+  const when = preview?.starts_at && formatBookingDateTime(preview.starts_at, timezone)
 
   return (
     <div className="page">
@@ -61,8 +62,8 @@ export function CancelBookingPage() {
         <div>
           <h1>Cancel your consultation</h1>
           <p className="mt-4 text-muted">
-            Cancelling frees that time for other clients. You can book again anytime on the schedule
-            page.
+            Cancelling frees that time for other clients. You can book a new time whenever you
+            like.
           </p>
         </div>
 
