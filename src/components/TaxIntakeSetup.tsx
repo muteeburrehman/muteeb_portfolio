@@ -1,12 +1,14 @@
 import { useEffect, useRef } from 'react'
 import { useLocation } from 'react-router-dom'
 import { TAX_DOWNLOADS, TAX_GUIDE_URL, TAX_SETUP } from '../data/taxIntake'
+import { useTaxFilesFree } from '../hooks/useTaxFilesFree'
 import { ChevronDownIcon, DownloadIcon } from './icons'
 
 /** Free files. The guide starts folded on phones, and opens for anyone sent straight to #setup. */
 export function TaxIntakeSetup() {
   const guide = useRef<HTMLDetailsElement>(null)
   const { hash } = useLocation()
+  const filesFree = useTaxFilesFree()
 
   useEffect(() => {
     if (guide.current && (hash === '#setup' || window.matchMedia('(min-width: 768px)').matches)) {
@@ -14,13 +16,29 @@ export function TaxIntakeSetup() {
     }
   }, [hash])
 
+  if (!filesFree) {
+    return (
+      <section id="setup" className="sec">
+        <div className="wrap split">
+          <h2>Want this for your firm?</h2>
+          <div>
+            <p className="ti__note">
+              The free setup files ended on January 31. Book a free call and we'll show you how it would work for your firm.
+            </p>
+            <div className="actions"><a href="#book" className="btn btn--main">Book a call</a></div>
+          </div>
+        </div>
+      </section>
+    )
+  }
+
   return (
     <section id="setup" className="sec">
       <div className="wrap split">
         <div>
           <h2>Prefer to set it up yourself?</h2>
           <p className="ti__note">
-            The basic version is free. It has no custom features or reminders, and it's easiest to install on a computer.
+            The basic version is <b>free until January 31</b>. Download it by then and it's yours to keep. It has no custom features or reminders, and it's easiest to install on a computer.
           </p>
           <p className="ti__note">What you need: an n8n account, a Google account and an OpenAI API key.</p>
         </div>

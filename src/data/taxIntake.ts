@@ -4,6 +4,9 @@ export const TAX_DEMO_URL = 'https://n8n.muteeblabs.uk/webhook/tax-intake'
 /** Full setup guide. The link stays hidden until this is a real address. */
 export const TAX_GUIDE_URL: string = 'PASTE_PUBLISHED_NOTION_GUIDE_URL'
 
+/** End of January 31, 2027 in every US time zone (midnight in Hawaii). Then the page offers a call instead of the files. */
+export const TAX_FREE_UNTIL = '2027-02-01T10:00:00Z'
+
 export const TAX_DOWNLOADS = [
   { label: 'n8n workflow (JSON)', note: 'Import into n8n', href: '/downloads/tax-intake/INTAKE-01-AI-Tax-Document-Intake.json' },
   { label: 'Tracker sheet template', note: 'Import into Google Sheets', href: '/downloads/tax-intake/INTAKE-01-Clients-tracker-template.xlsx' },
@@ -75,6 +78,6 @@ export const TAX_FAQ = [
   ['Can the AI make mistakes?', "Yes. The name and year checks catch many wrong uploads, but AI can misread a form. Review each document before you use it on a return."],
   ['What forms does it handle?', "W-2s, 1099s (NEC, INT, B), 1098 mortgage statements and the first page of last year's tax return. It reads photos (JPG, PNG or WEBP), not PDFs."],
   ['Do my clients need an app or an account?', 'No. They open one link on their phone, enter their email and take a photo.'],
-  ['What does it cost to run?', 'The workflow is free. You pay for your own n8n plan and AI usage. Reading a form usually costs less than a cent.'],
+  ['What does it cost to run?', 'The basic setup files are free until January 31, 2027, and yours to keep. You pay for your own n8n plan and AI usage. Reading a form usually costs less than a cent.'],
   ['What does a custom setup cost?', "It depends on what you need. Book a free call, tell us how your firm works, and we'll give you a price before any work starts."],
 ] as const

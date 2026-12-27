@@ -7,6 +7,7 @@ import { ArrowIcon, CheckIcon, ChevronDownIcon } from '../components/icons'
 import { Reveal } from '../components/ui/Reveal'
 import { TAX_CHECKS, TAX_DEMO_URL, TAX_DONE_FOR_YOU, TAX_FAQ, TAX_STEPS, TAX_TRUST } from '../data/taxIntake'
 import { useInView } from '../hooks/useInView'
+import { useTaxFilesFree } from '../hooks/useTaxFilesFree'
 import '../styles/tax-intake.css'
 import '../styles/tax-showcase.css'
 
@@ -20,13 +21,14 @@ const STEP_ICONS = [
 
 export function TaxIntakePage() {
   const { ref: stepsRef, inView: stepsInView } = useInView<HTMLOListElement>()
+  const filesFree = useTaxFilesFree()
 
   return (
     <div className="ti">
       <section className="page ti__hero">
         <div className="wrap ti__heroin">
           <div className="ti__copy">
-            <p className="ti__eyebrow">Free tool for tax pros</p>
+            <p className="ti__eyebrow">{filesFree ? 'Free setup files until January 31' : 'For tax pros'}</p>
             <h1>Stop chasing clients for W-2s.</h1>
             <p className="lead">
               Your clients snap a photo of a W-2 or 1099. AI reads it, files it and shows what's still missing.
