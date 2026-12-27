@@ -53,6 +53,14 @@
 .tis__log b { display: block; color: var(--ink); font-weight: 600; }
 
 @media (max-width: 980px) { .tis { grid-template-columns: minmax(0, 1fr); } .tis__steps button { padding: 13px 0 11px; font-size: 1.08rem; } }
+/* One row of numbers. Only the current step shows its text, to save height. */
+@media (max-width: 767px) {
+  .tis { gap: 16px; }
+  .tis__steps { display: flex; gap: 8px; }
+  .tis__steps li:has([aria-pressed='true']) { flex: 1; }
+  .tis__steps button { gap: 10px; min-height: 60px; padding: 8px 4px 6px; font-size: 1rem; }
+  .tis__steps [aria-pressed='false'] { width: 48px; justify-content: center; font-size: 0; }
+}
 @media (max-width: 560px) {
   .tis__stage { height: 612px; padding: 16px 12px; border-radius: 18px; }
   .tis__card { padding: 22px 18px; font-size: .94rem; }
