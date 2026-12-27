@@ -107,54 +107,6 @@ def render_team_booking_html(
     )
 
 
-def render_client_booking_html(*, booking: BookingRecord, when: str, first_name: str) -> str:
-    cancel_section = ""
-    if booking.cancel_token:
-        cancel_url = booking_cancel_url(booking.cancel_token)
-        cancel_section = info_box(
-            "Need to cancel?",
-            "Cancelling frees this slot for other clients. "
-            f'{cta_button(cancel_url, "Cancel booking")}<br/><br/>'
-            f"To reschedule, cancel first then "
-            f'{secondary_link(_book_page_url(), "book a new time")}.',
-        )
-
-    body = (
-        f'<p style="margin:0;padding:22px 0 8px;color:{TEXT_MUTED};font-size:15px;line-height:1.65;">'
-        f"Hi <strong style=\"color:{TEXT};\">{esc(first_name)}</strong> — your consultation is confirmed.</p>"
-        f"{accent_divider()}"
-        f'<table role="presentation" width="100%" cellspacing="0" cellpadding="0">'
-        f"{meta_row('When', when)}"
-        f"{meta_row('With', BRAND)}"
-        f"</table>"
-        f'<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="margin-top:22px;">'
-        f"<tr><td style=\"padding:18px;background:#0a1220;border:1px solid rgba(51,65,85,0.65);"
-        f'border-radius:14px;text-align:center;">'
-        f'<p style="margin:0 0 14px;color:{TEXT_DIM};font-size:10px;font-weight:700;'
-        f'letter-spacing:0.12em;text-transform:uppercase;">Meeting link</p>'
-        f"{cta_button(booking.meeting_link, _meet_button_label(booking.meeting_link))}"
-        f'<p style="margin:14px 0 0;color:{TEXT_DIM};font-size:12px;line-height:1.5;">'
-        f"Join at the scheduled time using the button above.</p>"
-        f"</td></tr></table>"
-        f"{cancel_section}"
-        f"{signature_block()}"
-    )
-
-    return render_email(
-        page_title=f"Consultation confirmed — {BRAND}",
-        preview_text=f"Your consultation is confirmed for {when}",
-        header_eyebrow=BRAND.upper(),
-        header_title="You're booked",
-        header_subtitle="Check this email for your meeting link, time, and cancel option.",
-        body_html=body,
-        footer_html=(
-            f"Questions? Email "
-            f'<a href="mailto:{esc_attr(CONTACT_EMAIL)}" style="color:{TEXT_MUTED};text-decoration:none;">'
-            f"{esc(CONTACT_EMAIL)}</a>"
-        ),
-    )
-
-
 def render_team_cancel_html(
     *,
     booking: BookingRecord,
