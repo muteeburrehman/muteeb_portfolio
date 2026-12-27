@@ -7,14 +7,19 @@ import os
 from datetime import datetime
 
 from services.booking_email_html import (
-    render_client_booking_html,
     render_client_cancel_html,
     render_team_booking_html,
     render_team_cancel_html,
 )
 from services.booking_store import BookingRecord
 from services.booking_urls import booking_cancel_url
-from services.email_service import admin_notification_recipients, send_raw_email, smtp_connection
+from services.client_mail import booking_confirmation
+from services.email_service import (
+    admin_notification_recipients,
+    send_client_email,
+    send_raw_email,
+    smtp_connection,
+)
 
 logger = logging.getLogger(__name__)
 BRAND = os.getenv("MAIL_BRAND_NAME", "Muteeb Labs")
@@ -67,26 +72,6 @@ def send_booking_emails(booking: BookingRecord, tz_name: str) -> None:
     if booking.cancel_token:
         team_body += f"\nCancel link: {booking_cancel_url(booking.cancel_token)}\n"
 
-    first = booking.name.split()[0] if booking.name else "there"
-    client_subject = f"Your consultation with {BRAND} is confirmed"
-    client_body = (
-        f"Hi {first},\n\n"
-        f"Your consultation is confirmed.\n\n"
-        f"When: {when}\n"
-        f"Join link: {booking.meeting_link}\n\n"
-        f"We'll use this time to understand your project and outline next steps.\n\n"
-    )
-    if booking.cancel_token:
-        client_body += (
-            f"Need to cancel? Use this link (frees the slot for others):\n"
-            f"{booking_cancel_url(booking.cancel_token)}\n\n"
-        )
-    client_body += (
-        f"If you need to reschedule, cancel first then book a new time on our website.\n\n"
-        f"— {os.getenv('MAIL_SIGN_NAME', 'Muteeb Ur Rehman')}\n"
-        f"{BRAND}\n"
-    )
-
     try:
         with smtp_connection() as (smtp, email_user):
             if team_recipients:
@@ -108,15 +93,9 @@ def send_booking_emails(booking: BookingRecord, tz_name: str) -> None:
                     logger.exception("Team booking email failed")
 
             try:
-                send_raw_email(
-                    to_addrs=[booking.email],
-                    subject=client_subject,
-                    plain_body=client_body,
-                    html_body=render_client_booking_html(
-                        booking=booking,
-                        when=when,
-                        first_name=first,
-                    ),
+                send_client_email(
+                    booking.email,
+                    booking_confirmation(booking, when),
                     smtp=smtp,
                     email_user=email_user,
                 )

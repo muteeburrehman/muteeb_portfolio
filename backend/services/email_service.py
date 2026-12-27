@@ -12,7 +12,7 @@ from email.mime.text import MIMEText
 from email.utils import formataddr
 
 from schemas.contact import ContactSubmission
-from services.contact_ack_html import render_contact_acknowledgment_html
+from services.client_mail import ClientEmail, contact_reply
 from services.contact_email_html import render_contact_notification_html
 from services.contact_urls import public_contact_form_url
 from services.email_mime import attach_branded_html
@@ -57,22 +57,6 @@ def _build_plain_body(data: ContactSubmission) -> str:
     lines.extend(["", "Message:", data.message])
     lines.extend(["", f"Form: {public_contact_form_url()}"])
     return "\n".join(lines)
-
-
-def _build_ack_plain_body(data: ContactSubmission) -> str:
-    first_name = (data.name or "").strip().split()[0] if data.name else "there"
-    reply_window = os.getenv("MAIL_REPLY_WINDOW", "usually within one day")
-    site_url = (os.getenv("PUBLIC_SITE_URL") or "https://muteeblabs.com").rstrip("/")
-    sign_name = os.getenv("MAIL_SIGN_NAME", "Muteeb Ur Rehman")
-    sign_title = os.getenv("MAIL_SIGN_TITLE", "Full Stack Developer & AI Engineer")
-    return (
-        f"Hi {first_name},\n\n"
-        f"AUTOMATED MESSAGE — This is not a personal reply to your inquiry.\n\n"
-        f"Your contact form submission was received successfully. {sign_name} will email you "
-        f"personally {reply_window} after reviewing your message.\n\n"
-        f"Your message:\n{data.message}\n\n"
-        f"— {sign_name}\n{sign_title}\n{site_url}\n"
-    )
 
 
 def _send_mime(
@@ -235,48 +219,27 @@ def send_contact_notification(
                 pass
 
 
-def send_contact_acknowledgment(
-    data: ContactSubmission,
+def send_client_email(
+    to_addr: str,
+    message: ClientEmail,
     *,
-    smtp: smtplib.SMTP | None = None,
-    email_user: str | None = None,
+    smtp: smtplib.SMTP,
+    email_user: str,
 ) -> None:
-    """Send a styled 'thanks for reaching out' email to the form submitter."""
-    own_connection = smtp is None
-    if own_connection:
-        smtp, email_user, _ = _open_smtp()
-    elif not email_user:
-        email_user = os.getenv("EMAIL_USER") or ""
+    """Send a simple plain + HTML email to a visitor, with no attached images."""
+    to_addr = to_addr.strip()
+    if not to_addr:
+        raise RuntimeError("Cannot send client email: address is empty")
 
-    assert smtp is not None
-    try:
-        from_addr = _from_addr(email_user or "")
-        client_email = str(data.email).strip()
-        if not client_email:
-            raise RuntimeError("Cannot send acknowledgment: submitter email is empty")
-
-        mime = MIMEMultipart("related")
-        mime["Subject"] = f"Message received (automated) — {BRAND}"
-        mime["From"] = formataddr((BRAND, from_addr))
-        mime["To"] = client_email
-        mime["Reply-To"] = formataddr((BRAND, from_addr))
-        attach_branded_html(
-            mime,
-            plain_body=_build_ack_plain_body(data),
-            html_body=render_contact_acknowledgment_html(data),
-        )
-
-        logger.info(
-            "Sending client acknowledgment auth=%s from=%s to=%s",
-            email_user, from_addr, client_email,
-        )
-        _send_mime(smtp, email_user or "", [client_email], mime)
-    finally:
-        if own_connection:
-            try:
-                smtp.quit()
-            except smtplib.SMTPException:
-                pass
+    from_addr = _from_addr(email_user)
+    mime = MIMEMultipart("alternative")
+    mime["Subject"] = message.subject
+    mime["From"] = formataddr((BRAND, from_addr))
+    mime["To"] = to_addr
+    mime.attach(MIMEText(message.plain, "plain", "utf-8"))
+    mime.attach(MIMEText(message.html, "html", "utf-8"))
+    logger.info("Sending client email auth=%s from=%s to=%s", email_user, from_addr, to_addr)
+    _send_mime(smtp, email_user, [to_addr], mime)
 
 
 def send_raw_email(
@@ -337,7 +300,9 @@ def process_contact_submission(data: ContactSubmission) -> None:
                 return
 
             try:
-                send_contact_acknowledgment(data, smtp=smtp, email_user=email_user)
+                send_client_email(
+                    str(data.email), contact_reply(data), smtp=smtp, email_user=email_user
+                )
             except Exception:  # noqa: BLE001 — never let ack failures fail admin notify
                 logger.exception("Client acknowledgment send failed (admin notification OK)")
     except smtplib.SMTPAuthenticationError:
