@@ -17,7 +17,6 @@ def logo_path() -> Path | None:
     here = Path(__file__).resolve().parent
     candidates = [
         here.parent / "assets" / "logo.png",
-        here.parent.parent / "public" / "logo.png",
         Path("/app/assets/logo.png"),
     ]
     for candidate in candidates:

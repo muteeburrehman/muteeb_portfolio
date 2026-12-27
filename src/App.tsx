@@ -6,7 +6,6 @@ import { Navbar } from './components/Navbar'
 import { SERVICES } from './data/services'
 import { applyHead } from './lib/head'
 import { CaseStudyPage } from './pages/CaseStudyPage'
-import { ContactPage } from './pages/ContactPage'
 import { DataDeletionPage } from './pages/DataDeletionPage'
 import { HomePage } from './pages/HomePage'
 import { NotFoundPage } from './pages/NotFoundPage'
@@ -14,8 +13,8 @@ import { PrivacyPage } from './pages/PrivacyPage'
 import { ServicePage } from './pages/ServicePage'
 import { TaxIntakePage } from './pages/TaxIntakePage'
 
-const BookCallPage = lazy(() =>
-  import('./pages/BookCallPage').then((m) => ({ default: m.BookCallPage })),
+const ConsultationPage = lazy(() =>
+  import('./pages/ConsultationPage').then((m) => ({ default: m.ConsultationPage })),
 )
 const CancelBookingPage = lazy(() =>
   import('./pages/CancelBookingPage').then((m) => ({ default: m.CancelBookingPage })),
@@ -68,8 +67,8 @@ function App() {
     <Routes>
       <Route element={<SiteLayout />}>
         <Route path="/" element={<HomePage />} />
-        <Route path="/contact" element={<ContactPage />} />
-        <Route path="/book" element={<BookCallPage />} />
+        <Route path="/contact" element={<ConsultationPage kind="contact" />} />
+        <Route path="/book" element={<ConsultationPage kind="book" />} />
         <Route path="/book/cancel" element={<CancelBookingPage />} />
         <Route path="/tax-intake" element={<TaxIntakePage />} />
         <Route path="/case-study/pitprize" element={<CaseStudyPage id="pitprize" />} />

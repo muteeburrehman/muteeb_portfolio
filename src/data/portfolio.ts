@@ -39,20 +39,17 @@ export const REPLY_TIME = 'usually within one day'
 
 export const CLIENTS = ['LCT', 'Marble Semen', 'PitPrize', "Danny's Jewelry"] as const
 
-export const CONTACT_TOPICS = [
-  'Custom Software Project',
-  'Contest / Racing Platform',
-  'Inventory System',
-  'CJIS / Compliance Booking',
-  'Livestock / Agribusiness',
-  'Software Testing / QA',
-  'AI / Automation',
-  'AI Promo Videos & Ads',
-  'Consultation',
-  'Other',
+/** Answers offered by the guided form on /book and /contact. */
+export const CONTACT_NEEDS = [
+  'A website, app or custom software',
+  'AI or automation',
+  'Promo videos and ads',
+  'Fixing or improving something I already have',
+  'Not sure yet',
 ] as const
 
-/** Optional question on the contact form. The first choice is the default and is not sent. */
+export const CONTACT_TIMELINES = ['As soon as possible', 'In 1 to 3 months', 'Just exploring'] as const
+
 export const CONTACT_BUDGETS = [
   'Not sure yet',
   'Under $1,000',
