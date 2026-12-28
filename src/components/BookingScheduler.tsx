@@ -11,6 +11,7 @@ import {
   formatTimeZoneLabel,
   isWeekendInTimeZone,
   nextDaysInTimeZone,
+  withCampaign,
   type BookingConfig,
   type BookingResult,
   type BookingSlot,
@@ -31,12 +32,6 @@ import { PhoneField } from './PhoneField'
 type Step = 'date' | 'time' | 'details' | 'done'
 
 const inputClass = 'form-input'
-
-/** Adds the ad's campaign labels, when the link had any, e.g. "tax_intake/meta/w2-ad". */
-function withCampaign(source: string) {
-  const params = new URLSearchParams(window.location.search)
-  return [source, params.get('utm_source'), params.get('utm_campaign')].filter(Boolean).join('/').slice(0, 100)
-}
 
 /** Details the visitor already gave, so the calendar only asks for a time. */
 export type BookingLead = { name: string; email: string; company?: string; phone?: string; notes: string }

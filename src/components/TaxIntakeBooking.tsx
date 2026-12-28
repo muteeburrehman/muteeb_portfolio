@@ -1,14 +1,10 @@
-import { lazy, Suspense } from 'react'
 import { TAX_CALL } from '../data/taxIntake'
 import { useInView } from '../hooks/useInView'
 import { useTaxFilesFree } from '../hooks/useTaxFilesFree'
+import { CallPicker } from './CallPicker'
 import { FounderCard } from './FounderCard'
-import { CheckIcon } from './icons'
 
-// Loaded when the visitor gets near it, so the calendar never slows down the top of the page.
-const BookingScheduler = lazy(() =>
-  import('./BookingScheduler').then((m) => ({ default: m.BookingScheduler })),
-)
+// Open times are fetched when the visitor gets near, so they are fresh.
 const NEAR = { threshold: 0, rootMargin: '600px 0px' }
 
 /** Booking without leaving the ad page. Bookings arrive labelled "Tax intake setup". */
@@ -29,19 +25,13 @@ export function TaxIntakeBooking() {
           ) : null}
         </div>
         <div className="ti__calendar">
-          {inView ? (
-            <Suspense fallback={null}>
-              <BookingScheduler topic="Tax intake setup" source="tax_intake" />
-            </Suspense>
-          ) : null}
+          {inView && <CallPicker topic="Tax intake setup" source="tax_intake" />}
         </div>
         <div className="ti__call">
           <h3>What happens on the call</h3>
-          <ul className="ti__list">
-            {TAX_CALL.map((item) => (
-              <li key={item}><CheckIcon className="h-5 w-5" />{item}</li>
-            ))}
-          </ul>
+          <ol className="ti__agenda">
+            {TAX_CALL.map((item) => <li key={item}>{item}</li>)}
+          </ol>
           <FounderCard />
         </div>
       </div>
