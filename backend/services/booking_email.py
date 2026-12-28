@@ -13,11 +13,13 @@ from services.booking_email_html import (
 )
 from services.booking_store import BookingRecord
 from services.booking_urls import booking_cancel_url
+from services.calendar_invite import CalendarInvite, booking_invite
 from services.client_mail import booking_confirmation
 from services.email_service import (
     admin_notification_recipients,
     send_client_email,
     send_raw_email,
+    sender_address,
     smtp_connection,
 )
 
@@ -42,6 +44,42 @@ def _format_admin_reference_when(starts_at: datetime, booking_tz_name: str) -> s
     if not ADMIN_REFERENCE_TZ or ADMIN_REFERENCE_TZ == booking_tz_name:
         return None
     return _format_when(starts_at, ADMIN_REFERENCE_TZ)
+
+
+def _client_invite(booking: BookingRecord, email_user: str, *, cancelled: bool = False) -> CalendarInvite:
+    """Never repeats what the visitor typed: anyone can enter another person's address."""
+    details = f"Join the call: {booking.meeting_link}"
+    if booking.cancel_token:
+        details += f"\nCan't make it? Cancel here: {booking_cancel_url(booking.cancel_token)}"
+    return booking_invite(
+        booking,
+        organizer=sender_address(email_user),
+        organizer_name=BRAND,
+        attendees=[booking.email],
+        title=f"Call with {BRAND}",
+        details=details,
+        cancelled=cancelled,
+    )
+
+
+def _team_invite(
+    booking: BookingRecord, email_user: str, team: list[str], *, cancelled: bool = False
+) -> CalendarInvite:
+    details = [
+        f"Join the call: {booking.meeting_link}",
+        f"Email: {booking.email}",
+        f"Company: {booking.company or '—'}",
+        f"Notes: {booking.notes or '—'}",
+    ]
+    return booking_invite(
+        booking,
+        organizer=sender_address(email_user),
+        organizer_name=BRAND,
+        attendees=[*team, booking.email],
+        title=f"Call: {booking.name}",
+        details="\n".join(details),
+        cancelled=cancelled,
+    )
 
 
 def send_booking_emails(booking: BookingRecord, tz_name: str) -> None:
@@ -88,6 +126,7 @@ def send_booking_emails(booking: BookingRecord, tz_name: str) -> None:
                         reply_to=booking.email,
                         smtp=smtp,
                         email_user=email_user,
+                        invite=_team_invite(booking, email_user, team_recipients),
                     )
                 except Exception:
                     logger.exception("Team booking email failed")
@@ -98,6 +137,7 @@ def send_booking_emails(booking: BookingRecord, tz_name: str) -> None:
                     booking_confirmation(booking, when),
                     smtp=smtp,
                     email_user=email_user,
+                    invite=_client_invite(booking, email_user),
                 )
             except Exception:
                 logger.exception("Client booking confirmation email failed for <%s>", booking.email)
@@ -139,6 +179,7 @@ def send_booking_cancelled_email(booking: BookingRecord, tz_name: str) -> None:
                         reply_to=booking.email,
                         smtp=smtp,
                         email_user=email_user,
+                        invite=_team_invite(booking, email_user, team_recipients, cancelled=True),
                     )
                 except Exception:
                     logger.exception("Team cancel email failed")
@@ -157,6 +198,7 @@ def send_booking_cancelled_email(booking: BookingRecord, tz_name: str) -> None:
                     html_body=render_client_cancel_html(when=when, first_name=first),
                     smtp=smtp,
                     email_user=email_user,
+                    invite=_client_invite(booking, email_user, cancelled=True),
                 )
             except Exception:
                 logger.exception("Client cancel email failed")

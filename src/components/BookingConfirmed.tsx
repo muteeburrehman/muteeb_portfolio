@@ -95,6 +95,8 @@ export function BookingConfirmed({
         {link ? <CopyButton text={link} /> : null}
       </div>
 
+      <p className="booked__cancel">Your email has a calendar invite too, so you only need one of them.</p>
+
       <EmailInboxNotice email={email} />
 
       {cancel ? (

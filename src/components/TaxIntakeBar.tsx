@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { TAX_DEMO_URL } from '../data/taxIntake'
+import { TaxDemoLink } from './TaxDemoLink'
 
 /** Phone-only bar. Shows once the buttons in `after` have scrolled away, and hides while booking is on screen. */
 export function TaxIntakeBar({ after }: { after: string }) {
@@ -23,7 +23,7 @@ export function TaxIntakeBar({ after }: { after: string }) {
 
   return (
     <div className={past && !booking ? 'ti__bar is-on' : 'ti__bar'}>
-      <a href={TAX_DEMO_URL} target="_blank" rel="noopener noreferrer" className="btn btn--line">Try demo</a>
+      <TaxDemoLink className="btn btn--line">Try demo</TaxDemoLink>
       <a href="#book" className="btn btn--main">Book a call</a>
     </div>
   )

@@ -88,7 +88,7 @@ export function TaxDemoTry() {
         {busy ? `AI is reading the ${form.id}…` : <>Send it to the AI <ArrowIcon /></>}
       </button>
       <p className="fine">
-        {busy ? 'It reads the form, checks the name and year, then files the photo. Usually 10 to 15 seconds.' : <>You'll get a receipt and up to two follow-ups. <a href="/privacy#tax-demo">Privacy</a></>}
+        {busy ? 'It reads the form, checks the name and year, then files the photo. Usually 10 to 20 seconds.' : <>You'll get a receipt and up to two follow-ups. <a href="/privacy#tax-demo">Privacy</a></>}
       </p>
       <div role="status">
         {reply && (

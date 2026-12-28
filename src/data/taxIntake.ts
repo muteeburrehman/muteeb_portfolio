@@ -1,6 +1,3 @@
-/** Live demo. Opens in a new tab. */
-export const TAX_DEMO_URL = 'https://n8n.muteeblabs.uk/webhook/tax-intake'
-
 /** Full setup guide. The link stays hidden until this is a real address. */
 export const TAX_GUIDE_URL: string = 'PASTE_PUBLISHED_NOTION_GUIDE_URL'
 
@@ -78,7 +75,7 @@ export const TAX_FAQ = [
   ['Can the AI make mistakes?', "Yes. The name and year checks catch many wrong uploads, but AI can misread a form. Review each document before you use it on a return."],
   ['What forms does it handle?', "W-2s, 1099s (NEC, INT, B), 1098 mortgage statements and the first page of last year's tax return. It reads photos (JPG, PNG or WEBP), not PDFs."],
   ['Do my clients need an app or an account?', 'No. They open one link on their phone, enter their email and take a photo.'],
-  ['Can I see the tracker in the demo?', "Yes. After you send a sample form, the demo shows a simple preview: your row next to two example clients. Your firm gets the tracker as a Google Sheet you can search, sort and filter. The demo runs in our accounts, so we get its office alerts. The Google Sheet behind it stays private because it holds other visitors' details."],
+  ['Can I see the tracker in the demo?', "Yes. The demo page shows a client's phone next to an example tracker with made-up clients, so you can watch it update as each form comes in. Your firm gets the tracker as a Google Sheet you can search, sort and filter. If you also try the real AI, that sample form goes to our own accounts, and the sheet behind it stays private because it holds other visitors' details."],
   ['Who can see my tracker?', "Only the people you share your Google Sheet with, such as your office staff. They open it with their own Google login. Your clients never see it. They only see their own checklist."],
   ['Who gets the emails?', "Your client gets a receipt after each accepted upload, listing what's still missing. Your office gets an email when a client has sent everything, or when the name on a form doesn't match. Only your office gets links to the tracker and Drive."],
   ['What does it cost to run?', 'The basic setup files are free until January 31, 2027, and yours to keep. You pay for your own n8n plan and AI usage. Reading a form usually costs less than a cent.'],
