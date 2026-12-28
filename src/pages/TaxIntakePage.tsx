@@ -1,16 +1,15 @@
 import { TaxDemoLink } from '../components/TaxDemoLink'
+import { TaxDemoStage } from '../components/TaxDemoStage'
 import { TaxIntakeBar } from '../components/TaxIntakeBar'
 import { TaxIntakeBooking } from '../components/TaxIntakeBooking'
 import { TaxIntakeSetup } from '../components/TaxIntakeSetup'
-import { TaxIntakeShowcase } from '../components/TaxIntakeShowcase'
-import { TaxIntakeVideo } from '../components/TaxIntakeVideo'
-import { ArrowIcon, CheckIcon, ChevronDownIcon } from '../components/icons'
+import { ArrowIcon, CheckIcon, ChevronDownIcon, MailIcon } from '../components/icons'
 import { Reveal } from '../components/ui/Reveal'
-import { TAX_CHECKS, TAX_DONE_FOR_YOU, TAX_FAQ, TAX_STEPS, TAX_TRUST } from '../data/taxIntake'
+import { TAX_AFTER, TAX_BEFORE, TAX_CHECKS, TAX_DONE_FOR_YOU, TAX_FAQ, TAX_STEPS, TAX_TRUST } from '../data/taxIntake'
 import { useInView } from '../hooks/useInView'
 import { useTaxFilesFree } from '../hooks/useTaxFilesFree'
 import '../styles/tax-intake.css'
-import '../styles/tax-showcase.css'
+import '../styles/tax-demo.css'
 
 /** Camera, scan, folder, table. Same order as TAX_STEPS. */
 const STEP_ICONS = [
@@ -26,29 +25,36 @@ export function TaxIntakePage() {
 
   return (
     <div className="ti">
-      <section className="page ti__hero">
-        <div className="wrap ti__heroin">
+      <section className="td__hero ti__top">
+        <div className="wrap">
           <div className="ti__copy">
             <p className="ti__eyebrow">{filesFree ? 'Free setup files until January 31' : 'For tax pros'}</p>
-            <h1>Stop chasing clients for W-2s.</h1>
-            <p className="lead">
-              Your clients snap a photo of a W-2 or 1099. AI reads it, files it and shows what's still missing.
-            </p>
+            <h1>Stop chasing clients for <mark>W-2s.</mark></h1>
+            <p>Send one link. Clients snap a photo. <b>AI reads it, files it and shows what's still missing.</b></p>
             <div id="ti-actions" className="actions">
               <TaxDemoLink className="btn btn--main">Try the live demo <ArrowIcon /></TaxDemoLink>
-              <a href="#book" className="btn btn--line">Have it built for my firm</a>
             </div>
-            <p className="fine">
-              <b>Made-up sample forms, so no real tax data.</b> No account needed. If you try the real AI, we email you a
-              receipt and up to two follow-ups.
-            </p>
-            <ul className="ti__trust">
-              {TAX_TRUST.map((item) => (
-                <li key={item}><CheckIcon className="h-4 w-4" />{item}</li>
-              ))}
-            </ul>
+            <p className="ti__easy">No account needed. Sample forms included.</p>
           </div>
-          <TaxIntakeVideo />
+          <div className="ti__float" aria-hidden="true">
+            <em>Without it</em>
+            {TAX_BEFORE.map(([title, text]) => <p key={title}><MailIcon /><span><b>{title}</b>{text}</span></p>)}
+          </div>
+          <div className="ti__float ti__float--after" aria-hidden="true">
+            <em>With it</em>
+            {TAX_AFTER.map(([title, text]) => <p key={title}><CheckIcon /><span><b>{title}</b>{text}</span></p>)}
+          </div>
+          <TaxDemoStage />
+          <p className="td__note">Example with made-up clients. Nothing is sent.</p>
+          <div className="ti__next">
+            <h2>Want this for your firm?</h2>
+            <a href="#book" className="btn btn--main">Book a free setup call</a>
+          </div>
+          <ul className="ti__trust">
+            {TAX_TRUST.map((item) => (
+              <li key={item}><CheckIcon className="h-5 w-5" />{item}</li>
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -70,13 +76,6 @@ export function TaxIntakePage() {
               </Reveal>
             ))}
           </ol>
-        </div>
-      </section>
-
-      <section className="sec sec--soft">
-        <div className="wrap">
-          <Reveal className="sec__head"><h2>What you and your client see</h2></Reveal>
-          <Reveal><TaxIntakeShowcase /></Reveal>
         </div>
       </section>
 

@@ -53,7 +53,7 @@ export function TaxDemoStage() {
   return (
     <div ref={ref} className="stage">
       <figure className="stage__side">
-        <figcaption>What your client does</figcaption>
+        <figcaption>1. Your client snaps a photo</figcaption>
         <div className="phone">
           <div className="phone__screen">
             <p className="phone__bar"><span>NT</span>Northwind Tax Co.</p>
@@ -76,7 +76,7 @@ export function TaxDemoStage() {
             ) : (
               <div className={`phone__cam${phase === 'reading' ? ' is-reading' : ''}`}>
                 <div className="phone__view" key={form.id}><TaxPaper form={form} /><span className="phone__scan" /></div>
-                <p role="status">{phase === 'reading' ? `Reading your ${form.id}…` : `Photo of your ${form.id}`}</p>
+                <p role="status">{phase === 'reading' ? `Reading your ${form.id}…` : `Tap to photograph your ${form.id}`}</p>
                 <button type="button" className="phone__shutter" onClick={shoot} disabled={phase === 'reading'}>
                   <span /><span className="sr-only">Take the photo</span>
                 </button>
@@ -87,7 +87,7 @@ export function TaxDemoStage() {
       </figure>
 
       <figure className="stage__side stage__firm" ref={sheet}>
-        <figcaption>What your firm sees</figcaption>
+        <figcaption>2. Your tracker updates itself</figcaption>
         <div className="gs">
           <p className="gs__bar">
             <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="#1d9d61" d="M5 2h10l5 5v15H5z" /><path fill="#8fe3bf" d="M15 2l5 5h-5z" /><path stroke="#fff" strokeWidth="1.5" fill="none" d="M8.5 11h8v7h-8zM8.5 14.5h8M12.5 11v7" /></svg>

@@ -44,10 +44,13 @@ def render_team_booking_html(
     booking: BookingRecord,
     when: str,
     when_admin_reference: str | None = None,
+    when_client: str | None = None,
 ) -> str:
     when_rows = [meta_row("When", when)]
     if when_admin_reference:
         when_rows.append(meta_row("Pakistan time", when_admin_reference))
+    if when_client:
+        when_rows.append(meta_row("Client's time", when_client))
     rows = "".join(
         (
             meta_row("Name", booking.name),
@@ -146,18 +149,18 @@ def render_team_cancel_html(
 def render_client_cancel_html(*, when: str, first_name: str) -> str:
     body = (
         f'<p style="margin:0;padding:22px 0 8px;color:{TEXT_MUTED};font-size:15px;line-height:1.65;">'
-        f"Hi <strong style=\"color:{TEXT};\">{esc(first_name)}</strong> — your consultation on "
-        f"<strong style=\"color:{TEXT};\">{esc(when)}</strong> has been cancelled.</p>"
+        f"Hi <strong style=\"color:{TEXT};\">{esc(first_name)}</strong>, your call on "
+        f"<strong style=\"color:{TEXT};\">{esc(when)}</strong> is cancelled.</p>"
         f"{accent_divider()}"
         f'<p style="margin:0 0 18px;color:{TEXT_MUTED};font-size:14px;line-height:1.65;">'
-        f"When you're ready, you can pick a new time on our website.</p>"
+        f"If you added the call to your calendar yourself, please delete that copy. You can pick a new time whenever you like.</p>"
         f"{cta_button(_book_page_url(), 'Book a new call')}"
         f"{signature_block()}"
     )
     return render_email(
         page_title=f"Call cancelled — {BRAND}",
-        preview_text=f"Your consultation on {when} was cancelled",
-        header_title="Booking cancelled",
+        preview_text=f"Your call on {when} is cancelled",
+        header_title="Call cancelled",
         header_subtitle="No further action needed unless you want to rebook.",
         body_html=body,
         footer_html=(

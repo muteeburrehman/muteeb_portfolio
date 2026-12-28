@@ -46,6 +46,9 @@ body { margin: 0; overflow-x: clip; background: #fff; color: var(--ink); font: 1
 .ft .wordmark path { fill: #0b3d30; }
 .hd { position: sticky; top: 0; z-index: 50; background: var(--soft); border-bottom: 1px solid #cdeadb; }
 .hd__in { display: flex; align-items: center; gap: 40px; height: 72px; }
+.hd--ad { background: #fff; border-color: var(--line); }
+.hd--ad .btn { border-color: var(--brand); color: var(--brand); }
+.hd--ad .btn:hover { background: var(--brand); color: #fff; }
 .hd nav { margin-left: auto; }
 .hd__links { display: flex; align-items: center; gap: 30px; }
 .hd__links a:not(.btn), .hd__menu > button { display: inline-flex; align-items: center; gap: 5px; font-size: 1rem; padding: 10px 0 8px; cursor: pointer; }

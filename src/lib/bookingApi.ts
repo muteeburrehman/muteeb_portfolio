@@ -130,14 +130,19 @@ export type CreateBookingPayload = {
   source?: string
 }
 
+/** The visitor's own time zone. Undefined on the rare browser that won't say. */
+export const visitorZone = () => Intl.DateTimeFormat().resolvedOptions().timeZone || undefined
+
+/** Sends the visitor's time zone, so the page and their emails show the same time. */
 export async function createBooking(payload: CreateBookingPayload): Promise<BookingResult> {
   const res = await fetch(bookingPath('/'), {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(payload),
+    body: JSON.stringify({ ...payload, timezone: visitorZone() }),
   })
   if (!res.ok) throw new Error(await parseError(res))
-  return res.json()
+  const booked: BookingResult = await res.json()
+  return { ...booked, timezone: visitorZone() ?? booked.timezone }
 }
 
 /** Adds the ad's campaign labels, when the link had any, e.g. "tax_intake/meta/w2-ad". */

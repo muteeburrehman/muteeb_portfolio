@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type ChangeEvent, ty
 import { Link } from 'react-router-dom'
 import {
   createBooking,
+  visitorZone,
   fetchSlots,
   formatBookingDateTime,
   formatDateKeyInTimeZone,
@@ -51,9 +52,8 @@ function calendarDays(days: Map<string, BookingSlot[]>) {
 
 /** Pick a day and time, then leave a name and email. Used on the tax pages. */
 export function CallPicker({ topic, source }: { topic: string; source: string }) {
-  const zone = useMemo(() => Intl.DateTimeFormat().resolvedOptions().timeZone || 'America/New_York', [])
+  const zone = useMemo(() => visitorZone() ?? 'America/New_York', [])
   const [slots, setSlots] = useState<BookingSlot[] | null>(null)
-  const [officeZone, setOfficeZone] = useState(zone)
   const [failed, setFailed] = useState(false)
   const [day, setDay] = useState('')
   const [slot, setSlot] = useState<BookingSlot | null>(null)
@@ -66,10 +66,7 @@ export function CallPicker({ topic, source }: { topic: string; source: string })
   const load = useCallback(() => {
     const today = formatDateKeyInTimeZone(new Date(), 'America/Denver')
     fetchSlots(today, toKey(dayMs(today) + DAYS_SHOWN * DAY_MS))
-      .then((res) => {
-        setSlots(res.slots)
-        setOfficeZone(res.timezone)
-      })
+      .then((res) => setSlots(res.slots))
       .catch(() => setFailed(true))
   }, [])
 
@@ -85,8 +82,6 @@ export function CallPicker({ topic, source }: { topic: string; source: string })
   const days = useMemo(() => groupByDay(slots ?? [], zone), [slots, zone])
   const { columns, cells } = useMemo(() => calendarDays(days), [days])
   const shownDay = days.has(day) ? day : cells.find((key) => days.has(key))
-  const officeTime = slot && formatBookingDateTime(slot.start, officeZone)
-  const sameTime = !slot || formatBookingDateTime(slot.start, zone) === officeTime
 
   /** Kept outside the form, so changing the time never clears them. */
   const field = (name: keyof typeof details) => ({
@@ -129,8 +124,7 @@ export function CallPicker({ topic, source }: { topic: string; source: string })
   if (booked) {
     return (
       <div className="cal">
-        <BookingConfirmed booking={{ ...booked, timezone: zone }} email={details.email.trim()} framed={false} />
-        {!sameTime && <p className="cal__office">Your email shows the same call as {officeTime}.</p>}
+        <BookingConfirmed booking={booked} email={details.email.trim()} framed={false} />
       </div>
     )
   }
@@ -162,7 +156,6 @@ export function CallPicker({ topic, source }: { topic: string; source: string })
           <ClockIcon />
           <div>
             <b>{formatBookingDateTime(slot.start, zone)}</b>
-            {!sameTime && <span>Your email will show {officeTime}</span>}
           </div>
           <button type="button" className="link" disabled={busy} onClick={() => { setSlot(null); setError('') }}>Change</button>
         </div>

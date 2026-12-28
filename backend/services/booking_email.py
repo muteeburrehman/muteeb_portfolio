@@ -12,9 +12,9 @@ from services.booking_email_html import (
     render_team_cancel_html,
 )
 from services.booking_store import BookingRecord
-from services.booking_urls import booking_cancel_url
 from services.calendar_invite import CalendarInvite, booking_invite
-from services.client_mail import booking_confirmation
+from services.booking_urls import booking_cancel_url, public_site_base
+from services.client_mail import booking_confirmation, safe_first_name
 from services.email_service import (
     admin_notification_recipients,
     send_client_email,
@@ -34,7 +34,10 @@ def _format_when(starts_at: datetime, tz_name: str) -> str:
         from zoneinfo import ZoneInfo
 
         local = starts_at.astimezone(ZoneInfo(tz_name))
-        return local.strftime("%A, %d %B %Y at %I:%M %p %Z")
+        zone = local.strftime("%Z")
+        if zone[:1] in "+-":  # zones without a short name, such as Dubai
+            zone = f"GMT{zone}"
+        return f"{local:%A, %B} {local.day}, {local.year} at {local.hour % 12 or 12}:{local:%M %p} {zone}"
     except Exception:
         return starts_at.strftime("%Y-%m-%d %H:%M UTC")
 
@@ -44,6 +47,11 @@ def _format_admin_reference_when(starts_at: datetime, booking_tz_name: str) -> s
     if not ADMIN_REFERENCE_TZ or ADMIN_REFERENCE_TZ == booking_tz_name:
         return None
     return _format_when(starts_at, ADMIN_REFERENCE_TZ)
+
+
+def _client_when(booking: BookingRecord, office_tz: str) -> str:
+    """The visitor's own time, as they saw it when booking."""
+    return _format_when(booking.starts_at, booking.client_timezone or office_tz)
 
 
 def _client_invite(booking: BookingRecord, email_user: str, *, cancelled: bool = False) -> CalendarInvite:
@@ -84,6 +92,7 @@ def _team_invite(
 
 def send_booking_emails(booking: BookingRecord, tz_name: str) -> None:
     when = _format_when(booking.starts_at, tz_name)
+    when_client = _client_when(booking, tz_name)
     when_admin = _format_admin_reference_when(booking.starts_at, tz_name)
     team_recipients = admin_notification_recipients()
     if not team_recipients:
@@ -100,6 +109,8 @@ def send_booking_emails(booking: BookingRecord, tz_name: str) -> None:
     )
     if when_admin:
         team_body += f"Pakistan time: {when_admin}\n"
+    if when_client != when:
+        team_body += f"Client's time: {when_client}\n"
     team_body += (
         f"Meeting link: {booking.meeting_link}\n"
         f"Notes: {booking.notes or '—'}\n"
@@ -122,6 +133,7 @@ def send_booking_emails(booking: BookingRecord, tz_name: str) -> None:
                             booking=booking,
                             when=when,
                             when_admin_reference=when_admin,
+                            when_client=when_client if when_client != when else None,
                         ),
                         reply_to=booking.email,
                         smtp=smtp,
@@ -134,7 +146,7 @@ def send_booking_emails(booking: BookingRecord, tz_name: str) -> None:
             try:
                 send_client_email(
                     booking.email,
-                    booking_confirmation(booking, when),
+                    booking_confirmation(booking, when_client),
                     smtp=smtp,
                     email_user=email_user,
                     invite=_client_invite(booking, email_user),
@@ -149,7 +161,8 @@ def send_booking_cancelled_email(booking: BookingRecord, tz_name: str) -> None:
     when = _format_when(booking.starts_at, tz_name)
     when_admin = _format_admin_reference_when(booking.starts_at, tz_name)
     team_recipients = admin_notification_recipients()
-    first = booking.name.split()[0] if booking.name else "there"
+    when_client = _client_when(booking, tz_name)
+    first = safe_first_name(booking.name) or "there"
 
     try:
         with smtp_connection() as (smtp, email_user):
@@ -187,15 +200,16 @@ def send_booking_cancelled_email(booking: BookingRecord, tz_name: str) -> None:
             try:
                 send_raw_email(
                     to_addrs=[booking.email],
-                    subject=f"Consultation cancelled — {BRAND}",
+                    subject=f"Your call with {BRAND} is cancelled",
                     plain_body=(
                         f"Hi {first},\n\n"
-                        f"Your consultation on {when} has been cancelled.\n"
-                        f"You can book another time on our website when ready.\n\n"
+                        f"Your call on {when_client} is cancelled.\n\n"
+                        f"If you added the call to your calendar yourself, please delete that copy.\n\n"
+                        f"You can book a new time here: {public_site_base()}/book\n\n"
                         f"— {os.getenv('MAIL_SIGN_NAME', 'Muteeb Ur Rehman')}\n"
                         f"{BRAND}\n"
                     ),
-                    html_body=render_client_cancel_html(when=when, first_name=first),
+                    html_body=render_client_cancel_html(when=when_client, first_name=first),
                     smtp=smtp,
                     email_user=email_user,
                     invite=_client_invite(booking, email_user, cancelled=True),

@@ -129,6 +129,7 @@ def create_booking(payload: BookingCreate) -> BookingRecord:
             meeting_link=meeting_link,
             hubspot_contact_id=contact_id,
             hubspot_deal_id=deal_id,
+            client_timezone=payload.timezone,
         )
     except ValueError:
         raise

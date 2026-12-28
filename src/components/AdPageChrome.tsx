@@ -5,10 +5,10 @@ import { Wordmark } from './Wordmark'
 /** Header and footer for ad landing pages: no menu, so visitors stay on the offer. */
 export function AdPageHeader() {
   return (
-    <header className="hd">
+    <header className="hd hd--ad">
       <div className="wrap hd__in" style={{ gap: 16 }}>
         <Link to="/"><Wordmark /></Link>
-        <a href="#book" className="btn btn--main ml-auto whitespace-nowrap">Book a call</a>
+        <a href="#book" className="btn btn--line ml-auto whitespace-nowrap">Book a call</a>
       </div>
     </header>
   )

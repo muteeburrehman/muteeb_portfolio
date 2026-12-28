@@ -16,26 +16,24 @@ export const TAX_TRUST = [
   'Wrong name or year? Rejected automatically',
 ] as const
 
+/** Small example messages on each side of the headline, on wide screens. */
+export const TAX_BEFORE = [
+  ['Reminder 4', 'Did you send your W-2?'],
+  ['Fwd: Fwd: tax stuff', '3 files, no names'],
+  ['New text message', "here's my W2 i think"],
+] as const
+
+export const TAX_AFTER = [
+  ['W-2 received', 'Read and checked by AI'],
+  ['Filed in Google Drive', 'In the right folder'],
+  ['Missing forms listed', 'Shown to your client'],
+] as const
+
 export const TAX_STEPS = [
   ['Snap a photo', 'The client opens your upload link and takes a picture of the form.'],
   ['AI reads it', "It recognizes the form, the tax year and the client's name."],
   ['Filed for you', "Saved and named in that client's Google Drive folder."],
   ['Tracker updates', "Your sheet ticks it off, the client sees what's still missing, and your office gets an email when everything is in."],
-] as const
-
-export const TAX_SCREENS = [
-  {
-    caption: 'The client uploads in seconds',
-    alt: 'Upload form with an email address filled in, a photo of a sample W-2 being recognized, and a Send securely button',
-  },
-  {
-    caption: "They see exactly what's still missing",
-    alt: 'Message saying Got it, Jordan, with a checklist: W-2 just received, 1099-INT and 1098 mortgage statement still needed',
-  },
-  {
-    caption: 'Your firm sees the tracker update',
-    alt: 'Client tracker with three clients. The W-2 for Jordan Ellis is now received, the file is saved to Drive and a receipt is emailed',
-  },
 ] as const
 
 export const TAX_CHECKS = [
@@ -75,7 +73,7 @@ export const TAX_FAQ = [
   ['Can the AI make mistakes?', "Yes. The name and year checks catch many wrong uploads, but AI can misread a form. Review each document before you use it on a return."],
   ['What forms does it handle?', "W-2s, 1099s (NEC, INT, B), 1098 mortgage statements and the first page of last year's tax return. It reads photos (JPG, PNG or WEBP), not PDFs."],
   ['Do my clients need an app or an account?', 'No. They open one link on their phone, enter their email and take a photo.'],
-  ['Can I see the tracker in the demo?', "Yes. The demo page shows a client's phone next to an example tracker with made-up clients, so you can watch it update as each form comes in. Your firm gets the tracker as a Google Sheet you can search, sort and filter. If you also try the real AI, that sample form goes to our own accounts, and the sheet behind it stays private because it holds other visitors' details."],
+  ['Can I see the tracker in the demo?', "Yes. The phone and tracker at the top of this page show it with made-up clients, so you can watch it update as each form comes in. Your firm gets the tracker as a Google Sheet you can search, sort and filter. If you also try the real AI, that sample form goes to our own accounts, and the sheet behind it stays private because it holds other visitors' details."],
   ['Who can see my tracker?', "Only the people you share your Google Sheet with, such as your office staff. They open it with their own Google login. Your clients never see it. They only see their own checklist."],
   ['Who gets the emails?', "Your client gets a receipt after each accepted upload, listing what's still missing. Your office gets an email when a client has sent everything, or when the name on a form doesn't match. Only your office gets links to the tracker and Drive."],
   ['What does it cost to run?', 'The basic setup files are free until January 31, 2027, and yours to keep. You pay for your own n8n plan and AI usage. Reading a form usually costs less than a cent.'],
