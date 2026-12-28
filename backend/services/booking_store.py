@@ -31,6 +31,7 @@ class BookingRecord:
     cancel_token: str
     status: str
     created_at: datetime
+    client_timezone: str | None = None
 
 
 def _connect() -> sqlite3.Connection:
@@ -66,6 +67,8 @@ def _ensure_schema(conn: sqlite3.Connection) -> None:
     cols = {row[1] for row in conn.execute("PRAGMA table_info(bookings)").fetchall()}
     if "cancel_token" not in cols:
         conn.execute("ALTER TABLE bookings ADD COLUMN cancel_token TEXT")
+    if "client_timezone" not in cols:
+        conn.execute("ALTER TABLE bookings ADD COLUMN client_timezone TEXT")
     conn.execute(
         "CREATE INDEX IF NOT EXISTS idx_bookings_starts_at ON bookings(starts_at)"
     )
@@ -105,6 +108,7 @@ def _row_to_record(row: sqlite3.Row) -> BookingRecord:
         cancel_token=row["cancel_token"] or "",
         status=row["status"],
         created_at=_parse_dt(row["created_at"]),
+        client_timezone=row["client_timezone"],
     )
 
 
@@ -161,6 +165,7 @@ def insert_booking(
     meeting_link: str,
     hubspot_contact_id: str | None = None,
     hubspot_deal_id: str | None = None,
+    client_timezone: str | None = None,
 ) -> BookingRecord:
     """Insert only if the slot is still free (transactional)."""
     booking_id = str(uuid.uuid4())
@@ -178,8 +183,9 @@ def insert_booking(
             INSERT INTO bookings (
                 id, name, email, company, phone, notes, source,
                 starts_at, ends_at, meeting_link,
-                hubspot_contact_id, hubspot_deal_id, status, cancel_token, created_at
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'confirmed', ?, ?)
+                hubspot_contact_id, hubspot_deal_id, status, cancel_token, created_at,
+                client_timezone
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'confirmed', ?, ?, ?)
             """,
             (
                 booking_id,
@@ -196,6 +202,7 @@ def insert_booking(
                 hubspot_deal_id,
                 cancel_token,
                 created_at.isoformat(),
+                client_timezone,
             ),
         )
         conn.commit()
@@ -216,6 +223,7 @@ def insert_booking(
         cancel_token=cancel_token,
         status="confirmed",
         created_at=created_at,
+        client_timezone=client_timezone,
     )
 
 

@@ -15,16 +15,16 @@ export function TaxDemoPage() {
       <section className="td__hero">
         <div className="wrap">
           <h1>One photo. Everything filed.</h1>
-          <p>Tap the shutter to try it.</p>
+          <p>Tap the round white button on the phone to try it.</p>
           <TaxDemoStage />
           <p className="td__note">Example with made-up clients. Nothing is sent.</p>
         </div>
       </section>
 
-      <section className="sec">
+      <section id="try" className="sec">
         <div className="wrap td__try">
           <div>
-            <h2>Now try it with the real AI</h2>
+            <h2>Try it with the real AI</h2>
             <p className="lead">
               Send a sample form. The AI reads it, files it and emails you the same receipt your client would get.
             </p>

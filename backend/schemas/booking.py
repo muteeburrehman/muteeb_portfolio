@@ -3,6 +3,7 @@
 from datetime import datetime
 
 import re
+from zoneinfo import ZoneInfo
 
 from pydantic import BaseModel, ConfigDict, EmailStr, Field, field_validator
 
@@ -38,6 +39,7 @@ class BookingCreate(BaseModel):
     phone: str | None = Field(default=None, max_length=50)
     notes: str | None = Field(default=None, max_length=2000)
     source: str | None = Field(default="website", max_length=100)
+    timezone: str | None = Field(default=None, max_length=64)
 
     @field_validator("name")
     @classmethod
@@ -45,6 +47,15 @@ class BookingCreate(BaseModel):
         if len(value) < 2 or not any(ch.isalpha() for ch in value):
             raise ValueError("Enter a valid name (at least 2 characters).")
         return value
+
+    @field_validator("timezone")
+    @classmethod
+    def known_timezone(cls, value: str | None) -> str | None:
+        """The visitor's own zone, for their emails. An unknown one must never block a booking."""
+        try:
+            return ZoneInfo(value).key if value else None
+        except Exception:
+            return None
 
     @field_validator("phone")
     @classmethod

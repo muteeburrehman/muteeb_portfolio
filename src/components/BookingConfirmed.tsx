@@ -83,21 +83,14 @@ export function BookingConfirmed({
         )}
       </div>
 
-      <div className="booked__actions">
-        <a
-          href={googleCalendarUrl(booking, link)}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="btn btn--main"
-        >
-          Add to Google Calendar
-        </a>
-        {link ? <CopyButton text={link} /> : null}
-      </div>
-
-      <p className="booked__cancel">Your email has a calendar invite too, so you only need one of them.</p>
+      {link ? <div className="booked__actions"><CopyButton text={link} /></div> : null}
 
       <EmailInboxNotice email={email} />
+
+      <p className="booked__cancel">
+        That email has your calendar invite. Didn't get it?{' '}
+        <a href={googleCalendarUrl(booking, link)} target="_blank" rel="noopener noreferrer" className="link">Add it to Google Calendar yourself</a>.
+      </p>
 
       {cancel ? (
         <p className="booked__cancel">

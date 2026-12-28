@@ -1,22 +1,38 @@
 /* /tax-intake only. Everything is scoped under .ti. */
-.ti .ti__hero { overflow: clip; padding-block: clamp(24px, 3.4vw, 48px) clamp(48px, 6vw, 80px); }
-.ti__heroin { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 40px clamp(32px, 5vw, 80px); align-items: center; }
 .ti__eyebrow { display: inline-block; margin-bottom: 18px; padding: 6px 14px 4px; border: 1px solid #bfe3d0; border-radius: 99px; background: #fff; color: var(--brand); font-size: .92rem; font-weight: 600; line-height: 1.4; }
-.ti__trust { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
-.ti__trust li { display: inline-flex; align-items: center; gap: 7px; padding: 6px 13px 5px 10px; border: 1px solid var(--line); border-radius: 99px; background: #fff; font-size: .9rem; font-weight: 500; line-height: 1.35; }
-.ti__trust svg, .ti__list svg { flex: none; color: var(--brand); }
-.ti__copy .actions { gap: 12px; margin-top: 26px; }
-.ti__copy .fine { max-width: 34rem; }
-.ti__copy .fine b { color: var(--ink); font-weight: 600; }
+.ti__copy { max-width: 760px; margin-inline: auto; }
+.ti__copy .actions { justify-content: center; gap: 12px; margin-top: 26px; }
+.ti__top .wrap { position: relative; }
+.site .ti__copy h1 { font-weight: 600; }
+.ti__copy .ti__eyebrow { border-color: var(--deep); background: var(--deep); color: #fff; }
+/* Yellow marks one thing only. On a light page it is too pale for a button. */
+.ti__copy mark { display: inline-block; padding: .1em .16em 0; border-radius: .14em; background: #ffd24a; color: var(--deep); line-height: 1; rotate: -1.5deg; }
+.ti__copy h1 + p { max-width: 33rem; margin-inline: auto; text-wrap: balance; }
+.ti__copy p b { display: block; color: var(--ink); font-weight: 600; }
+.ti__copy .btn--main { min-height: 60px; padding-inline: 34px; border-radius: 12px; font-size: 1.15rem; box-shadow: 0 12px 28px rgb(13 107 74 / .28); }
+.ti__easy { margin-top: 14px; color: var(--muted); font-size: .95rem; }
+.ti__float { display: none; }
+@media (min-width: 1260px) {
+  .ti__float { position: absolute; top: 12px; left: 0; display: grid; gap: 16px; width: 240px; text-align: left; }
+  .ti__float--after { left: auto; right: 0; }
+  .ti__float em { color: #a83a24; font-style: normal; font-weight: 600; }
+  .ti__float--after em { color: var(--brand); }
+  .ti__float p { display: flex; gap: 11px; align-items: center; padding: 13px 14px 11px; border-radius: 14px; background: #fff; color: var(--muted); font-size: .88rem; line-height: 1.35; box-shadow: 0 0 0 1px var(--line), 0 12px 28px rgb(11 46 36 / .12); }
+  .ti__float b { display: block; color: var(--ink); font-size: .95rem; font-weight: 600; }
+  .ti__float svg { flex: none; width: 34px; height: 34px; padding: 8px; border-radius: 10px; background: #fbe4df; color: #b3402a; }
+  .ti__float--after svg { background: var(--brand); color: #fff; }
+  .ti__float p:nth-of-type(1) { rotate: -4deg; }
+  .ti__float p:nth-of-type(2) { rotate: 3deg; translate: 22px; }
+  .ti__float p:nth-of-type(3) { rotate: -2deg; translate: -4px; }
+  .ti__float--after p:nth-of-type(n) { rotate: none; translate: none; }
+}
+.ti__next { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 16px 28px; margin-top: 32px; }
+.site .ti__next h2 { font-size: clamp(1.4rem, 2.4vw, 1.75rem); }
+.ti__trust { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 32px; margin-top: 28px; padding-top: 26px; border-top: 1px solid #b9d3c6; }
+.ti__trust li { display: flex; align-items: center; gap: 9px; font-weight: 500; text-align: left; }
+.ti__trust svg { flex: none; color: var(--brand); }
 
-.ti__how { padding-top: 0; }
 
-.ti__video { position: relative; width: 100%; max-width: 340px; margin-inline: auto; }
-.ti__video::before { content: ''; position: absolute; z-index: 0; inset: -16%; background: radial-gradient(closest-side, var(--glow), transparent); opacity: .25; }
-.ti__video video { position: relative; display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; border: 1px solid var(--line); border-radius: 28px; background: var(--deep); box-shadow: 0 24px 60px rgb(11 46 36 / .2); }
-.ti__sound { position: absolute; inset: 0; display: flex; align-items: flex-start; justify-content: flex-end; padding: 16px; border-radius: 28px; cursor: pointer; }
-.ti__chip { padding: 9px 15px 7px; border-radius: 99px; background: #fff; color: var(--ink); font-size: .92rem; font-weight: 600; line-height: 1.4; box-shadow: 0 4px 16px rgb(11 46 36 / .28); }
-.ti__playicon { display: none; place-items: center; width: 68px; height: 68px; border-radius: 50%; background: #fff; color: var(--brand); box-shadow: 0 4px 16px rgb(11 46 36 / .28); }
 
 .ti__steps { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px clamp(20px, 3vw, 36px); }
 /* Runs from the first badge to the last. The gap value matches the grid gap above. */
@@ -32,7 +48,7 @@
 .ti__deeptext { max-width: 46rem; margin-top: 18px; color: #bcd3c9; font-size: 1.12rem; }
 .ti__list { display: grid; gap: 14px; }
 .ti__list li { display: flex; align-items: flex-start; gap: 10px; font-weight: 500; }
-.ti__list svg { margin-top: 2px; }
+.ti__list svg { flex: none; color: var(--brand); margin-top: 2px; }
 .ti .sec--deep .rows { border-color: #2f5a4b; }
 .ti .sec--deep .rows > * { border-color: #2f5a4b; }
 .ti .sec--deep .rows p { color: #bcd3c9; }
@@ -49,8 +65,8 @@
 .ti__book { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); grid-template-rows: auto 1fr; gap: 36px clamp(32px, 6vw, 80px); align-items: start; }
 .ti__calendar { grid-area: 1 / 2 / 3 / 3; }
 .ti__call .ti__list { margin-block: 16px 32px; }
-/* Holds the calendar's full height while it loads, so links to #setup land in the right place. */
-.ti__calendar { min-height: 510px; }
+/* Holds the space until the calendar appears, so links to #setup land close to the right place. */
+.ti__calendar:empty { min-height: 510px; }
 .ti__calendar button { min-height: 44px; }
 
 .ti__faq { border-top: 1px solid var(--ink); }
@@ -76,23 +92,18 @@
   .ti__book { grid-template-columns: minmax(0, 1fr); }
   .ti__calendar { grid-area: auto; }
 }
-@media (max-width: 767px) {
+@media (max-width: 767.98px) {
   .ti .sec { padding-block: 48px; }
-  .ti .ti__hero { padding-block: 20px 40px; }
-  .ti .ti__how { padding-top: 0; }
   .ti .sec--follow { padding-top: 0; }
   .ti .sec__head { margin-bottom: 24px; }
-  .ti__heroin, .ti__book { grid-template-columns: minmax(0, 1fr); }
-  .ti__heroin { gap: 32px; }
+  .ti__book { grid-template-columns: minmax(0, 1fr); }
   .ti__book { gap: 28px; }
-  .ti__calendar { grid-area: auto; min-height: 800px; }
+  .ti__calendar { grid-area: auto; }
   .ti__eyebrow { margin-bottom: 12px; }
   .ti .lead { margin-top: 14px; }
   .ti__copy .actions { margin-top: 20px; }
-  .ti__copy .actions .btn { width: 100%; }
-  .ti__trust { display: grid; gap: 6px; margin-top: 16px; }
-  .ti__trust li { padding: 0; border: 0; border-radius: 0; background: none; }
-  .ti__video { max-width: 260px; }
+  .ti__copy .actions .btn, .ti__next .btn { width: 100%; max-width: 420px; }
+  .ti__trust { display: grid; }
 
   /* Number on the left, text on the right. */
   .ti__steps { grid-template-columns: minmax(0, 1fr); gap: 20px; }
@@ -121,21 +132,14 @@
   .ti__copy > :nth-child(3) { animation-delay: 120ms; }
   .ti__copy > :nth-child(4) { animation-delay: 180ms; }
   .ti__copy > :nth-child(5) { animation-delay: 240ms; }
-  .ti__video { animation: ti-scale .7s ease-out both; }
-  .ti__video::before { animation: ti-pulse 6s ease-in-out infinite; }
 }
 @keyframes ti-up { from { opacity: 0; transform: translateY(16px); } }
-@keyframes ti-scale { from { opacity: 0; transform: scale(.96); } }
-@keyframes ti-pulse { 50% { opacity: .14; transform: scale(1.05); } }
 
 @media (prefers-reduced-motion: reduce) {
   html:has(.ti) { scroll-behavior: auto; }
   .ti *, .ti *::before { transition: none !important; }
   /* Reveal starts content hidden and lower down; show it in place straight away. */
   .ti .translate-y-6 { translate: none; opacity: 1; }
-  .ti__sound { align-items: center; justify-content: center; }
-  .ti__chip { display: none; }
-  .ti__playicon { display: grid; }
 }
 
 /* Booking */
@@ -158,11 +162,10 @@
 .cal__times button, .cal__times .cal__wait { height: 48px; padding-top: 3px; border: 1px solid #9fc7b4; border-radius: 10px; color: var(--brand-dark); font-weight: 600; }
 .cal__times button:hover { border-color: var(--brand); background: var(--brand); color: #fff; }
 .cal .cal__wait { border: 0; background: #eef4f1; }
-.cal__zone, .cal__office { margin-top: 20px; color: var(--muted); font-size: .95rem; }
+.cal__zone { margin-top: 20px; color: var(--muted); font-size: .95rem; }
 .cal__picked { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 14px; background: var(--soft); color: var(--brand-dark); }
 .cal__picked > svg { flex: none; }
 .cal__picked div { flex: 1; min-width: 0; }
-.cal__picked span { display: block; color: var(--muted); font-size: .9rem; }
 .cal__error { margin-bottom: 16px; padding: 12px 16px 10px; border-radius: 10px; background: #fdf3df; }
 .cal__picked + .cal__error { margin-top: 16px; }
 .cal__fields { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 20px; }

@@ -2,9 +2,9 @@ import { useEffect, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import {
   cancelBooking,
-  fetchBookingConfig,
   fetchBookingManage,
   formatBookingDateTime,
+  visitorZone,
   type BookingManagePreview,
 } from '../lib/bookingApi'
 import { CheckIcon } from '../components/icons'
@@ -16,7 +16,6 @@ export function CancelBookingPage() {
   const token = params.get('token')?.trim() ?? ''
 
   const [preview, setPreview] = useState<BookingManagePreview | null>(null)
-  const [timezone, setTimezone] = useState('America/Denver')
   const [loading, setLoading] = useState(true)
   const [cancelling, setCancelling] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -30,10 +29,8 @@ export function CancelBookingPage() {
     }
     setLoading(true)
     setError(null)
-    // Show the same time zone as the booking screen and the emails.
-    const zone = fetchBookingConfig().then((config) => setTimezone(config.timezone)).catch(() => {})
-    Promise.all([fetchBookingManage(token), zone])
-      .then(([booking]) => setPreview(booking))
+    fetchBookingManage(token)
+      .then(setPreview)
       .catch((err) =>
         setError(err instanceof Error ? err.message : 'Could not load this booking.'),
       )
@@ -54,7 +51,7 @@ export function CancelBookingPage() {
     }
   }
 
-  const when = preview?.starts_at && formatBookingDateTime(preview.starts_at, timezone)
+  const when = preview?.starts_at && formatBookingDateTime(preview.starts_at, visitorZone() ?? 'America/Denver')
 
   return (
     <div className="page">
