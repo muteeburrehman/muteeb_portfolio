@@ -39,6 +39,12 @@ const PAGES: Record<string, Meta> = {
       'Clients snap a photo of a W-2 or 1099. AI reads it, files it in their Drive folder and updates your tracker. Try the live demo. Setup files free until January 31.',
     image: '/images/tax-intake/og-image.jpg?v=2',
   },
+  '/tax-demo': {
+    title: 'Live Demo: AI Tax Document Intake | Muteeb Labs',
+    description: 'See a W-2 photo get read, filed and ticked off in a tracker. Then try it with the real AI, using a sample form.',
+    noindex: true,
+    image: '/images/tax-intake/og-image.jpg?v=2',
+  },
   '/case-study/pitprize': {
     title: 'Case Study: Racing Contest Platform | Muteeb Labs',
     description:

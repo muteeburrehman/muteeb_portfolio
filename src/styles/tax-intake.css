@@ -137,3 +137,44 @@
   .ti__chip { display: none; }
   .ti__playicon { display: grid; }
 }
+
+/* Booking */
+.ti__agenda { counter-reset: step; display: grid; gap: 16px; margin-block: 18px 32px; padding: 0; list-style: none; }
+.ti__agenda li { counter-increment: step; display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: center; }
+.ti__agenda li::before { content: counter(step); display: grid; place-items: center; width: 34px; height: 34px; padding-top: 2px; border-radius: 50%; background: var(--brand); color: #fff; font-weight: 600; }
+.cal { padding: clamp(20px, 3vw, 36px); border: 1px solid var(--line); border-radius: 24px; background: #fff; box-shadow: 0 24px 60px rgb(11 46 36 / .12); scroll-margin-top: 90px; }
+.site .cal h3 { margin-bottom: 16px; font-size: 1.2rem; font-weight: 600; outline: none; }
+.cal--message { display: grid; justify-items: start; gap: 12px; }
+.site .cal--message h3 { margin: 0; }
+.cal__pick { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(24px, 3vw, 40px); }
+.cal__grid { display: grid; gap: 8px; }
+.cal__name { color: var(--muted); font-size: .88rem; text-align: center; }
+.cal__grid button, .cal__grid .cal__wait { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 58px; padding-top: 3px; border-radius: 12px; background: var(--soft); color: var(--brand-dark); font-size: 1.1rem; font-weight: 600; line-height: 1.1; }
+.cal__grid small { font-size: .72rem; font-weight: 500; }
+.cal__grid button:hover:enabled { box-shadow: inset 0 0 0 2px var(--brand); }
+.cal__grid button:disabled { background: none; color: #9aa7a1; font-weight: 400; cursor: default; }
+.cal__grid [aria-pressed='true'] { background: var(--brand); color: #fff; }
+.cal__times { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.cal__times button, .cal__times .cal__wait { height: 48px; padding-top: 3px; border: 1px solid #9fc7b4; border-radius: 10px; color: var(--brand-dark); font-weight: 600; }
+.cal__times button:hover { border-color: var(--brand); background: var(--brand); color: #fff; }
+.cal .cal__wait { border: 0; background: #eef4f1; }
+.cal__zone, .cal__office { margin-top: 20px; color: var(--muted); font-size: .95rem; }
+.cal__picked { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 14px; background: var(--soft); color: var(--brand-dark); }
+.cal__picked > svg { flex: none; }
+.cal__picked div { flex: 1; min-width: 0; }
+.cal__picked span { display: block; color: var(--muted); font-size: .9rem; }
+.cal__error { margin-bottom: 16px; padding: 12px 16px 10px; border-radius: 10px; background: #fdf3df; }
+.cal__picked + .cal__error { margin-top: 16px; }
+.cal__fields { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 20px; }
+.cal__fields span { display: block; margin-bottom: 6px; font-weight: 600; }
+.cal__fields i { color: var(--muted); font-style: normal; font-weight: 400; }
+.cal__fields .is-wide { grid-column: 1 / -1; }
+.cal__fields textarea { resize: vertical; }
+.cal__submit { width: 100%; min-height: 54px; margin-top: 20px; font-size: 1.05rem; }
+@media (max-width: 640px) {
+  .cal__pick, .cal__fields { grid-template-columns: minmax(0, 1fr); }
+  .cal__grid { gap: 6px; }
+  .cal__grid button, .cal__grid .cal__wait { height: 50px; }
+  .cal__times { grid-template-columns: repeat(3, 1fr); }
+  .cal__times button { font-size: .95rem; white-space: nowrap; }
+}

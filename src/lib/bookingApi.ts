@@ -140,6 +140,12 @@ export async function createBooking(payload: CreateBookingPayload): Promise<Book
   return res.json()
 }
 
+/** Adds the ad's campaign labels, when the link had any, e.g. "tax_intake/meta/w2-ad". */
+export function withCampaign(source: string) {
+  const params = new URLSearchParams(window.location.search)
+  return [source, params.get('utm_source'), params.get('utm_campaign')].filter(Boolean).join('/').slice(0, 100)
+}
+
 export function formatDateKey(d: Date): string {
   const y = d.getFullYear()
   const m = String(d.getMonth() + 1).padStart(2, '0')

@@ -3,6 +3,7 @@ import { Navigate, Outlet, Route, Routes, useLocation } from 'react-router-dom'
 import { AdPageFooter, AdPageHeader } from './components/AdPageChrome'
 import { Footer } from './components/Footer'
 import { Navbar } from './components/Navbar'
+import { PageErrorBoundary } from './components/PageErrorBoundary'
 import { SERVICES } from './data/services'
 import { applyHead } from './lib/head'
 import { CaseStudyPage } from './pages/CaseStudyPage'
@@ -11,6 +12,7 @@ import { HomePage } from './pages/HomePage'
 import { NotFoundPage } from './pages/NotFoundPage'
 import { PrivacyPage } from './pages/PrivacyPage'
 import { ServicePage } from './pages/ServicePage'
+import { TaxDemoPage } from './pages/TaxDemoPage'
 import { TaxIntakePage } from './pages/TaxIntakePage'
 
 const ConsultationPage = lazy(() =>
@@ -26,17 +28,20 @@ const AdminDashboardPage = lazy(() =>
 )
 
 /** Ad landing pages get a short header and footer. */
-const AD_PAGES = ['/tax-intake']
+const AD_PAGES = ['/tax-intake', '/tax-demo']
 
 function SiteLayout() {
-  const isAdPage = AD_PAGES.includes(useLocation().pathname.replace(/\/$/, ''))
+  const { pathname } = useLocation()
+  const isAdPage = AD_PAGES.includes(pathname.replace(/\/$/, ''))
   return (
     <div className="site">
       {isAdPage ? <AdPageHeader /> : <Navbar />}
       <main>
-        <Suspense fallback={null}>
-          <Outlet />
-        </Suspense>
+        <PageErrorBoundary key={pathname}>
+          <Suspense fallback={null}>
+            <Outlet />
+          </Suspense>
+        </PageErrorBoundary>
       </main>
       {isAdPage ? <AdPageFooter /> : <Footer />}
     </div>
@@ -71,6 +76,7 @@ function App() {
         <Route path="/book" element={<ConsultationPage kind="book" />} />
         <Route path="/book/cancel" element={<CancelBookingPage />} />
         <Route path="/tax-intake" element={<TaxIntakePage />} />
+        <Route path="/tax-demo" element={<TaxDemoPage />} />
         <Route path="/case-study/pitprize" element={<CaseStudyPage id="pitprize" />} />
         <Route path="/case-study/marblesemen" element={<CaseStudyPage id="marblesemen" />} />
         <Route path="/privacy" element={<PrivacyPage />} />
