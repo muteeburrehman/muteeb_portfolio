@@ -12,6 +12,7 @@ from email.mime.text import MIMEText
 from email.utils import formataddr
 
 from schemas.contact import ContactSubmission
+from services.calendar_invite import CalendarInvite, invite_part, with_invite_file
 from services.client_mail import ClientEmail, contact_reply
 from services.contact_email_html import render_contact_notification_html
 from services.contact_urls import public_contact_form_url
@@ -145,7 +146,7 @@ def smtp_connection():
             pass
 
 
-def _from_addr(email_user: str) -> str:
+def sender_address(email_user: str) -> str:
     return (os.getenv("EMAIL_FROM") or email_user or "").strip()
 
 
@@ -188,7 +189,7 @@ def send_contact_notification(
 
     assert smtp is not None
     try:
-        from_addr = _from_addr(email_user or "")
+        from_addr = sender_address(email_user or "")
         recipients = admin_notification_recipients(fallback_user=email_user)
         if not recipients:
             raise RuntimeError("No admin notification recipients configured (EMAIL_TO / EMAIL_ADMIN_COPY)")
@@ -225,19 +226,23 @@ def send_client_email(
     *,
     smtp: smtplib.SMTP,
     email_user: str,
+    invite: CalendarInvite | None = None,
 ) -> None:
     """Send a simple plain + HTML email to a visitor, with no attached images."""
     to_addr = to_addr.strip()
     if not to_addr:
         raise RuntimeError("Cannot send client email: address is empty")
 
-    from_addr = _from_addr(email_user)
+    from_addr = sender_address(email_user)
     mime = MIMEMultipart("alternative")
+    mime.attach(MIMEText(message.plain, "plain", "utf-8"))
+    mime.attach(MIMEText(message.html, "html", "utf-8"))
+    if invite:
+        mime.attach(invite_part(invite))
+        mime = with_invite_file(mime, invite)
     mime["Subject"] = message.subject
     mime["From"] = formataddr((BRAND, from_addr))
     mime["To"] = to_addr
-    mime.attach(MIMEText(message.plain, "plain", "utf-8"))
-    mime.attach(MIMEText(message.html, "html", "utf-8"))
     logger.info("Sending client email auth=%s from=%s to=%s", email_user, from_addr, to_addr)
     _send_mime(smtp, email_user, [to_addr], mime)
 
@@ -251,6 +256,7 @@ def send_raw_email(
     reply_to: str | None = None,
     smtp: smtplib.SMTP | None = None,
     email_user: str | None = None,
+    invite: CalendarInvite | None = None,
 ) -> None:
     """Plain-text email with optional branded HTML (booking confirmations, alerts)."""
     recipients = [a.strip() for a in to_addrs if a and a.strip()]
@@ -265,18 +271,21 @@ def send_raw_email(
 
     assert smtp is not None
     try:
-        from_addr = _from_addr(email_user or "")
+        from_addr = sender_address(email_user or "")
         mime = MIMEMultipart("related")
+        attach_branded_html(
+            mime,
+            plain_body=plain_body,
+            html_body=html_body or plain_body,
+            invite=invite,
+        )
+        if invite:
+            mime = with_invite_file(mime, invite)
         mime["Subject"] = subject
         mime["From"] = formataddr((BRAND, from_addr))
         mime["To"] = ", ".join(recipients)
         if reply_to:
             mime["Reply-To"] = reply_to
-        attach_branded_html(
-            mime,
-            plain_body=plain_body,
-            html_body=html_body or plain_body,
-        )
         _send_mime(smtp, email_user or "", recipients, mime)
     finally:
         if own_connection:

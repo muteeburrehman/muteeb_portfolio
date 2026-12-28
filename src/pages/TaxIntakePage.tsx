@@ -1,3 +1,4 @@
+import { TaxDemoLink } from '../components/TaxDemoLink'
 import { TaxIntakeBar } from '../components/TaxIntakeBar'
 import { TaxIntakeBooking } from '../components/TaxIntakeBooking'
 import { TaxIntakeSetup } from '../components/TaxIntakeSetup'
@@ -5,7 +6,7 @@ import { TaxIntakeShowcase } from '../components/TaxIntakeShowcase'
 import { TaxIntakeVideo } from '../components/TaxIntakeVideo'
 import { ArrowIcon, CheckIcon, ChevronDownIcon } from '../components/icons'
 import { Reveal } from '../components/ui/Reveal'
-import { TAX_CHECKS, TAX_DEMO_URL, TAX_DONE_FOR_YOU, TAX_FAQ, TAX_STEPS, TAX_TRUST } from '../data/taxIntake'
+import { TAX_CHECKS, TAX_DONE_FOR_YOU, TAX_FAQ, TAX_STEPS, TAX_TRUST } from '../data/taxIntake'
 import { useInView } from '../hooks/useInView'
 import { useTaxFilesFree } from '../hooks/useTaxFilesFree'
 import '../styles/tax-intake.css'
@@ -34,14 +35,12 @@ export function TaxIntakePage() {
               Your clients snap a photo of a W-2 or 1099. AI reads it, files it and shows what's still missing.
             </p>
             <div id="ti-actions" className="actions">
-              <a href={TAX_DEMO_URL} target="_blank" rel="noopener noreferrer" className="btn btn--main">
-                Try the live demo <ArrowIcon />
-              </a>
+              <TaxDemoLink className="btn btn--main">Try the live demo <ArrowIcon /></TaxDemoLink>
               <a href="#book" className="btn btn--line">Have it built for my firm</a>
             </div>
             <p className="fine">
-              <b>Use the sample forms, not real documents.</b> No account needed. The demo asks for your email, then
-              sends a receipt and up to two follow-ups.
+              <b>Made-up sample forms, so no real tax data.</b> No account needed. If you try the real AI, we email you a
+              receipt and up to two follow-ups.
             </p>
             <ul className="ti__trust">
               {TAX_TRUST.map((item) => (
@@ -87,8 +86,8 @@ export function TaxIntakePage() {
             <h2>Checked before it's saved. Kept in your accounts.</h2>
             <p className="ti__deeptext">
               Your setup runs in your own n8n, Google and OpenAI accounts. OpenAI reads each photo, your Drive stores it,
-              and nothing goes through Muteeb Labs' servers. The live demo is different: it runs in our accounts, so use
-              the sample forms only.
+              and nothing goes through Muteeb Labs' servers. The live demo is different: it runs in our accounts and uses
+              made-up sample forms only.
             </p>
             <p className="ti__deeptext">
               Uploads that fail a check aren't saved. AI can still misread a form, so review documents before you use them.

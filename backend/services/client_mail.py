@@ -109,6 +109,7 @@ def booking_confirmation(booking: BookingRecord, when: str) -> ClientEmail:
             _same("I'll email you the link to join before the call."),
         ]
 
+    paragraphs.append(_same("The attached calendar invite adds the call to your calendar, in your own time zone."))
     paragraphs.append(_same("We'll talk through your project and agree the next steps."))
 
     if booking.cancel_token:
