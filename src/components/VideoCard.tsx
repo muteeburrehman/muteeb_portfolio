@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
+import { useLazyPoster } from '../hooks/useLazyPoster'
 
 type VideoCardProps = { title: string; video: string; poster: string }
 
 /** Silent preview on hover (or when scrolled into view on touch screens). A click plays it with sound. */
 export function VideoCard({ title, video, poster }: VideoCardProps) {
   const ref = useRef<HTMLVideoElement>(null)
+  const cover = useLazyPoster(ref, `/work/${poster}`)
   const [playing, setPlaying] = useState(false)
 
   const preview = () => {
@@ -63,7 +65,7 @@ export function VideoCard({ title, video, poster }: VideoCardProps) {
       <video
         ref={ref}
         src={`/work/${video}`}
-        poster={`/work/${poster}`}
+        poster={cover}
         aria-label={title}
         controls={playing}
         loop={!playing}
