@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
-import { CONTACT_BUDGETS, CONTACT_NEEDS, CONTACT_TIMELINES, EMAIL, REPLY_TIME } from '../data/portfolio'
+import { AI_REVIEW_NEED } from '../data/aiReview'
+import { CONTACT_BUDGETS, CONTACT_NEEDS, CONTACT_TIMELINES, EMAIL, REPLY_NOTE, REPLY_TIME } from '../data/portfolio'
 import {
   bookingFieldError,
   formatPhoneE164,
@@ -101,10 +102,10 @@ function Field({ id, label, optional, error, children }: {
 }
 
 /** One question at a time, ending in a booked call or a sent message. */
-export function GuidedForm({ source }: { source: string }) {
+export function GuidedForm({ source, need = '' }: { source: string; need?: string }) {
   const navigate = useNavigate()
   const location = useLocation()
-  const [answers, setAnswers] = useState<Answers>(EMPTY)
+  const [answers, setAnswers] = useState<Answers>({ ...EMPTY, need })
   const [showErrors, setShowErrors] = useState(false)
   const [sending, setSending] = useState(false)
   const [sendError, setSendError] = useState<string | null>(null)
@@ -181,7 +182,7 @@ export function GuidedForm({ source }: { source: string }) {
       <div ref={rootRef} className="guide panel-surface">
         <span className="guide__done"><CheckIcon /></span>
         <h2 ref={headingRef} tabIndex={-1} className="guide__title">Message sent</h2>
-        <p className="guide__hint">Thanks, we have your answers. We reply {REPLY_TIME}.</p>
+        <p className="guide__hint">Thanks, we have your answers. {REPLY_NOTE}</p>
         <EmailInboxNotice email={person.email} />
         <div>
           <button type="button" className="btn btn--line" onClick={() => goTo(STEP.calendar)}>
@@ -198,9 +199,10 @@ export function GuidedForm({ source }: { source: string }) {
     showErrors && problemLength < PROBLEM_MIN ? 'Please add a little more, at least 20 characters.' : undefined
   const shownStep = Math.min(step + 1, QUESTION_COUNT)
 
+  const isAiReview = answers.need === AI_REVIEW_NEED
   const title = {
     [STEP.need]: 'What do you need help with?',
-    [STEP.problem]: "What's the main problem right now?",
+    [STEP.problem]: isAiReview ? "What takes up most of your team's time?" : "What's the main problem right now?",
     [STEP.when]: 'When do you need it?',
     [STEP.budget]: "What's your budget?",
     [STEP.contact]: 'How can we reach you?',
@@ -262,7 +264,9 @@ export function GuidedForm({ source }: { source: string }) {
         <form className="guide__form" onSubmit={submitStep} noValidate>
           <Field
             id="guide-problem"
-            label="One or two sentences is enough. What is slow, broken or missing?"
+            label={isAiReview
+              ? 'One or two sentences is enough. What does your business do, and which jobs eat up the week?'
+              : 'One or two sentences is enough. What is slow, broken or missing?'}
             error={problemError}
           >
             <textarea

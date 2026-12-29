@@ -69,7 +69,7 @@ const PAGES: Record<string, Meta> = {
 }
 
 for (const service of SERVICES) {
-  PAGES[service.path] = { title: `${service.seoTitle} | ${SITE_BRAND}`, description: service.intro }
+  PAGES[service.path] = { title: `${service.seoTitle} | ${SITE_BRAND}`, description: service.seoDescription ?? service.intro }
 }
 
 const NOT_FOUND: Meta = {

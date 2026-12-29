@@ -1,3 +1,5 @@
+import { AI_REVIEW_PATH, AI_REVIEW_STEPS } from './aiReview'
+
 export type Service = {
   path: string
   seoTitle: string
@@ -6,6 +8,8 @@ export type Service = {
   summary: string
   headline: string
   intro: string
+  /** Shorter text for Google, when the intro is too long or too short for it. */
+  seoDescription?: string
   features: readonly (readonly [string, string])[]
   audience?: string
   /** File name in public/work, without the -720 / -1280 size suffix. */
@@ -17,6 +21,8 @@ export type Service = {
   steps?: readonly (readonly [string, string])[]
   /** Shows the styles, prices and packages from src/data/videoPricing.ts. */
   videoPricing?: boolean
+  /** The free AI review: its own button, example and pricing notes. */
+  aiReview?: boolean
 }
 
 /** "How pricing works" on every service page except the video one, which shows prices. */
@@ -28,6 +34,29 @@ export const SOFTWARE_PRICING = [
 ] as const
 
 export const SERVICES: readonly Service[] = [
+  {
+    path: AI_REVIEW_PATH,
+    image: 'ai-review',
+    imageAlt: 'Example AI review: a short list of jobs, each marked start here, next, no AI needed or skip',
+    example: true,
+    seoTitle: 'AI Consulting for Small Business',
+    seoDescription:
+      "Show us how your team works on a free 30-minute call. We send a short written list of where AI could help, and where it isn't worth it.",
+    name: 'AI review and consulting',
+    summary: 'Find out where AI can help your business, and where it is not worth it.',
+    headline: 'Find where AI fits in your business',
+    intro:
+      "Show us how your team works today on a free 30-minute call. We look for the jobs AI could take on, then send you a short written list, including where it isn't worth it.",
+    features: [
+      ['A look at your real work', 'Email, paperwork, bookings, data entry: wherever the hours go.'],
+      ['Up to three places to start', 'A short written list, with the most useful one first.'],
+      ['An honest no', "Where AI isn't worth it, or a simpler tool would do the job."],
+      ['Your data and your team', 'What information each idea would need, and where a person should check the result.'],
+    ],
+    audience: "owners and managers who want to use AI but aren't sure where to start",
+    steps: AI_REVIEW_STEPS,
+    aiReview: true,
+  },
   {
     path: '/contest-platforms',
     image: 'pitprize',
@@ -69,6 +98,8 @@ export const SERVICES: readonly Service[] = [
     imageAlt: 'Example staff schedule on a laptop with a visit booking screen on a phone',
     example: true,
     seoTitle: 'Booking & Public Portal Software',
+    seoDescription:
+      'Online scheduling, forms and public portals for agencies and secure facilities, built with CJIS requirements in mind. Book a free consultation.',
     name: 'Booking and public portals',
     summary: 'Online scheduling, forms and request tracking for agencies and secure facilities.',
     headline: 'Let people book and check online, not by phone',
@@ -104,6 +135,8 @@ export const SERVICES: readonly Service[] = [
     imageAlt: 'Example test run on a laptop with a bug report beside it',
     example: true,
     seoTitle: 'Software Testing & QA Services',
+    seoDescription:
+      'We test your software before it ships: exploratory, regression, API and login testing, with clear steps to reproduce every bug we find.',
     name: 'Software testing',
     summary: 'We find the bugs before your customers do.',
     headline: 'Find the bugs before your customers do',
@@ -136,9 +169,11 @@ export const SERVICES: readonly Service[] = [
     imageAlt: 'Three example promo reels on phones, for work shoes, a coffee shop and a candle maker',
     example: true,
     seoTitle: 'AI Promo Videos & Video Ads for Small Business',
+    seoDescription:
+      'Promo reels and video ads for your business, made with AI and delivered ready to post. Videos of up to 30 seconds start from $350.',
     name: 'AI Promo Videos & Ads',
     summary:
-      'Scroll-stopping promo reels and video ads for your business, made with AI, delivered every week.',
+      'Promo reels and video ads for your business, made with AI and ready to post.',
     headline: 'Promo videos and ads, without a camera or an editor',
     intro:
       'You know your business needs video, but finding the time to film, edit and post every week is hard. We make the reels and ads for you with AI and deliver them ready to post.',

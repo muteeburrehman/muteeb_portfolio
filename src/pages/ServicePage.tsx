@@ -1,13 +1,16 @@
 import { Link } from 'react-router-dom'
+import { AiReviewExample } from '../components/AiReviewExample'
 import { ContactCTA } from '../components/ContactCTA'
 import { Scene } from '../components/Scene'
 import { ServiceCard } from '../components/ServiceCard'
 import { VideoPricing } from '../components/VideoPricing'
+import { AI_REVIEW_BOOK_PATH, AI_REVIEW_CTA, AI_REVIEW_PRICING } from '../data/aiReview'
 import { BOOK_CALL_PATH, CTA_LABEL } from '../data/portfolio'
 import { SERVICES, SOFTWARE_PRICING, type Service } from '../data/services'
 
 export function ServicePage({ service }: { service: Service }) {
   const index = SERVICES.indexOf(service)
+  const pricing = service.aiReview ? AI_REVIEW_PRICING : SOFTWARE_PRICING
   const others = [1, 2, 3].map((step) => SERVICES[(index + step) % SERVICES.length])
 
   return (
@@ -18,7 +21,9 @@ export function ServicePage({ service }: { service: Service }) {
             <h1>{service.headline}</h1>
             <p className="lead">{service.intro}</p>
             <div className="actions">
-              <Link to={BOOK_CALL_PATH} className="btn btn--main">{CTA_LABEL}</Link>
+              <Link to={service.aiReview ? AI_REVIEW_BOOK_PATH : BOOK_CALL_PATH} className="btn btn--main">
+                {service.aiReview ? AI_REVIEW_CTA : CTA_LABEL}
+              </Link>
               {service.videoPricing ? (
                 <a href="#pricing" className="link">See styles and prices</a>
               ) : (
@@ -26,10 +31,12 @@ export function ServicePage({ service }: { service: Service }) {
               )}
             </div>
           </div>
-          <div>
-            <Scene image={service.image} alt={service.imageAlt} priority />
-            {service.example ? <p className="fine">Example screens</p> : null}
-          </div>
+          {service.aiReview ? <AiReviewExample /> : (
+            <div>
+              <Scene image={service.image} alt={service.imageAlt} priority />
+              {service.example ? <p className="fine">Example screens</p> : null}
+            </div>
+          )}
         </div>
       </section>
 
@@ -71,10 +78,12 @@ export function ServicePage({ service }: { service: Service }) {
           <div className="wrap split">
             <div>
               <h2>How pricing works</h2>
-              <p className="note">We price by project, because no two businesses need the same thing.</p>
+              {service.aiReview ? null : (
+                <p className="note">We price by project, because no two businesses need the same thing.</p>
+              )}
             </div>
             <ul className="rows">
-              {SOFTWARE_PRICING.map(([title, text]) => (
+              {pricing.map(([title, text]) => (
                 <li key={title}>
                   <h3>{title}</h3>
                   <p>{text}</p>
@@ -96,7 +105,7 @@ export function ServicePage({ service }: { service: Service }) {
         </div>
       </section>
 
-      <ContactCTA />
+      <ContactCTA aiReview={service.aiReview} />
     </>
   )
 }
