@@ -71,8 +71,8 @@ type Work = {
   image: string
   imageAlt: string
   facts: readonly (readonly [string, string])[]
-  url?: string
-  caseStudy?: string
+  url: string
+  caseStudy: string
   service: string
 }
 

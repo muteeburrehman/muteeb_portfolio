@@ -1,16 +1,18 @@
 import { Link } from 'react-router-dom'
 import { AiReviewExample } from '../components/AiReviewExample'
 import { ContactCTA } from '../components/ContactCTA'
+import { Faq } from '../components/Faq'
 import { Scene } from '../components/Scene'
 import { ServiceCard } from '../components/ServiceCard'
 import { VideoPricing } from '../components/VideoPricing'
 import { AI_REVIEW_BOOK_PATH, AI_REVIEW_CTA, AI_REVIEW_PRICING } from '../data/aiReview'
-import { BOOK_CALL_PATH, CTA_LABEL } from '../data/portfolio'
+import { BOOK_CALL_PATH, CTA_LABEL, WORK } from '../data/portfolio'
 import { SERVICES, SOFTWARE_PRICING, type Service } from '../data/services'
 
 export function ServicePage({ service }: { service: Service }) {
   const index = SERVICES.indexOf(service)
   const pricing = service.aiReview ? AI_REVIEW_PRICING : SOFTWARE_PRICING
+  const work = service.work && WORK[service.work]
   const others = [1, 2, 3].map((step) => SERVICES[(index + step) % SERVICES.length])
 
   return (
@@ -58,7 +60,7 @@ export function ServicePage({ service }: { service: Service }) {
       </section>
 
       {service.steps ? (
-        <section className="sec sec--follow">
+        <section className="sec">
           <div className="wrap split">
             <h2>How it works</h2>
             <ol className="rows">
@@ -69,6 +71,24 @@ export function ServicePage({ service }: { service: Service }) {
                 </li>
               ))}
             </ol>
+          </div>
+        </section>
+      ) : null}
+
+      {work ? (
+        <section className="sec">
+          <div className="wrap split">
+            <h2>One we built</h2>
+            <div>
+              <h3>{work.name}</h3>
+              <p className="note">{work.summary}</p>
+              <div className="actions">
+                <Link to={work.caseStudy} className="link">Read the case study</Link>
+                <a href={work.url} target="_blank" rel="noopener noreferrer" className="link">
+                  Visit {work.url.replace('https://', '')}
+                </a>
+              </div>
+            </div>
           </div>
         </section>
       ) : null}
@@ -93,6 +113,8 @@ export function ServicePage({ service }: { service: Service }) {
           </div>
         </section>
       )}
+
+      {service.faq ? <Faq title="Common questions" items={service.faq} /> : null}
 
       <section className="sec sec--deep">
         <div className="wrap">

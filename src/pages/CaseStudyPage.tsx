@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { ContactCTA } from '../components/ContactCTA'
 import { Scene } from '../components/Scene'
 import { CASE_STUDIES, WORK, type WorkId } from '../data/portfolio'
@@ -21,6 +22,7 @@ export function CaseStudyPage({ id }: { id: WorkId }) {
             <a href={study.liveUrl} target="_blank" rel="noopener noreferrer" className="btn btn--main">
               Visit {study.liveUrl.replace('https://', '')}
             </a>
+            <Link to={WORK[id].service} className="link">Build something like this</Link>
           </div>
         </div>
       </header>

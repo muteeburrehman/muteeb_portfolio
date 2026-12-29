@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { AiReviewSection } from '../components/AiReviewSection'
 import { ContactCTA } from '../components/ContactCTA'
+import { Faq } from '../components/Faq'
 import { FounderPhoto } from '../components/FounderPhoto'
 import { HowWeWorkVideo } from '../components/HowWeWorkVideo'
 import { ServiceCard } from '../components/ServiceCard'
@@ -99,19 +100,7 @@ export function HomePage() {
         </div>
       </section>
 
-      <section id="faq" className="sec sec--faq">
-        <div className="wrap split">
-          <h2>Questions people ask first</h2>
-          <div className="faq">
-            {FAQ.map(([question, answer]) => (
-              <details key={question}>
-                <summary>{question}</summary>
-                <p>{answer}</p>
-              </details>
-            ))}
-          </div>
-        </div>
-      </section>
+      <Faq title="Questions people ask first" items={FAQ} className="sec sec--faq" />
 
       <ContactCTA />
     </>

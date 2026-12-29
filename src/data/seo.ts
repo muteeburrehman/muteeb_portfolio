@@ -7,6 +7,7 @@ import {
   LEGAL_ENTITY,
   NAME,
   SITE_BRAND,
+  WORK,
 } from './portfolio'
 import { SERVICES } from './services'
 
@@ -21,7 +22,7 @@ const PAGES: Record<string, Meta> = {
   '/': {
     title: 'Custom Software Development in Albuquerque | Muteeb Labs',
     description:
-      'Outgrown your spreadsheets? Muteeb Labs builds custom web platforms, inventory systems and automation around how your business works. Book a free consultation.',
+      'Outgrown your spreadsheets? Muteeb Labs builds custom software, inventory systems and AI automation around how your business works. Book a free consultation.',
   },
   '/contact': {
     title: 'Tell Us About Your Software Project | Muteeb Labs',
@@ -111,8 +112,23 @@ export function jsonLdFor(path: string): object[] {
       sameAs: [FOUNDER_LINKEDIN_URL, ...FOUNDER_SOCIALS.map(([, url]) => url)],
     },
     sameAs: COMPANY_SOCIALS.map(([, url]) => url),
+    areaServed: { '@type': 'Country', name: 'United States' },
   }
-  const items: object[] = [business]
+  const website = {
+    '@type': 'WebSite',
+    '@id': `${SITE_URL}/#website`,
+    name: SITE_BRAND,
+    url: `${SITE_URL}/`,
+    publisher: { '@id': business['@id'] },
+  }
+  const items: object[] = [business, website]
+  const breadcrumb = (name: string) => ({
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+      { '@type': 'ListItem', position: 2, name, item: SITE_URL + path },
+    ],
+  })
 
   const service = SERVICES.find((item) => item.path === path)
   if (service) {
@@ -124,19 +140,17 @@ export function jsonLdFor(path: string): object[] {
         url: SITE_URL + path,
         provider: { '@id': business['@id'] },
       },
-      {
-        '@type': 'BreadcrumbList',
-        itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
-          { '@type': 'ListItem', position: 2, name: service.name, item: SITE_URL + path },
-        ],
-      },
+      breadcrumb(service.name),
     )
   }
-  if (path === '/') {
+  const study = Object.values(WORK).find((item) => item.caseStudy === path)
+  if (study) items.push(breadcrumb(`${study.name} case study`))
+
+  const faq = path === '/' ? FAQ : service?.faq
+  if (faq) {
     items.push({
       '@type': 'FAQPage',
-      mainEntity: FAQ.map(([question, answer]) => ({
+      mainEntity: faq.map(([question, answer]) => ({
         '@type': 'Question',
         name: question,
         acceptedAnswer: { '@type': 'Answer', text: answer },
