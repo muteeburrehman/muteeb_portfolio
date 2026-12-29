@@ -30,6 +30,9 @@ from services.meeting_links import get_meeting_link
 
 logger = logging.getLogger(__name__)
 
+# The booking page looks for "no longer available" to reload its times.
+SLOT_TAKEN = "That time slot is no longer available. Please pick another."
+
 
 def get_booking_config() -> BookingConfigResponse:
     rules = load_availability_rules()
@@ -91,6 +94,12 @@ def slot_availability_summary(from_date: date, to_date: date) -> SlotAvailabilit
     return SlotAvailabilitySummary(timezone=str(rules.timezone), days=days)
 
 
+def _is_open_slot(start: datetime, end: datetime) -> bool:
+    """Only times the calendar offers can be booked, so an old page can't book a past or blocked one."""
+    day = start.date()
+    return any(slot.start == start and slot.end == end for slot in list_available_slots(day, day).slots)
+
+
 def create_booking(payload: BookingCreate) -> BookingRecord:
     rules = load_availability_rules()
     start = payload.start
@@ -100,6 +109,8 @@ def create_booking(payload: BookingCreate) -> BookingRecord:
         start = start.astimezone(rules.timezone)
 
     end = start + timedelta(minutes=rules.slot_duration_minutes)
+    if not _is_open_slot(start, end):
+        raise ValueError(SLOT_TAKEN)
     meeting_link, _ = get_meeting_link()
 
     contact_id, deal_id = None, None
@@ -135,7 +146,7 @@ def create_booking(payload: BookingCreate) -> BookingRecord:
         raise
     except Exception:
         logger.exception("Booking insert failed")
-        raise ValueError("That time slot is no longer available. Please pick another.") from None
+        raise ValueError(SLOT_TAKEN) from None
 
     schedule_booking_created(record.id)
     return record
