@@ -1,3 +1,5 @@
+import { AI_REVIEW_NEED } from './aiReview'
+
 export const EMAIL = 'info@muteeblabs.com'
 export const BOOK_CALL_PATH = '/book'
 export const SITE_BRAND = 'Muteeb Labs'
@@ -36,12 +38,14 @@ export const FOUNDER_LINKEDIN_URL = 'https://www.linkedin.com/in/muteeb-ur-rehma
 
 /** Shown on site + kept in sync with MAIL_REPLY_WINDOW in .env */
 export const REPLY_TIME = 'usually within one day'
+export const REPLY_NOTE = 'We usually reply within one day.'
 
 export const CLIENTS = ['LCT', 'Marble Semen', 'PitPrize', "Danny's Jewelry"] as const
 
 /** Answers offered by the guided form on /book and /contact. */
 export const CONTACT_NEEDS = [
   'A website, app or custom software',
+  AI_REVIEW_NEED,
   'AI or automation',
   'Promo videos and ads',
   'Fixing or improving something I already have',
@@ -67,8 +71,8 @@ type Work = {
   image: string
   imageAlt: string
   facts: readonly (readonly [string, string])[]
-  url?: string
-  caseStudy?: string
+  url: string
+  caseStudy: string
   service: string
 }
 
@@ -158,33 +162,33 @@ export const CASE_STUDIES: Record<WorkId, CaseStudy> = {
   marblesemen: {
     headline: 'An online store for a Wagyu genetics business',
     overview:
-      'Marble Semen sells genetically tested Fullblood Wagyu semen and embryos to breeders across the United States. They needed more than a brochure site — a reliable system to present inventory, educate buyers, and support orders without running the business on spreadsheets and phone tag.',
+      'Marble Semen sells genetically tested Fullblood Wagyu semen and embryos to breeders across the United States. Selling meant spreadsheets and a lot of phone calls. We built an online store where buyers can compare the genetics and order for themselves.',
     liveUrl: 'https://marblesemen.com',
     stack: ['React', 'Django', 'PostgreSQL', 'AWS', 'Authorize.net'],
     challenge: [
-      'Inventory and genetics data lived in spreadsheets — hard to keep accurate and impossible to scale.',
-      'Buyers needed a professional, trustworthy storefront that reflects premium Wagyu genetics.',
-      'The team wanted custom tools (including a “Bull Battery” experience) without off-the-shelf e-commerce limits.',
-      'Content, catalog, and checkout flows had to work for a niche B2B audience, not generic retail shoppers.',
+      'Stock and genetics records lived in spreadsheets and were hard to keep accurate.',
+      'Breeders spend serious money on genetics, so the store had to look trustworthy.',
+      'The team wanted its own Bull Battery tool, which standard online shops do not offer.',
+      'The buyers are breeders, so the catalog had to use their terms and show the details they look for.',
     ],
     approach: [
-      'Discovery sessions with the client to map semen SKUs, embryos, genetics terminology, and sales workflow.',
-      'Designed a clear information architecture: catalog, process pages, specials, and buyer-focused CTAs.',
-      'Built a maintainable full-stack architecture with a React front end and Django API on PostgreSQL.',
-      'Deployed on AWS with a production-minded setup so the site stays fast and available for US traffic.',
+      'Sat down with the client to learn the products, the genetics terms and how a sale really happens.',
+      'Planned the pages around what a buyer needs: the catalog, how the process works and current specials.',
+      'Built the store to be easy to extend, with one database behind the catalog and the orders.',
+      'Hosted it on AWS for buyers across the US.',
     ],
     delivered: [
-      'Public storefront with genetics-focused branding and mobile-responsive layout.',
-      'Product catalog for semen and embryos with structured categories and merchandising.',
-      'Custom “Bull Battery” tool and supporting content pages for the sales process.',
-      'Shopping cart and Authorize.net checkout flows aligned with how the client sells today.',
-      'Admin-friendly structure so the team can evolve catalog and content over time.',
+      'A public store that works on phones as well as computers.',
+      'A catalog of semen and embryos, sorted into clear categories.',
+      'The Bull Battery tool, with pages that support the sales process.',
+      'A cart and checkout, with card payments through Authorize.net.',
+      'An admin area where the team can update the catalog and pages.',
     ],
     results: [
-      'Live production site serving real US customers at marblesemen.com.',
-      'Replaced ad-hoc spreadsheet workflows with a single source of truth online.',
-      'Professional digital presence that matches the premium positioning of Fullblood Wagyu genetics.',
-      'Authorize.net payments live in production; foundation in place for CRM hooks and deeper herd-management features.',
+      'Live at marblesemen.com, serving customers in the US.',
+      'The catalog and orders are in one place instead of scattered spreadsheets.',
+      'Buyers can pay online by card.',
+      'Ready to connect to a CRM and herd records later.',
     ],
   },
 }

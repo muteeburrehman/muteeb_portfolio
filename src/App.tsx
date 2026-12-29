@@ -35,8 +35,9 @@ function SiteLayout() {
   const isAdPage = AD_PAGES.includes(pathname.replace(/\/$/, ''))
   return (
     <div className="site">
+      <a href="#main" className="skip">Skip to main content</a>
       {isAdPage ? <AdPageHeader /> : <Navbar />}
-      <main>
+      <main id="main" tabIndex={-1}>
         <PageErrorBoundary key={pathname}>
           <Suspense fallback={null}>
             <Outlet />

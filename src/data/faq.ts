@@ -6,6 +6,10 @@ export const FAQ = [
     "It's a 30-minute video call. You show us how things work today and what's getting in the way. By the end, you'll know whether we can help and what the next step is.",
   ],
   [
+    'What is the free AI review?',
+    "A 30-minute video call where you show us how your business runs. Afterwards we send a short written list of up to three places where AI could help, and tell you where it isn't worth it.",
+  ],
+  [
     'How much does custom software cost?',
     'It depends on what you need built. After the consultation you get a written quote, so you know the price before you commit. If the full project is too much for now, we can start with the most important part.',
   ],

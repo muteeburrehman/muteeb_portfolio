@@ -36,17 +36,6 @@ export type BookingResult = {
   detail: string
 }
 
-export type DaySlotCount = {
-  date: string
-  available_count: number
-  bookable: boolean
-}
-
-export type AvailabilitySummary = {
-  timezone: string
-  days: DaySlotCount[]
-}
-
 export type BookingManagePreview = {
   booking_id: string
   name: string
@@ -89,16 +78,6 @@ export async function fetchBookingConfig(): Promise<BookingConfig> {
 export async function fetchSlots(from: string, to: string): Promise<SlotsResponse> {
   const params = new URLSearchParams({ from, to })
   const res = await fetch(`${bookingPath('/slots')}?${params}`)
-  if (!res.ok) throw new Error(await parseError(res))
-  return res.json()
-}
-
-export async function fetchAvailabilitySummary(
-  from: string,
-  to: string,
-): Promise<AvailabilitySummary> {
-  const params = new URLSearchParams({ from, to })
-  const res = await fetch(`${bookingPath('/availability-summary')}?${params}`)
   if (!res.ok) throw new Error(await parseError(res))
   return res.json()
 }
@@ -151,14 +130,7 @@ export function withCampaign(source: string) {
   return [source, params.get('utm_source'), params.get('utm_campaign')].filter(Boolean).join('/').slice(0, 100)
 }
 
-export function formatDateKey(d: Date): string {
-  const y = d.getFullYear()
-  const m = String(d.getMonth() + 1).padStart(2, '0')
-  const day = String(d.getDate()).padStart(2, '0')
-  return `${y}-${m}-${day}`
-}
-
-/** Calendar date (YYYY-MM-DD) for an instant in the booking timezone. */
+/** Calendar date (YYYY-MM-DD) for an instant in the given time zone. */
 export function formatDateKeyInTimeZone(date: Date, timeZone: string): string {
   return new Intl.DateTimeFormat('en-CA', {
     timeZone,
@@ -168,15 +140,18 @@ export function formatDateKeyInTimeZone(date: Date, timeZone: string): string {
   }).format(date)
 }
 
-/** Next N calendar days starting from today in the booking timezone. */
-export function nextDaysInTimeZone(count: number, timeZone: string): string[] {
-  const out: string[] = []
-  const now = new Date()
-  for (let i = 0; i < count; i++) {
-    const d = new Date(now.getTime() + i * 86_400_000)
-    out.push(formatDateKeyInTimeZone(d, timeZone))
+/** The clock time of an instant in a time zone, e.g. "9:30 AM". */
+export const timeIn = (iso: string, timeZone: string) =>
+  new Intl.DateTimeFormat('en-US', { timeZone, hour: 'numeric', minute: '2-digit' }).format(new Date(iso))
+
+/** Open times grouped by day, as the visitor's own clock and calendar show them. */
+export function groupByDay(slots: BookingSlot[], timeZone: string) {
+  const days = new Map<string, BookingSlot[]>()
+  for (const slot of slots) {
+    const key = formatDateKeyInTimeZone(new Date(slot.start), timeZone)
+    days.set(key, [...(days.get(key) ?? []), slot])
   }
-  return out
+  return days
 }
 
 export function formatDisplayDate(isoDate: string, timeZone?: string): string {
@@ -204,18 +179,7 @@ export function formatTimeZoneLabel(timeZone: string): string {
   }
 }
 
-/** Whether a calendar date falls on Saturday or Sunday in the booking timezone. */
-export function isWeekendInTimeZone(isoDate: string, timeZone: string): boolean {
-  const [y, m, d] = isoDate.split('-').map(Number)
-  const ref = new Date(Date.UTC(y, m - 1, d, 12, 0, 0))
-  const weekday = new Intl.DateTimeFormat('en-US', {
-    timeZone,
-    weekday: 'short',
-  }).format(ref)
-  return weekday === 'Sat' || weekday === 'Sun'
-}
-
-/** Full date + time in the booking timezone (matches server-side slot times). */
+/** Full date + time in the given time zone. */
 export function formatBookingDateTime(isoStart: string, timeZone: string): string {
   const start = new Date(isoStart)
   const datePart = new Intl.DateTimeFormat(undefined, {

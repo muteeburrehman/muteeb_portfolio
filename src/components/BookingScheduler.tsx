@@ -1,21 +1,21 @@
 import type { CountryCode } from 'libphonenumber-js'
-import { useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
   createBooking,
-  fetchAvailabilitySummary,
   fetchBookingConfig,
   fetchSlots,
   formatBookingDateTime,
+  formatDateKeyInTimeZone,
   formatDisplayDate,
   formatTimeZoneLabel,
-  isWeekendInTimeZone,
-  nextDaysInTimeZone,
+  groupByDay,
+  timeIn,
+  visitorZone,
   withCampaign,
   type BookingConfig,
   type BookingResult,
   type BookingSlot,
-  type DaySlotCount,
 } from '../lib/bookingApi'
 import {
   bookingFieldError,
@@ -55,12 +55,10 @@ export function BookingScheduler({
   const [step, setStep] = useState<Step>('date')
   const [selectedDate, setSelectedDate] = useState<string | null>(null)
   const [selectedSlot, setSelectedSlot] = useState<BookingSlot | null>(null)
-  const [slots, setSlots] = useState<BookingSlot[]>([])
-  const [loadingSlots, setLoadingSlots] = useState(false)
+  const [slots, setSlots] = useState<BookingSlot[] | null>(null)
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [result, setResult] = useState<BookingResult | null>(null)
-  const [openSlotsByDay, setOpenSlotsByDay] = useState<Record<string, DaySlotCount>>({})
 
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
@@ -97,7 +95,8 @@ export function BookingScheduler({
       if (!shouldRevalidate) return prev
       const err = bookingFieldError(field, next)
       if (!err) {
-        const { [field]: _, ...rest } = prev
+        const rest = { ...prev }
+        delete rest[field]
         return rest
       }
       return { ...prev, [field]: err }
@@ -105,7 +104,6 @@ export function BookingScheduler({
   }
 
   useEffect(() => {
-    setConfigLoading(true)
     fetchBookingConfig()
       .then(setConfig)
       .catch(() =>
@@ -116,39 +114,20 @@ export function BookingScheduler({
       .finally(() => setConfigLoading(false))
   }, [])
 
-  const dayOptions = useMemo(() => {
-    if (!config) return []
-    return nextDaysInTimeZone(config.max_days_ahead, config.timezone)
+  /** The visitor's own time zone, so nobody has to convert the times. */
+  const zone = useMemo(() => visitorZone() ?? config?.timezone ?? 'America/New_York', [config])
+  const days = useMemo(() => groupByDay(slots ?? [], zone), [slots, zone])
+
+  const loadSlots = useCallback(() => {
+    if (!config) return
+    const day = (ahead: number) =>
+      formatDateKeyInTimeZone(new Date(Date.now() + ahead * 86_400_000), config.timezone)
+    fetchSlots(day(0), day(config.max_days_ahead))
+      .then((res) => setSlots(res.slots))
+      .catch(() => setError("Online booking isn't available right now. Please send us a message instead."))
   }, [config])
 
-  const timezoneLabel = config ? formatTimeZoneLabel(config.timezone) : ''
-
-  useEffect(() => {
-    if (!config || dayOptions.length === 0) return
-    const from = dayOptions[0]
-    const to = dayOptions[dayOptions.length - 1]
-    fetchAvailabilitySummary(from, to)
-      .then((summary) => {
-        const map: Record<string, DaySlotCount> = {}
-        for (const day of summary.days) {
-          map[day.date] = day
-        }
-        setOpenSlotsByDay(map)
-      })
-      .catch(() => {
-        /* dates still work; fully-booked days just won't be greyed out */
-      })
-  }, [config, dayOptions])
-
-  useEffect(() => {
-    if (!selectedDate || step !== 'time') return
-    setLoadingSlots(true)
-    setError(null)
-    fetchSlots(selectedDate, selectedDate)
-      .then((res) => setSlots(res.slots))
-      .catch(() => setError('Could not load times for this day.'))
-      .finally(() => setLoadingSlots(false))
-  }, [selectedDate, step])
+  useEffect(loadSlots, [loadSlots])
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
@@ -185,11 +164,14 @@ export function BookingScheduler({
       onBooked?.()
     } catch (err) {
       const msg = err instanceof Error ? err.message : 'Booking failed'
-      setError(
-        msg.toLowerCase().includes('no longer available')
-          ? 'That time was just taken by another client. Please pick another slot.'
-          : msg,
-      )
+      if (msg.toLowerCase().includes('no longer available')) {
+        setError('That time was just taken. Please pick another one.')
+        setSelectedSlot(null)
+        setStep('date')
+        loadSlots()
+      } else {
+        setError(msg)
+      }
     } finally {
       setSubmitting(false)
     }
@@ -255,57 +237,49 @@ export function BookingScheduler({
       {!configLoading && config && step === 'date' && (
         <div>
           <p className="mb-2 max-w-none text-sm text-muted">
-            Pick a weekday ({config.slot_duration_minutes}-minute consultation). All times in{' '}
-            <strong className="text-text-primary">{timezoneLabel}</strong>.
+            Pick a day for your {config.slot_duration_minutes}-minute video call. Times are in your time zone:{' '}
+            <strong className="text-text-primary">{formatTimeZoneLabel(zone)}</strong>.
           </p>
           {lead ? null : (
             <p className="mb-4 max-w-none text-xs text-muted">
-              Need Saturday or Sunday?{' '}
+              None of these days work?{' '}
               <Link to="/contact" className="font-medium text-accent hover:underline">
                 Send us a message
               </Link>{' '}
               and we&apos;ll arrange a time.
             </p>
           )}
-          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-4">
-            {dayOptions
-              .filter((d) => !isWeekendInTimeZone(d, config.timezone))
-              .map((d) => {
-              const dayInfo = openSlotsByDay[d]
-              const openCount = dayInfo?.available_count ?? 0
-              const fullyBooked = dayInfo !== undefined && dayInfo.bookable !== false && openCount === 0
-
-              return (
+          {!slots ? (
+            error ? null : <p className="text-sm text-muted">Loading available times…</p>
+          ) : days.size === 0 ? (
+            <p className="text-sm text-muted">
+              There are no open times right now.{' '}
+              <Link to="/contact" className="font-medium text-accent hover:underline">Send us a message</Link>{' '}
+              and we&apos;ll find one.
+            </p>
+          ) : (
+            <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-4">
+              {[...days.keys()].map((d) => (
                 <button
                   key={d}
                   type="button"
-                  disabled={fullyBooked}
-                  title={fullyBooked ? 'No open slots this day' : undefined}
-                  className={`min-h-[44px] rounded-lg border px-3 py-2.5 text-sm transition-all ${
-                    fullyBooked
-                      ? 'cursor-not-allowed border-border bg-neutral-100 text-muted opacity-60'
-                      : selectedDate === d
-                        ? 'border-accent bg-accent/10 font-medium text-accent'
-                        : 'border-border bg-bg-off text-text-primary hover:border-accent/40'
+                  className={`min-h-[44px] rounded-lg border px-3 py-2.5 text-sm transition-colors ${
+                    selectedDate === d
+                      ? 'border-accent bg-accent/10 font-medium text-accent'
+                      : 'border-border bg-bg-off text-text-primary hover:border-accent/40'
                   }`}
                   onClick={() => {
-                    if (fullyBooked) return
                     setSelectedDate(d)
                     setSelectedSlot(null)
                     setStep('time')
                     setError(null)
                   }}
                 >
-                  {formatDisplayDate(d, config.timezone)}
-                  {fullyBooked && (
-                    <span className="mt-0.5 block text-[10px] font-normal uppercase tracking-wide">
-                      Full
-                    </span>
-                  )}
+                  {formatDisplayDate(d)}
                 </button>
-              )
-            })}
-          </div>
+              ))}
+            </div>
+          )}
         </div>
       )}
 
@@ -319,22 +293,10 @@ export function BookingScheduler({
             ← Change date
           </button>
           <p className="mb-4 text-sm text-muted">
-            {formatDisplayDate(selectedDate, config?.timezone)} — available times ({timezoneLabel})
+            {formatDisplayDate(selectedDate)}. Times are in {formatTimeZoneLabel(zone)}.
           </p>
-          {loadingSlots ? (
-            <p className="text-sm text-muted">Loading slots…</p>
-          ) : slots.length === 0 ? (
-            <div className="rounded-lg border border-border bg-neutral-100 px-4 py-3 text-sm text-muted">
-              <p>No open slots this day. Try another weekday.</p>
-              {lead ? null : (
-                <Link to="/contact" className="mt-2 inline-flex font-medium text-accent hover:underline">
-                  Or send us a message →
-                </Link>
-              )}
-            </div>
-          ) : (
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-4">
-              {slots.map((slot) => (
+              {days.get(selectedDate)?.map((slot) => (
                 <button
                   key={slot.start}
                   type="button"
@@ -349,11 +311,10 @@ export function BookingScheduler({
                     setError(null)
                   }}
                 >
-                  {slot.label}
+                  {timeIn(slot.start, zone)}
                 </button>
               ))}
             </div>
-          )}
         </div>
       )}
 
@@ -370,9 +331,7 @@ export function BookingScheduler({
             ← Change time
           </button>
           <p className="text-sm font-medium text-text-primary">
-            {config
-              ? formatBookingDateTime(selectedSlot.start, config.timezone)
-              : `${formatDisplayDate(selectedDate)} at ${selectedSlot.label}`}
+            {formatBookingDateTime(selectedSlot.start, zone)}
           </p>
 
           {lead ? (

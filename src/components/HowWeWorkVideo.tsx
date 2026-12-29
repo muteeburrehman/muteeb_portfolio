@@ -1,11 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { BOOK_CALL_PATH, CTA_LABEL } from '../data/portfolio'
+import { useLazyPoster } from '../hooks/useLazyPoster'
 import { Reveal } from './ui/Reveal'
 
 /** Silent looping preview while in view. The button restarts it with sound; once it ends, the poster stays. */
 export function HowWeWorkVideo() {
   const ref = useRef<HTMLVideoElement>(null)
+  const cover = useLazyPoster(ref, '/work/how-we-work-cover.webp')
   const [mode, setMode] = useState<'preview' | 'sound' | 'done'>('preview')
   const [moving, setMoving] = useState(false)
   const [stopped, setStopped] = useState(false)
@@ -69,7 +71,7 @@ export function HowWeWorkVideo() {
             <video
               ref={ref}
               src="/work/how-we-work.mp4"
-              poster="/work/how-we-work-cover.webp"
+              poster={cover}
               width={1920}
               height={1080}
               aria-label="Muteeb Labs: how we work (video, 57 seconds, captions included)"

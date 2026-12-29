@@ -8,6 +8,8 @@ import {
   formatDateKeyInTimeZone,
   formatDisplayDate,
   formatTimeZoneLabel,
+  groupByDay,
+  timeIn,
   withCampaign,
   type BookingResult,
   type BookingSlot,
@@ -23,19 +25,6 @@ const dayMs = (key: string) => Date.parse(`${key}T12:00:00Z`)
 const toKey = (ms: number) => new Date(ms).toISOString().slice(0, 10)
 /** Monday is 0. */
 const weekday = (key: string) => (new Date(dayMs(key)).getUTCDay() + 6) % 7
-
-const timeIn = (iso: string, timeZone: string) =>
-  new Intl.DateTimeFormat('en-US', { timeZone, hour: 'numeric', minute: '2-digit' }).format(new Date(iso))
-
-/** Open times grouped by day, as the visitor's own clock and calendar show them. */
-function groupByDay(slots: BookingSlot[], timeZone: string) {
-  const days = new Map<string, BookingSlot[]>()
-  for (const slot of slots) {
-    const key = formatDateKeyInTimeZone(new Date(slot.start), timeZone)
-    days.set(key, [...(days.get(key) ?? []), slot])
-  }
-  return days
-}
 
 /** Whole weeks from the first to the last open day. Weekends show only when they have open times. */
 function calendarDays(days: Map<string, BookingSlot[]>) {
