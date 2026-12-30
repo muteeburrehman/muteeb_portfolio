@@ -2,7 +2,7 @@
 // on the first response. Runs after the client and SSR builds (see "build" in package.json).
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { dirname } from 'node:path'
-import { PRERENDER_PATHS, SITE_URL, metaFor, renderBody, renderHead } from '../dist-ssr/entry-server.js'
+import { PRERENDER_PATHS, SITE_URL, metaFor, renderBody, renderHead, siteKnowledge } from '../dist-ssr/entry-server.js'
 
 const template = await readFile('dist/index.html', 'utf8')
 
@@ -45,5 +45,8 @@ ${urls.map((path) => `  <url><loc>${SITE_URL}${path}</loc></url>`).join('\n')}
 </urlset>
 `,
 )
+// What the chat assistant knows. Commit this file when it changes: the API image is built from it.
+await mkdir('backend/data', { recursive: true })
+await writeFile('backend/data/site_knowledge.json', `${JSON.stringify(siteKnowledge(), null, 1)}\n`)
 await rm('dist-ssr', { recursive: true })
 console.log(`Pre-rendered ${PRERENDER_PATHS.length + 1} pages`)

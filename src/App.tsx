@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect } from 'react'
 import { Navigate, Outlet, Route, Routes, useLocation } from 'react-router-dom'
 import { AdPageFooter, AdPageHeader } from './components/AdPageChrome'
+import { AgentLauncher } from './components/AgentLauncher'
 import { Footer } from './components/Footer'
 import { Navbar } from './components/Navbar'
 import { PageErrorBoundary } from './components/PageErrorBoundary'
@@ -45,6 +46,7 @@ function SiteLayout() {
         </PageErrorBoundary>
       </main>
       {isAdPage ? <AdPageFooter /> : <Footer />}
+      <AgentLauncher />
     </div>
   )
 }

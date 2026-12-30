@@ -14,8 +14,10 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from routers.admin import router as admin_router
+from routers.agent import router as agent_router
 from routers.booking import router as booking_router
 from routers.contact import router as contact_router
+from services.agent_store import init_agent_db
 from services.booking_store import init_db
 from services.contact_store import init_contacts_db
 from services.super_user_store import init_super_users_db
@@ -57,6 +59,7 @@ async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
     init_db()
     init_contacts_db()
     init_super_users_db()
+    init_agent_db()
     yield
 
 
@@ -80,6 +83,7 @@ app.add_middleware(
 app.include_router(contact_router)
 app.include_router(booking_router)
 app.include_router(admin_router)
+app.include_router(agent_router)
 
 
 @app.get("/healthz")

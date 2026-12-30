@@ -33,7 +33,7 @@ export function PrivacyPage() {
 
           <h2>Information we collect</h2>
           <h3>1. Website</h3>
-          <p>We only collect what you choose to send us through the forms on muteeblabs.com:</p>
+          <p>We only collect what you choose to send us through the forms and the chat on muteeblabs.com:</p>
           <ul>
             <li>
               <strong>Contact and consultation form:</strong> your name, email address, what you need help with,
@@ -47,6 +47,15 @@ export function PrivacyPage() {
               campaign name in the link.
             </li>
           </ul>
+          <p>
+            <strong>Chat assistant:</strong> the chat on our website is answered by AI, not a person. What you type and
+            the page you are on go to our server and to OpenAI, the company that provides the AI. We don't save
+            the chat: our server forgets it about two hours after your last message. OpenAI doesn't
+            use it to train its AI, and may keep it for up to 30 days to check for misuse, or longer if the law
+            requires it. If you book a call or send a message from the chat, the details you
+            enter there come to us like any other form and are not sent to the AI. Please don't type passwords or
+            customer information into the chat.
+          </p>
           <p>
             Our website does not use analytics, advertising cookies or tracking pixels. Like most websites, our web
             server keeps standard technical logs (such as IP address, browser type and the page requested) for
@@ -102,7 +111,7 @@ export function PrivacyPage() {
           <p>
             We share information only with service providers that help us run these services (our hosting
             provider, Google, which delivers our email and stores demo uploads, OpenAI, which reads photos uploaded to
-            the tax document demo, and Meta Platforms, which delivers Instagram messages), or
+            the tax document demo, OpenAI, which answers in the website chat, and Meta Platforms, which delivers Instagram messages), or
             when required by law.
           </p>
 

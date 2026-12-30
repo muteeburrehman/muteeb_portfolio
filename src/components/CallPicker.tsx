@@ -39,8 +39,22 @@ function calendarDays(days: Map<string, BookingSlot[]>) {
   return { columns, cells }
 }
 
-/** Pick a day and time, then leave a name and email. Used on the tax pages. */
-export function CallPicker({ topic, source }: { topic: string; source: string }) {
+type CallPickerProps = {
+  topic: string
+  source: string
+  companyLabel?: string
+  notesHint?: string
+  onBooked?: () => void
+}
+
+/** Pick a day and time, then leave a name and email. Used on the tax pages and in the chat assistant. */
+export function CallPicker({
+  topic,
+  source,
+  companyLabel = 'Firm name',
+  notesHint = 'For example, how many clients you have',
+  onBooked,
+}: CallPickerProps) {
   const zone = useMemo(() => visitorZone() ?? 'America/New_York', [])
   const [slots, setSlots] = useState<BookingSlot[] | null>(null)
   const [failed, setFailed] = useState(false)
@@ -96,6 +110,7 @@ export function CallPicker({ topic, source }: { topic: string; source: string })
           source: withCampaign(source),
         }),
       )
+      onBooked?.()
     } catch (err) {
       const message = err instanceof Error ? err.message : ''
       if (message.toLowerCase().includes('no longer available')) {
@@ -152,8 +167,8 @@ export function CallPicker({ topic, source }: { topic: string; source: string })
         <div className="cal__fields">
           <label><span>Your name</span><input {...field('name')} required minLength={2} maxLength={200} autoComplete="name" /></label>
           <label><span>Work email</span><input {...field('email')} type="email" required maxLength={254} autoComplete="email" /></label>
-          <label className="is-wide"><span>Firm name <i>(optional)</i></span><input {...field('company')} maxLength={200} autoComplete="organization" /></label>
-          <label className="is-wide"><span>Anything we should know? <i>(optional)</i></span><textarea {...field('notes')} rows={2} maxLength={1900} placeholder="For example, how many clients you have" /></label>
+          <label className="is-wide"><span>{companyLabel} <i>(optional)</i></span><input {...field('company')} maxLength={200} autoComplete="organization" /></label>
+          <label className="is-wide"><span>Anything we should know? <i>(optional)</i></span><textarea {...field('notes')} rows={2} maxLength={1900} placeholder={notesHint} /></label>
         </div>
         <button type="submit" className="btn btn--main cal__submit" disabled={busy}>
           {busy ? 'Booking your call…' : <>Book my free call <ArrowIcon /></>}
