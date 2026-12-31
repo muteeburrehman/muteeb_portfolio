@@ -23,6 +23,7 @@ from typing import Any
 import openai
 
 from services import agent_store
+from services.email_service import admin_notification_recipients, send_raw_email
 
 logger = logging.getLogger(__name__)
 
@@ -30,6 +31,9 @@ MAX_MESSAGES_PER_CHAT = 20
 MAX_MESSAGES_PER_HOUR = 40
 MAX_CHATS = 500
 CHAT_LIFETIME = 2 * 3600
+# After OpenAI turns us away (no credit, bad key), how long before trying it again.
+OFF_FOR = 10 * 60
+ALERT_EVERY = 24 * 3600
 MAX_ROUNDS = 4
 MAX_TOKENS = 2500
 
@@ -143,6 +147,12 @@ NOTES = {
 # Said in place of an answer that contains a figure the website doesn't have.
 UNSURE = "I don't have a confirmed answer for that, so I'd rather not guess. You can send the question to Muteeb below."
 
+# Said with the calendar and a message form when the AI can't answer.
+HANDOVER = (
+    "I can't answer that myself right now, but we'd still like to help. Pick a time below for a free "
+    "30-minute video call, or send us your message and we'll get back to you, usually within one day."
+)
+
 _COUNTS = {word: str(n) for n, word in enumerate(
     "one two three four five six seven eight nine ten eleven twelve".split(), 1
 )}
@@ -234,6 +244,9 @@ class Chat:
 _chats: dict[str, Chat] = {}
 _recent: dict[str, deque[float]] = {}
 _client: openai.AsyncOpenAI | None = None
+_NO_CREDIT = {"insufficient_quota", "billing_hard_limit_reached", "billing_not_active"}
+_off_until = 0.0
+_alerted_at: float | None = None
 
 
 def model() -> str:
@@ -248,7 +261,51 @@ def client() -> openai.AsyncOpenAI:
 
 
 def available() -> bool:
-    return bool(os.getenv("OPENAI_API_KEY", "").strip()) and agent_store.within_budget()
+    return (
+        bool(os.getenv("OPENAI_API_KEY", "").strip())
+        and time.monotonic() >= _off_until
+        and agent_store.within_budget()
+    )
+
+
+def _send_alert(reason: str) -> None:
+    try:
+        send_raw_email(
+            to_addrs=admin_notification_recipients(fallback_user=os.getenv("EMAIL_USER")),
+            subject="Your website chat assistant is off",
+            plain_body=(
+                f"OpenAI turned down a request from the chat assistant on your website. Reason: {reason}.\n\n"
+                "Visitors don't see an error. The chat button is hidden, and anyone already chatting gets "
+                "your calendar and a message form.\n\n"
+                "To turn it back on, check your credit and API key at platform.openai.com. "
+                "The assistant tries again by itself every 10 minutes."
+            ),
+        )
+    except Exception:
+        logger.exception("Chat assistant: could not email the owner that it is off")
+
+
+def _why_off(exc: Exception) -> str | None:
+    """Why trying again won't help until the owner does something, or None for a passing problem."""
+    if isinstance(exc, openai.RateLimitError):
+        # A full account also comes back as "too many requests", told apart by its code.
+        return "the OpenAI account has no credit left" if exc.code in _NO_CREDIT else None
+    if isinstance(exc, (openai.AuthenticationError, openai.PermissionDeniedError)):
+        return "the OpenAI API key was not accepted"
+    if isinstance(exc, openai.NotFoundError):
+        return f"the AI model {model()} was not found"
+    return None
+
+
+async def _switch_off(reason: str) -> None:
+    """Stops using the AI for a while and tells the owner, at most once a day."""
+    global _off_until, _alerted_at
+    now = time.monotonic()
+    _off_until = now + OFF_FOR
+    logger.error("Chat assistant: switched off for %d minutes (%s)", OFF_FOR // 60, reason)
+    if _alerted_at is None or now - _alerted_at > ALERT_EVERY:
+        _alerted_at = now
+        await asyncio.to_thread(_send_alert, reason)
 
 
 def _forget_old() -> None:
@@ -261,8 +318,6 @@ def _forget_old() -> None:
 
 def open_chat(chat_id: str | None, visitor: str) -> Chat:
     """The visitor's chat, marked busy, or an AgentError saying why they can't send now."""
-    if not available():
-        raise AgentError("The assistant is taking a break. You can still book a call or send us a message.")
     _forget_old()
 
     times = _recent.get(visitor, deque())
@@ -277,7 +332,7 @@ def open_chat(chat_id: str | None, visitor: str) -> Chat:
             raise AgentError("This chat has ended. Please start a new one.", 410)
     else:
         if len(_chats) >= MAX_CHATS:
-            raise AgentError("The assistant is busy right now. Please try again in a few minutes.")
+            raise AgentError("We're helping a lot of people right now. Please book a call or send us a message instead.")
         chat = Chat(id=secrets.token_urlsafe(24))
         _chats[chat.id] = chat
     if chat.busy:
@@ -403,14 +458,14 @@ async def _answer(chat: Chat, content: list[dict[str, Any]], question: str, emit
         if response.status != "completed":
             reason = response.incomplete_details.reason if response.incomplete_details else response.status
             logger.warning("Chat assistant: unfinished answer (%s)", reason)
-            raise AgentError("Something went wrong with that answer. Please try again.")
+            raise RuntimeError(f"The answer was not finished: {reason}")
 
         # Everything goes back as it came, with the AI's encrypted reasoning, because nothing is stored at OpenAI.
         messages.extend(item.to_dict() for item in response.output)
         calls = [item for item in response.output if item.type == "function_call"]
         if not calls:
             if not spoken:
-                raise AgentError("Something went wrong with that answer. Please try again.")
+                raise RuntimeError("The answer was empty")
             chat.messages = messages
             return
 
@@ -425,7 +480,17 @@ async def _answer(chat: Chat, content: list[dict[str, Any]], question: str, emit
                     "output": "The card is on the visitor's screen, below your reply." if card else "Error: invalid input.",
                 }
             )
-    raise AgentError("Something went wrong with that answer. Please try again.")
+    raise RuntimeError("The answer took too many steps")
+
+
+async def _hand_over(question: str, spoken: bool, emit: Emit) -> None:
+    """The calendar and a message form in place of an answer, so the visitor is never stuck."""
+    await emit({"type": "text", "text": f"\n\n{HANDOVER}" if spoken else HANDOVER})
+    await emit({"type": "card", "card": "times", "topic": question[:150]})
+    await emit({"type": "card", "card": "message", "message": f"Hi Muteeb, I asked this on your website: {question}"})
+    if not available():
+        await emit({"type": "closed"})
+    await emit({"type": "done"})
 
 
 async def reply(chat: Chat, message: str, page: str | None, done: list[str], emit: Emit) -> None:
@@ -438,23 +503,30 @@ async def reply(chat: Chat, message: str, page: str | None, done: list[str], emi
     # A visitor can't write a note of their own.
     content.append({"type": "input_text", "text": message.replace("website_note", "website note")})
     chat.figures |= _figures(message)
+    spoken = False
+
+    async def tell(event: dict[str, Any]) -> None:
+        nonlocal spoken
+        spoken = spoken or event["type"] == "text"
+        await emit(event)
+
     try:
-        await _answer(chat, content, message, emit)
+        if not available():
+            await _hand_over(message, spoken, emit)
+            return
+        await _answer(chat, content, message, tell)
         chat.page = page
         await emit({"type": "done"})
     except AgentError as exc:
         await emit({"type": "error", "message": str(exc)})
-    except (openai.AuthenticationError, openai.PermissionDeniedError):
-        logger.error("Chat assistant: the OPENAI_API_KEY was not accepted")
-        await emit({"type": "error", "message": "The assistant isn't available right now. Please send us a message instead."})
-    except openai.RateLimitError as exc:
-        # Also what an account without credit gets ("insufficient_quota").
-        logger.warning("Chat assistant: rate limited by OpenAI (%s)", exc.code)
-        await emit({"type": "error", "message": "The assistant is busy right now. Please try again in a minute."})
-    except Exception:
-        # API and network errors, and tool input the library could not read. No visitor text in the log.
-        logger.exception("Chat assistant: answer failed")
-        await emit({"type": "error", "message": "Something went wrong with that answer. Please try again."})
+    except Exception as exc:
+        # No credit, a rejected key, a busy or unreachable API, or an unusable answer. No visitor text in the log.
+        reason = _why_off(exc)
+        if not reason:
+            logger.exception("Chat assistant: answer failed")
+        else:
+            await _switch_off(reason)
+        await _hand_over(message, spoken, emit)
     finally:
         chat.busy = False
         chat.used_at = time.monotonic()

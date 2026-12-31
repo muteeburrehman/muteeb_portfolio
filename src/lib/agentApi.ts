@@ -9,6 +9,8 @@ type AgentEvent =
   | { type: 'chat'; id: string }
   | { type: 'text'; text: string }
   | ({ type: 'card' } & AgentCard)
+  /** The AI is off for now, so this chat can't take more messages. */
+  | { type: 'closed' }
   | { type: 'done' }
   | { type: 'error'; message: string }
 

@@ -66,6 +66,7 @@ export function AgentChat({ open, onClose }: { open: boolean; onClose: () => voi
   const [turns, setTurns] = useState<Turn[]>([])
   const [draft, setDraft] = useState('')
   const [busy, setBusy] = useState(false)
+  const [closed, setClosed] = useState(false)
   const [error, setError] = useState<{ text: string; ended: boolean } | null>(null)
   const chatId = useRef<string>(undefined)
   const done = useRef<AgentDone[]>([])
@@ -92,7 +93,7 @@ export function AgentChat({ open, onClose }: { open: boolean; onClose: () => voi
 
   const send = async (text: string) => {
     const message = text.trim()
-    if (!message || busy || error?.ended) return
+    if (!message || busy || closed || error?.ended) return
     const finished = done.current
     done.current = []
     setBusy(true)
@@ -105,6 +106,7 @@ export function AgentChat({ open, onClose }: { open: boolean; onClose: () => voi
       await askAgent({ chat_id: chatId.current, message, page: pathname, done: finished }, (event) => {
         if (event.type === 'chat') chatId.current = event.id
         else if (event.type === 'text') update((turn) => ({ ...turn, text: turn.text + event.text }))
+        else if (event.type === 'closed') setClosed(true)
         else update((turn) => ({ ...turn, cards: [...turn.cards, event] }))
       })
     } catch (err) {
@@ -210,7 +212,7 @@ export function AgentChat({ open, onClose }: { open: boolean; onClose: () => voi
         )}
       </div>
 
-      <form className="agent__ask" onSubmit={(event) => { event.preventDefault(); send(draft) }}>
+      {!closed && <form className="agent__ask" onSubmit={(event) => { event.preventDefault(); send(draft) }}>
         <label className="sr-only" htmlFor="agent-message">Your message</label>
         <textarea
           id="agent-message"
@@ -228,7 +230,7 @@ export function AgentChat({ open, onClose }: { open: boolean; onClose: () => voi
           }}
         />
         <button type="submit" disabled={busy || !draft.trim() || error?.ended} aria-label="Send"><ArrowIcon /></button>
-      </form>
+      </form>}
       <p className="agent__note">
         AI can make mistakes. Please don't share passwords or customer files. <Link to="/privacy" className="link" onClick={follow}>Privacy</Link>
       </p>
