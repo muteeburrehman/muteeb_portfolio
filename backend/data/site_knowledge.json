@@ -363,6 +363,18 @@
    ],
    "faq": [
     [
+     "Can you automate WhatsApp?",
+     "Yes. We can build replies to common questions, reminders and order updates through the official WhatsApp Business service, and pass the chat to your team when it needs a person. Meta charges for some WhatsApp messages."
+    ],
+    [
+     "Which apps can you connect?",
+     "Most apps that let other software connect to them, such as WhatsApp, Gmail, Slack and Google Sheets. If yours isn't listed, ask us on the free call and we'll check."
+    ],
+    [
+     "Can you connect our CRM?",
+     "Yes. We have worked with HubSpot and Zoho, and we can connect others, such as GoHighLevel. New leads, bookings and follow-ups can then go into your CRM without anyone copying them."
+    ],
+    [
      "Will AI send emails without anyone checking?",
      "Only if you want it to. We normally start with AI writing a draft and a person approving it."
     ],
