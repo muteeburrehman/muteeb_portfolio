@@ -8,6 +8,8 @@ from datetime import datetime
 
 import httpx
 
+from services.availability_service import load_availability_rules
+
 logger = logging.getLogger(__name__)
 
 HUBSPOT_API = "https://api.hubapi.com"
@@ -146,7 +148,8 @@ def _create_deal(
     pipeline = os.getenv("HUBSPOT_PIPELINE_ID", "default").strip()
     stage = os.getenv("HUBSPOT_DEAL_STAGE", "appointmentscheduled").strip()
 
-    local_time = starts_at.strftime("%Y-%m-%d %H:%M UTC")
+    # %Z gives MST or MDT, so the note is right in winter and summer.
+    local_time = starts_at.astimezone(load_availability_rules().timezone).strftime("%Y-%m-%d %H:%M %Z")
     description = f"Booked via website.\nWhen: {local_time}\nMeet: {meeting_link}\nEmail: {email}"
     if notes:
         description += f"\nNotes: {notes}"
