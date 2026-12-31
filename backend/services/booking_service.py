@@ -25,7 +25,6 @@ from services.booking_store import (
     insert_booking,
     list_booked_ranges,
 )
-from services.hubspot_service import sync_booking_to_hubspot
 from services.meeting_links import get_meeting_link
 
 logger = logging.getLogger(__name__)
@@ -113,20 +112,6 @@ def create_booking(payload: BookingCreate) -> BookingRecord:
         raise ValueError(SLOT_TAKEN)
     meeting_link, _ = get_meeting_link()
 
-    contact_id, deal_id = None, None
-    try:
-        contact_id, deal_id = sync_booking_to_hubspot(
-            name=payload.name,
-            email=str(payload.email),
-            company=payload.company,
-            phone=payload.phone,
-            notes=payload.notes,
-            starts_at=start,
-            meeting_link=meeting_link,
-        )
-    except Exception:
-        logger.exception("HubSpot sync failed for <%s> — booking will still be saved", payload.email)
-
     try:
         record = insert_booking(
             name=payload.name,
@@ -138,8 +123,6 @@ def create_booking(payload: BookingCreate) -> BookingRecord:
             starts_at=start,
             ends_at=end,
             meeting_link=meeting_link,
-            hubspot_contact_id=contact_id,
-            hubspot_deal_id=deal_id,
             client_timezone=payload.timezone,
         )
     except ValueError:
@@ -148,6 +131,7 @@ def create_booking(payload: BookingCreate) -> BookingRecord:
         logger.exception("Booking insert failed")
         raise ValueError(SLOT_TAKEN) from None
 
+    # HubSpot runs after the save, so a refused booking never reaches the CRM.
     schedule_booking_created(record.id)
     return record
 

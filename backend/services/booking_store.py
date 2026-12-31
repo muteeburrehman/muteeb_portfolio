@@ -227,6 +227,15 @@ def insert_booking(
     )
 
 
+def set_hubspot_ids(booking_id: str, contact_id: str | None, deal_id: str | None) -> None:
+    with _connect() as conn:
+        conn.execute(
+            "UPDATE bookings SET hubspot_contact_id = ?, hubspot_deal_id = ? WHERE id = ?",
+            (contact_id, deal_id, booking_id),
+        )
+        conn.commit()
+
+
 def get_booking(booking_id: str) -> BookingRecord | None:
     with _connect() as conn:
         row = conn.execute("SELECT * FROM bookings WHERE id = ?", (booking_id,)).fetchone()
