@@ -316,3 +316,10 @@ main { min-height: 70vh; }
 .reviewsteps p { grid-column: 2; color: var(--muted); max-width: 32rem; }
 @media (max-width: 900px) { .reviewgrid { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 480px) { .review li { grid-template-columns: minmax(0, 1fr); } }
+
+/* Chat assistant button. The chat window has its own file, agent.css. */
+.agent-open { position: fixed; right: 24px; bottom: 24px; z-index: 40; display: inline-flex; align-items: center; gap: 10px; min-height: 54px; padding: 14px 22px 12px 18px; border: 2px solid #fff; border-radius: 28px; background: var(--brand); color: #fff; font-weight: 600; line-height: 1.2; box-shadow: 0 10px 30px rgb(11 46 36 / .28); cursor: pointer; }
+.agent-open svg { margin-top: -2px; }
+.agent-open:hover { background: var(--brand-dark); }
+@media (max-width: 640px) { .agent-open { right: 16px; bottom: 16px; min-height: 50px; } }
+@media print { .agent-open, .agent { display: none; } }

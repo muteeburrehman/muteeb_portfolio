@@ -3,8 +3,9 @@ import { prerender } from 'react-dom/static'
 import { StaticRouter } from 'react-router-dom'
 import App from './App'
 import { imageFor, jsonLdFor, metaFor, PRERENDER_PATHS, SITE_URL } from './data/seo'
+import { siteKnowledge } from './data/siteKnowledge'
 
-export { PRERENDER_PATHS, SITE_URL, metaFor }
+export { PRERENDER_PATHS, SITE_URL, metaFor, siteKnowledge }
 
 const escapeHtml = (text: string) =>
   text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;')
